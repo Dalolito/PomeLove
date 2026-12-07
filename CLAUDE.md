@@ -106,10 +106,11 @@ Use-case classes and repository interfaces are **not** recreated in the new stru
 
 - Detailed rules: `.claude/rules/clean-code.md`, `.claude/rules/frontend.md`, `.claude/rules/seo-analytics.md`.
 - Git flow: `docs/git-workflow.md`. Workflow summary:
-  1. One task = one branch = one PR.
-  2. Never commit to `main`.
-  3. Use plan mode for multi-module changes.
-  4. Ask before each commit.
-  5. Run `lint`, `typecheck`, `format:check` and `build` before pushing, and show the output.
-  6. Open the PR with the template and never merge.
+  1. `main` is production (Railway auto-deploys every push). `develop` is the integration branch.
+  2. One task = one branch **from `develop`** = one PR **into `develop`**. Never commit to `main` or `develop` directly.
+  3. A release is a PR `develop → main`, opened only when the user asks.
+  4. Use plan mode for multi-module changes.
+  5. Ask before each commit.
+  6. Run `lint`, `typecheck`, `format:check` and `build` before pushing, and show the output.
+  7. Open the PR with the template and never merge.
 - Code, commits, PR titles: English. PR descriptions: Spanish.
