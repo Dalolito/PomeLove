@@ -12,6 +12,10 @@ function redirectTo(path: string, request: NextRequest): NextResponse {
   return NextResponse.redirect(new URL(path, request.url));
 }
 
+function isServerActionRequest(request: NextRequest): boolean {
+  return request.method === 'POST' && request.headers.has('next-action');
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -34,7 +38,8 @@ export async function middleware(request: NextRequest) {
   );
   const locale = toLocale(pathname.split('/')[1]);
 
-  if (isAdminPath && !session) {
+  // actions run requireAdmin() and answer 'unauthorized'; a redirect breaks the client
+  if (isAdminPath && !session && !isServerActionRequest(request)) {
     return redirectTo(`/${locale}/admin-login`, request);
   }
 
