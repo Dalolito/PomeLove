@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { hasValidSession } from '@/shared/auth/session';
 import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
 
 export async function generateMetadata({
@@ -38,6 +40,12 @@ export default async function AdminLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+
+  // defense in depth: the middleware already redirects without a session
+  if (!(await hasValidSession())) {
+    redirect(`/${locale}/admin-login`);
+  }
+
   const dict = await getDictionary(locale);
 
   return (

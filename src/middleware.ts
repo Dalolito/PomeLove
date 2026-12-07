@@ -1,28 +1,45 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { SESSION_COOKIE_NAME, verifySession } from '@/shared/auth/sessionToken';
+import { DEFAULT_LOCALE, toLocale } from '@/shared/i18n/locales';
 
-export function middleware(request: NextRequest) {
+// any first segment, so unknown locales (/fr/admin) are protected too
+const ADMIN_PATH = /^\/[^/]+\/admin(\/|$)/;
+const LOGIN_PATH = /^\/[^/]+\/admin-login\/?$/;
+const LEGACY_ADMIN_PATH = /^\/admin(-login)?(\/|$)/;
+
+function redirectTo(path: string, request: NextRequest): NextResponse {
+  return NextResponse.redirect(new URL(path, request.url));
+}
+
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Redirect root to Spanish locale
   if (pathname === '/') {
-    return NextResponse.redirect(new URL('/es', request.url));
+    return redirectTo(`/${DEFAULT_LOCALE}`, request);
   }
 
-  // Handle admin routes protection
-  if (pathname.includes('/admin') && !pathname.includes('/admin-login')) {
-    const token = request.cookies.get('admin-token')?.value;
-
-    if (!token || token !== 'authenticated') {
-      const locale = pathname.startsWith('/es/') ? 'es' : 'en';
-      const loginUrl = `/${locale}/admin-login`;
-      return NextResponse.redirect(new URL(loginUrl, request.url));
-    }
+  if (LEGACY_ADMIN_PATH.test(pathname)) {
+    return redirectTo(`/${DEFAULT_LOCALE}${pathname}`, request);
   }
 
-  // Redirect old admin paths
-  if (pathname.startsWith('/admin') && !pathname.startsWith('/es/admin')) {
-    return NextResponse.redirect(new URL(`/es${pathname}`, request.url));
+  const isAdminPath = ADMIN_PATH.test(pathname);
+  const isLoginPath = LOGIN_PATH.test(pathname);
+  if (!isAdminPath && !isLoginPath) {
+    return NextResponse.next();
+  }
+
+  const session = await verifySession(
+    request.cookies.get(SESSION_COOKIE_NAME)?.value
+  );
+  const locale = toLocale(pathname.split('/')[1]);
+
+  if (isAdminPath && !session) {
+    return redirectTo(`/${locale}/admin-login`, request);
+  }
+
+  if (isLoginPath && session) {
+    return redirectTo(`/${locale}/admin/puppys`, request);
   }
 
   return NextResponse.next();
