@@ -81,6 +81,21 @@ export interface Dictionary {
   admin: {
     menu: string;
     puppys: string;
+    auth: {
+      login: {
+        title: string;
+        username: string;
+        password: string;
+        submit: string;
+        submitting: string;
+        usernamePlaceholder: string;
+        passwordPlaceholder: string;
+      };
+      logout: {
+        button: string;
+        confirm: string;
+      };
+    };
     categories: {
       title: string;
       subtitle: string;
@@ -355,5 +370,11 @@ export interface Dictionary {
         description: string;
       };
     };
+  };
+  errors: {
+    invalid_credentials: string;
+    server_misconfigured: string;
+    unauthorized: string;
+    unexpected: string;
   };
 }

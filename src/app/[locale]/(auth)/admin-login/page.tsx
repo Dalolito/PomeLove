@@ -1,4 +1,4 @@
-import LoginFormComponent from '@/components/admin/auth/LoginFormComponent';
+import LoginForm from '@/features/admin-auth/components/login-form';
 
 async function getDictionary(locale: string) {
   try {
@@ -31,7 +31,7 @@ export default async function AdminLoginPage({ params }: AdminLoginPageProps) {
           <p className="mt-2 text-sm text-gray-600">{dict.admin.subtitle}</p>
         </div>
 
-        <LoginFormComponent dict={dict} />
+        <LoginForm dict={dict} locale={locale} />
       </div>
     </div>
   );
