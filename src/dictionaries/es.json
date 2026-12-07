@@ -52,8 +52,7 @@
       "pet": "Mascota"
     },
     "errors": {
-      "unexpected": "Error inesperado",
-      "unexpectedImageUpload": "Error inesperado al subir la imagen"
+      "unexpected": "Error inesperado"
     }
   },
   "home": {
@@ -142,9 +141,7 @@
       },
       "errors": {
         "createFailed": "Error al crear la mascota",
-        "updateFailed": "Error al actualizar la mascota",
-        "deleteFailed": "Error al eliminar la mascota",
-        "validationFailed": "Error de validación"
+        "updateFailed": "Error al actualizar la mascota"
       }
     },
     "categories": {
@@ -182,8 +179,7 @@
       },
       "errors": {
         "createFailed": "Error al crear la categoría",
-        "updateFailed": "Error al actualizar la categoría",
-        "deleteFailed": "Error al eliminar la categoría"
+        "updateFailed": "Error al actualizar la categoría"
       },
       "deleteConfirmation": {
         "title": "Confirmar Eliminación de Categoría",

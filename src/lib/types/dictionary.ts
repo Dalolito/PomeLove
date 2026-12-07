@@ -53,7 +53,6 @@ export interface Dictionary {
     };
     errors: {
       unexpected: string;
-      unexpectedImageUpload: string;
     };
   };
   home: {
@@ -132,7 +131,6 @@ export interface Dictionary {
       errors: {
         createFailed: string;
         updateFailed: string;
-        deleteFailed: string;
       };
       deleteConfirmation: {
         title: string;
@@ -196,7 +194,6 @@ export interface Dictionary {
       };
       errors?: {
         createFailed?: string;
-        validationFailed?: string;
         [key: string]: string | undefined;
       };
     };

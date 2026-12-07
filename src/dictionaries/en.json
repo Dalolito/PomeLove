@@ -52,8 +52,7 @@
       "pet": "Pet"
     },
     "errors": {
-      "unexpected": "Unexpected error",
-      "unexpectedImageUpload": "Unexpected error uploading image"
+      "unexpected": "Unexpected error"
     }
   },
   "home": {
@@ -137,9 +136,7 @@
       },
       "errors": {
         "createFailed": "Error creating pet",
-        "updateFailed": "Error updating pet",
-        "deleteFailed": "Error deleting pet",
-        "validationFailed": "Validation error"
+        "updateFailed": "Error updating pet"
       }
     },
     "categories": {
@@ -177,8 +174,7 @@
       },
       "errors": {
         "createFailed": "Error creating category",
-        "updateFailed": "Error updating category",
-        "deleteFailed": "Error deleting category"
+        "updateFailed": "Error updating category"
       },
       "deleteConfirmation": {
         "title": "Confirm Category Deletion",
