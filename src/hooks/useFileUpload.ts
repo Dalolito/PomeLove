@@ -3,13 +3,20 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 import { uploadMediaAction } from '@/actions/uploadActions';
+import { replaceText } from '@/lib/utils/textUtils';
+import { BYTES_PER_MB, getMaxUploadSizeMb } from '@/features/media/constants';
 
 interface UseFileUploadProps {
   maxFiles: number;
+  fileSizeErrorText: string;
   onMediaChange?: (files: MediaFile[]) => void;
 }
 
-export function useFileUpload({ maxFiles, onMediaChange }: UseFileUploadProps) {
+export function useFileUpload({
+  maxFiles,
+  fileSizeErrorText,
+  onMediaChange,
+}: UseFileUploadProps) {
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [uploadingFiles, setUploadingFiles] = useState<Set<string>>(new Set());
@@ -117,9 +124,21 @@ export function useFileUpload({ maxFiles, onMediaChange }: UseFileUploadProps) {
         return;
       }
 
-      setErrors([]);
+      const isWithinSizeLimit = (file: File) =>
+        file.size <= getMaxUploadSizeMb(file.type) * BYTES_PER_MB;
 
-      for (const file of newFiles) {
+      setErrors(
+        newFiles
+          .filter(file => !isWithinSizeLimit(file))
+          .map(
+            file =>
+              `${file.name}: ${replaceText(fileSizeErrorText, {
+                size: getMaxUploadSizeMb(file.type),
+              })}`
+          )
+      );
+
+      for (const file of newFiles.filter(isWithinSizeLimit)) {
         const mediaFile = addFile(file);
 
         setFiles(prev => {
@@ -130,7 +149,7 @@ export function useFileUpload({ maxFiles, onMediaChange }: UseFileUploadProps) {
         await uploadFile(file, mediaFile.id);
       }
     },
-    [files.length, maxFiles, addFile, uploadFile]
+    [files.length, maxFiles, fileSizeErrorText, addFile, uploadFile]
   );
 
   const clearErrors = useCallback(() => {

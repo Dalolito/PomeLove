@@ -211,7 +211,7 @@
         "title": "Subir Archivos",
         "description": "Sube fotos y videos de tu mascota",
         "dropText": "Arrastra archivos aquí o haz clic para seleccionar",
-        "supportText": "Soporta imágenes y videos hasta {size}MB cada uno",
+        "supportText": "Imágenes hasta {imageSize}MB y videos hasta {videoSize}MB",
         "maxFilesText": "Máximo {count} archivos permitidos",
         "uploadedFiles": "Archivos Subidos ({current}/{max})",
         "removeFile": "Eliminar archivo",

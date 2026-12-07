@@ -206,7 +206,7 @@
         "title": "Upload Media",
         "description": "Upload photos and videos of your pet",
         "dropText": "Drop files here or click to browse",
-        "supportText": "Supports images and videos up to {size}MB each",
+        "supportText": "Images up to {imageSize}MB and videos up to {videoSize}MB",
         "maxFilesText": "Maximum {count} files allowed",
         "uploadedFiles": "Uploaded Files ({current}/{max})",
         "removeFile": "Remove file",
