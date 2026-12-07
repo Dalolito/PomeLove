@@ -88,7 +88,9 @@
         "username": "Username",
         "password": "Password",
         "submit": "Sign In",
-        "error": "Invalid credentials"
+        "submitting": "Signing in...",
+        "usernamePlaceholder": "Enter your username",
+        "passwordPlaceholder": "Enter your password"
       },
       "logout": {
         "button": "Logout",
@@ -393,5 +395,11 @@
         "description": "Our passion for this breed has led us to offer only the best for our puppies, always guaranteeing high standards in all our processes."
       }
     }
+  },
+  "errors": {
+    "invalid_credentials": "Incorrect username or password",
+    "server_misconfigured": "The server is not configured correctly. Contact the administrator.",
+    "unauthorized": "Your session expired. Please sign in again.",
+    "unexpected": "An unexpected error occurred. Please try again."
   }
 }

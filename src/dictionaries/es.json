@@ -89,7 +89,9 @@
         "username": "Usuario",
         "password": "Contraseña",
         "submit": "Iniciar Sesión",
-        "error": "Credenciales incorrectas"
+        "submitting": "Iniciando sesión...",
+        "usernamePlaceholder": "Ingresa tu usuario",
+        "passwordPlaceholder": "Ingresa tu contraseña"
       },
       "logout": {
         "button": "Salir",
@@ -398,5 +400,11 @@
         "description": "Nuestra pasión por esta raza nos ha llevado a ofrecer solo lo mejor para nuestros cachorros, siempre garantizando estándares elevados en todos nuestros procesos."
       }
     }
+  },
+  "errors": {
+    "invalid_credentials": "Usuario o contraseña incorrectos",
+    "server_misconfigured": "El servidor no está configurado correctamente. Contacta al administrador.",
+    "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
+    "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo."
   }
 }

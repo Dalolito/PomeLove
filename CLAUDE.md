@@ -31,11 +31,11 @@ npm run lint
 npm run typecheck
 npm run format:check
 npm run build
-npm run db:migrate     # apply migrations
+npm run test           # vitest
+npm run db:migrate     # apply migrations (db:* scripts read .env.local via dotenv-cli)
 npm run db:seed        # seed local data
+npm run admin:hash -- '<password>'  # bcrypt hash for ADMIN_PASSWORD_HASH
 ```
-
-There is no test runner yet. Add Vitest with the first business-rule test.
 
 Local database: `docker compose up -d mysql`. Then set `DATABASE_URL` in `.env.local` (see `.env.example`).
 

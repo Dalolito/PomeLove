@@ -149,8 +149,7 @@ export function generateMetadata({
       },
     },
     verification: {
-      google:
-        process.env.GOOGLE_VERIFICATION_CODE || 'your-google-verification-code',
+      google: process.env.GOOGLE_VERIFICATION_CODE,
     },
     other: {
       'msapplication-TileImage': '/logo-2.png',

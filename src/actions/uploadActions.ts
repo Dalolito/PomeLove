@@ -1,6 +1,7 @@
 'use server';
 
-import cloudinary from '@/lib/cloudinary';
+import { getCloudinary } from '@/lib/cloudinary';
+import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 
 const ALLOWED_MIME_TYPES = [
   'image/jpeg',
@@ -25,6 +26,7 @@ export async function uploadMediaAction(
   formData: FormData
 ): Promise<UploadResult> {
   try {
+    await requireAdmin();
     const file = formData.get('file') as File;
 
     if (!file) {
@@ -51,7 +53,7 @@ export async function uploadMediaAction(
     const folder =
       uploadType === 'parents' ? 'pomelove/parents' : 'pomelove/puppies';
 
-    const uploadResult = await cloudinary.uploader.upload(
+    const uploadResult = await getCloudinary().uploader.upload(
       `data:${file.type};base64,${buffer.toString('base64')}`,
       {
         public_id: `${folder}/${filename}`,
@@ -62,6 +64,9 @@ export async function uploadMediaAction(
 
     return { success: true, url: uploadResult.secure_url };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error uploading media:', error);
     return { success: false, error: 'UPLOAD_FAILED' };
   }
@@ -70,5 +75,10 @@ export async function uploadMediaAction(
 export async function uploadImageAction(
   formData: FormData
 ): Promise<UploadResult> {
+  try {
+    await requireAdmin();
+  } catch {
+    return { success: false, error: 'unauthorized' };
+  }
   return uploadMediaAction(formData);
 }
