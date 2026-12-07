@@ -52,8 +52,7 @@
       "pet": "Mascota"
     },
     "errors": {
-      "unexpected": "Error inesperado",
-      "unexpectedImageUpload": "Error inesperado al subir la imagen"
+      "unexpected": "Error inesperado"
     }
   },
   "home": {
@@ -142,9 +141,7 @@
       },
       "errors": {
         "createFailed": "Error al crear la mascota",
-        "updateFailed": "Error al actualizar la mascota",
-        "deleteFailed": "Error al eliminar la mascota",
-        "validationFailed": "Error de validación"
+        "updateFailed": "Error al actualizar la mascota"
       }
     },
     "categories": {
@@ -182,8 +179,7 @@
       },
       "errors": {
         "createFailed": "Error al crear la categoría",
-        "updateFailed": "Error al actualizar la categoría",
-        "deleteFailed": "Error al eliminar la categoría"
+        "updateFailed": "Error al actualizar la categoría"
       },
       "deleteConfirmation": {
         "title": "Confirmar Eliminación de Categoría",
@@ -211,7 +207,7 @@
         "title": "Subir Archivos",
         "description": "Sube fotos y videos de tu mascota",
         "dropText": "Arrastra archivos aquí o haz clic para seleccionar",
-        "supportText": "Soporta imágenes y videos hasta {size}MB cada uno",
+        "supportText": "Imágenes hasta {imageSize}MB y videos hasta {videoSize}MB",
         "maxFilesText": "Máximo {count} archivos permitidos",
         "uploadedFiles": "Archivos Subidos ({current}/{max})",
         "removeFile": "Eliminar archivo",
@@ -403,7 +399,9 @@
   },
   "errors": {
     "invalid_credentials": "Usuario o contraseña incorrectos",
-    "server_misconfigured": "El servidor no está configurado correctamente. Contacta al administrador.",
+    "server_misconfigured": "Error de configuración del servidor. Contacta al administrador del sitio.",
+    "too_many_attempts": "Demasiados intentos fallidos. Espera 15 minutos e inténtalo de nuevo.",
+    "validation_failed": "Algunos datos no son válidos. Revisa los campos e inténtalo de nuevo.",
     "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
     "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo."
   }

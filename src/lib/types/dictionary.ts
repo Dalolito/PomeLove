@@ -53,7 +53,6 @@ export interface Dictionary {
     };
     errors: {
       unexpected: string;
-      unexpectedImageUpload: string;
     };
   };
   home: {
@@ -132,7 +131,6 @@ export interface Dictionary {
       errors: {
         createFailed: string;
         updateFailed: string;
-        deleteFailed: string;
       };
       deleteConfirmation: {
         title: string;
@@ -196,7 +194,6 @@ export interface Dictionary {
       };
       errors?: {
         createFailed?: string;
-        validationFailed?: string;
         [key: string]: string | undefined;
       };
     };
@@ -218,7 +215,7 @@ export interface Dictionary {
           fileSize: string;
           fileType: string;
           maxFiles: string;
-          uploadFailed?: string;
+          uploadFailed: string;
           [key: string]: string | undefined;
         };
       };
@@ -374,6 +371,8 @@ export interface Dictionary {
   errors: {
     invalid_credentials: string;
     server_misconfigured: string;
+    too_many_attempts: string;
+    validation_failed: string;
     unauthorized: string;
     unexpected: string;
   };

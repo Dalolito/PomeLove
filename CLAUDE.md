@@ -101,6 +101,7 @@ Use-case classes and repository interfaces are **not** recreated in the new stru
 8. Server Components by default. `'use client'` only in leaf components that need state, effects or browser events. It never goes in `page.tsx` or `layout.tsx`.
 9. Images use `next/image`. Videos and heavy media live in Cloudinary, not in `public/`.
 10. Never run `prisma migrate reset`, `db:reset` or destructive SQL against a non-local database.
+11. **Never remove the session check in the admin layout** (`app/[locale]/(admin)/admin/layout.tsx`). The middleware lets server action POSTs through without a session, so that check is what protects the admin pages.
 
 ## How we work
 

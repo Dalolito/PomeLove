@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Dictionary } from '@/lib/types/dictionary';
+import { useRedirectOnUnauthorized } from '@/hooks/useAdminActionError';
 import DeleteConfirmationModal from '@/components/ui/DeleteConfirmationModal';
 import { deletePuppyAction } from '@/actions/puppyActions';
 
@@ -25,6 +26,7 @@ export default function AdminPuppiesTableButtonsComponent({
   className = '',
 }: AdminPuppiesTableButtonsProps) {
   const router = useRouter();
+  const redirectOnUnauthorized = useRedirectOnUnauthorized();
   const [isLocalDeleting, setIsLocalDeleting] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
@@ -42,7 +44,7 @@ export default function AdminPuppiesTableButtonsComponent({
       const result = await deletePuppyAction(puppyId);
       if (result.success) {
         setShowDeleteModal(false);
-      } else {
+      } else if (!redirectOnUnauthorized(result.error)) {
         console.error('Error deleting puppy:', result.error);
       }
     } catch (error) {

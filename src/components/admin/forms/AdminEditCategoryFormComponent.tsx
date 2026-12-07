@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
 import FormInputComponent from '@/components/ui/FormInputComponent';
 import { updateCategoryAction } from '@/actions/categoryActions';
+import { useAdminActionError } from '@/hooks/useAdminActionError';
 import { Category } from '@/domain/entities/Category';
 
 interface AdminEditCategoryFormComponentProps {
@@ -21,6 +22,7 @@ export default function AdminEditCategoryFormComponent({
   className = '',
 }: AdminEditCategoryFormComponentProps) {
   const router = useRouter();
+  const showActionError = useAdminActionError(dict);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string>('');
   const [formData, setFormData] = useState({
@@ -64,18 +66,15 @@ export default function AdminEditCategoryFormComponent({
       if (result.success) {
         router.push(`/${locale}/admin/categories`);
       } else {
-        const errorKey = result.error as keyof typeof dict.admin.forms.errors;
         setError(
-          dict.admin.forms.errors?.[errorKey] ||
-            dict.admin.forms.errors?.updateFailed ||
+          showActionError(
+            result.error,
             dict.admin.categories.errors.updateFailed
+          )
         );
       }
     } catch {
-      setError(
-        dict.admin.forms.errors?.updateFailed ||
-          dict.admin.categories.errors.updateFailed
-      );
+      setError(dict.admin.categories.errors.updateFailed);
     } finally {
       setIsSubmitting(false);
     }

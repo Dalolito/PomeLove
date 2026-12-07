@@ -10,16 +10,20 @@ import type { LoginErrorCode } from '@/features/admin-auth/constants';
 type LoginFormProps = {
   dict: Dictionary;
   locale: string;
+  initialErrorCode?: 'unauthorized';
   className?: string;
 };
 
 export default function LoginForm({
   dict,
   locale,
+  initialErrorCode,
   className = '',
 }: LoginFormProps) {
   // state
-  const [errorCode, setErrorCode] = useState<LoginErrorCode | null>(null);
+  const [errorCode, setErrorCode] = useState<
+    LoginErrorCode | 'unauthorized' | null
+  >(initialErrorCode ?? null);
   const [isLoading, setIsLoading] = useState(false);
 
   // handlers

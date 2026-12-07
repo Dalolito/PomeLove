@@ -6,4 +6,9 @@ export const DUMMY_PASSWORD_HASH =
 export type LoginErrorCode =
   | 'invalid_credentials'
   | 'server_misconfigured'
+  | 'too_many_attempts'
+  | 'validation_failed'
   | 'unexpected';
+
+// ?reason= value the admin forms add when they redirect to the login
+export const SESSION_EXPIRED_REASON = 'session_expired';

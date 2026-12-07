@@ -41,7 +41,7 @@ export default async function AdminLayout({
 }) {
   const { locale } = await params;
 
-  // defense in depth: the middleware already redirects without a session
+  // required: the middleware lets server action POSTs through, so pages must check the session here
   if (!(await hasValidSession())) {
     redirect(`/${locale}/admin-login`);
   }

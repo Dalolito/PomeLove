@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
 import FormInputComponent from '@/components/ui/FormInputComponent';
 import { createCategoryAction } from '@/actions/categoryActions';
+import { useAdminActionError } from '@/hooks/useAdminActionError';
 
 interface AdminCategoryFormComponentProps {
   dict: any;
@@ -18,6 +19,7 @@ export default function AdminCategoryFormComponent({
   className = '',
 }: AdminCategoryFormComponentProps) {
   const router = useRouter();
+  const showActionError = useAdminActionError(dict);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string>('');
   const [formData, setFormData] = useState({
@@ -51,18 +53,15 @@ export default function AdminCategoryFormComponent({
       if (result.success) {
         router.push(`/${locale}/admin/categories`);
       } else {
-        const errorKey = result.error as keyof typeof dict.admin.forms.errors;
         setError(
-          dict.admin.forms.errors?.[errorKey] ||
-            dict.admin.forms.errors?.createFailed ||
+          showActionError(
+            result.error,
             dict.admin.categories.errors.createFailed
+          )
         );
       }
     } catch {
-      setError(
-        dict.admin.forms.errors?.createFailed ||
-          dict.admin.categories.errors.createFailed
-      );
+      setError(dict.admin.categories.errors.createFailed);
     } finally {
       setIsSubmitting(false);
     }

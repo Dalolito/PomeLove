@@ -5,6 +5,7 @@ import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 import { uploadImageAction } from '@/actions/uploadActions';
 import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
 import { Dictionary } from '@/lib/types/dictionary';
+import { useAdminActionError } from '@/hooks/useAdminActionError';
 
 interface SingleImageUploadProps {
   label: string;
@@ -26,6 +27,7 @@ export default function AdminFormSingleImageUploadComponent({
   className = '',
   uploadType = 'puppies',
 }: SingleImageUploadProps) {
+  const showActionError = useAdminActionError(dict);
   const [isDragOver, setIsDragOver] = useState(false);
   const [error, setError] = useState<string>('');
   const [isUploading, setIsUploading] = useState(false);
@@ -54,19 +56,15 @@ export default function AdminFormSingleImageUploadComponent({
 
         onChange(mediaFile);
       } else {
-        const errorKey =
-          result.error as keyof typeof dict.admin.media.upload.errors;
         setError(
-          dict.admin.media.upload.errors[errorKey] ||
-            dict.admin.media.upload.errors.uploadFailed ||
-            dict.utils.errors.unexpectedImageUpload
+          showActionError(
+            result.error,
+            dict.admin.media.upload.errors.uploadFailed
+          )
         );
       }
     } catch {
-      setError(
-        dict.admin.media.upload.errors.uploadFailed ||
-          dict.utils.errors.unexpectedImageUpload
-      );
+      setError(dict.admin.media.upload.errors.uploadFailed);
     } finally {
       setIsUploading(false);
     }

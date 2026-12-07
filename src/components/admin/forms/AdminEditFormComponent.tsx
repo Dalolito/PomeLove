@@ -9,6 +9,7 @@ import AdminFormParentsComponent from '@/components/admin/forms/AdminFormParents
 import AdminFormUploadMediaComponent from '@/components/admin/forms/AdminFormUploadMediaComponent';
 import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
 import { updatePuppyAction } from '@/actions/puppyActions';
+import { useAdminActionError } from '@/hooks/useAdminActionError';
 
 interface AdminEditFormComponentProps {
   puppy: Puppy;
@@ -26,6 +27,7 @@ export default function AdminEditFormComponent({
   className = '',
 }: AdminEditFormComponentProps) {
   const router = useRouter();
+  const showActionError = useAdminActionError(dict);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string>('');
   const [isInitialized, setIsInitialized] = useState(false);
@@ -156,23 +158,12 @@ export default function AdminEditFormComponent({
       if (result.success) {
         router.push(`/${locale}/admin/puppys`);
       } else {
-        let errorMessage = 'Error updating pet';
-
-        if (result.error === 'DESCRIPTION_ES_TOO_LONG') {
-          errorMessage =
-            'La descripción en español excede los 1000 caracteres permitidos';
-        } else if (result.error === 'DESCRIPTION_EN_TOO_LONG') {
-          errorMessage =
-            'La descripción en inglés excede los 1000 caracteres permitidos';
-        } else {
-          const errorKey = result.error as keyof typeof dict.admin.forms.errors;
-          errorMessage = dict.admin.forms.errors?.[errorKey] || errorMessage;
-        }
-
-        setError(errorMessage);
+        setError(
+          showActionError(result.error, dict.admin.forms.errors.updateFailed)
+        );
       }
     } catch {
-      setError(dict.admin.forms.errors?.updateFailed || 'Error updating pet');
+      setError(dict.admin.forms.errors.updateFailed);
     } finally {
       setIsSubmitting(false);
     }

@@ -52,8 +52,7 @@
       "pet": "Pet"
     },
     "errors": {
-      "unexpected": "Unexpected error",
-      "unexpectedImageUpload": "Unexpected error uploading image"
+      "unexpected": "Unexpected error"
     }
   },
   "home": {
@@ -137,9 +136,7 @@
       },
       "errors": {
         "createFailed": "Error creating pet",
-        "updateFailed": "Error updating pet",
-        "deleteFailed": "Error deleting pet",
-        "validationFailed": "Validation error"
+        "updateFailed": "Error updating pet"
       }
     },
     "categories": {
@@ -177,8 +174,7 @@
       },
       "errors": {
         "createFailed": "Error creating category",
-        "updateFailed": "Error updating category",
-        "deleteFailed": "Error deleting category"
+        "updateFailed": "Error updating category"
       },
       "deleteConfirmation": {
         "title": "Confirm Category Deletion",
@@ -206,7 +202,7 @@
         "title": "Upload Media",
         "description": "Upload photos and videos of your pet",
         "dropText": "Drop files here or click to browse",
-        "supportText": "Supports images and videos up to {size}MB each",
+        "supportText": "Images up to {imageSize}MB and videos up to {videoSize}MB",
         "maxFilesText": "Maximum {count} files allowed",
         "uploadedFiles": "Uploaded Files ({current}/{max})",
         "removeFile": "Remove file",
@@ -398,7 +394,9 @@
   },
   "errors": {
     "invalid_credentials": "Incorrect username or password",
-    "server_misconfigured": "The server is not configured correctly. Contact the administrator.",
+    "server_misconfigured": "Server configuration error. Contact the site administrator.",
+    "too_many_attempts": "Too many failed attempts. Wait 15 minutes and try again.",
+    "validation_failed": "Some fields are not valid. Check them and try again.",
     "unauthorized": "Your session expired. Please sign in again.",
     "unexpected": "An unexpected error occurred. Please try again."
   }
