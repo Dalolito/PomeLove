@@ -6,4 +6,6 @@ export const DUMMY_PASSWORD_HASH =
 export type LoginErrorCode =
   | 'invalid_credentials'
   | 'server_misconfigured'
+  | 'too_many_attempts'
+  | 'validation_failed'
   | 'unexpected';

@@ -374,6 +374,8 @@ export interface Dictionary {
   errors: {
     invalid_credentials: string;
     server_misconfigured: string;
+    too_many_attempts: string;
+    validation_failed: string;
     unauthorized: string;
     unexpected: string;
   };

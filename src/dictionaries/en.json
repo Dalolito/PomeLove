@@ -399,6 +399,8 @@
   "errors": {
     "invalid_credentials": "Incorrect username or password",
     "server_misconfigured": "The server is not configured correctly. Contact the administrator.",
+    "too_many_attempts": "Too many failed attempts. Wait 15 minutes and try again.",
+    "validation_failed": "The submitted data is not valid.",
     "unauthorized": "Your session expired. Please sign in again.",
     "unexpected": "An unexpected error occurred. Please try again."
   }

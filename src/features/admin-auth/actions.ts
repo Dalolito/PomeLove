@@ -2,13 +2,22 @@
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import bcrypt from 'bcryptjs';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createSession, deleteSession } from '@/shared/auth/session';
 import { toLocale } from '@/shared/i18n/locales';
+import { logValidationIssues } from '@/shared/validation/logValidationIssues';
+import { getClientIp } from '@/features/admin-auth/clientIp';
 import {
   DUMMY_PASSWORD_HASH,
   type LoginErrorCode,
 } from '@/features/admin-auth/constants';
+import {
+  clearFailures,
+  isBlocked,
+  registerFailure,
+} from '@/features/admin-auth/rateLimit';
+import { loginSchema } from '@/features/admin-auth/schemas';
 
 type LoginResult = { error: LoginErrorCode };
 
@@ -44,19 +53,25 @@ export async function loginAction(
   locale: string,
   formData: FormData
 ): Promise<LoginResult> {
-  const username = formData.get('username');
-  const password = formData.get('password');
+  const ip = getClientIp(await headers());
+  if (isBlocked(ip)) return { error: 'too_many_attempts' };
 
-  // zod replaces this check in the validation PR
-  if (typeof username !== 'string' || typeof password !== 'string') {
-    return { error: 'invalid_credentials' };
+  const parsed = loginSchema.safeParse(
+    formData instanceof FormData ? Object.fromEntries(formData) : null
+  );
+  if (!parsed.success) {
+    registerFailure(ip);
+    logValidationIssues('loginAction', parsed.error);
+    return { error: 'validation_failed' };
   }
-  if (!username || !password) return { error: 'invalid_credentials' };
 
   try {
+    const { username, password } = parsed.data;
     const errorCode = await checkCredentials(username, password);
+    if (errorCode === 'invalid_credentials') registerFailure(ip);
     if (errorCode) return { error: errorCode };
 
+    clearFailures(ip);
     await createSession();
   } catch (error) {
     console.error('Login failed:', error);

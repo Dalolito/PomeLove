@@ -404,6 +404,8 @@
   "errors": {
     "invalid_credentials": "Usuario o contraseña incorrectos",
     "server_misconfigured": "El servidor no está configurado correctamente. Contacta al administrador.",
+    "too_many_attempts": "Demasiados intentos fallidos. Espera 15 minutos e inténtalo de nuevo.",
+    "validation_failed": "Los datos enviados no son válidos.",
     "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
     "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo."
   }
