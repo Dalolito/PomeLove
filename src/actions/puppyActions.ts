@@ -12,22 +12,33 @@ import {
 import { CreatePuppyData, UpdatePuppyData } from '@/domain/entities/Puppy';
 import { PuppyFilters } from '@/lib/types/filters';
 import { revalidatePath } from 'next/cache';
+import { getCloudinaryCloudName } from '@/lib/cloudinary';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
+import { logValidationIssues } from '@/shared/validation/logValidationIssues';
+import { buildPuppySchemas, puppyIdSchema } from '@/features/puppies/schemas';
+
+// the client sends media still being uploaded; only uploaded files are saved
+function keepUploadedMedia<T>(data: T): T {
+  const media = (data as { media?: unknown } | null)?.media;
+  if (!Array.isArray(media)) return data;
+  return { ...data, media: media.filter(file => file?.isUploaded) };
+}
 
 export async function createPuppyAction(data: CreatePuppyData) {
   try {
     await requireAdmin();
-    if (data.description_es && data.description_es.length > 1000) {
-      return { success: false, error: 'DESCRIPTION_ES_TOO_LONG' };
-    }
-    if (data.description_en && data.description_en.length > 1000) {
-      return { success: false, error: 'DESCRIPTION_EN_TOO_LONG' };
+
+    const cloudName = getCloudinaryCloudName();
+    if (!cloudName) return { success: false, error: 'server_misconfigured' };
+
+    const { createPuppySchema } = buildPuppySchemas(cloudName);
+    const parsed = createPuppySchema.safeParse(keepUploadedMedia(data));
+    if (!parsed.success) {
+      logValidationIssues('createPuppyAction', parsed.error);
+      return { success: false, error: 'validation_failed' };
     }
 
-    const uploadedMedia = data.media.filter(file => file.isUploaded);
-    const puppyData = { ...data, media: uploadedMedia };
-
-    const puppy = await createPuppyUseCase.execute(puppyData);
+    const puppy = await createPuppyUseCase.execute(parsed.data);
 
     revalidatePath('/[locale]/admin/puppys', 'page');
 
@@ -44,28 +55,32 @@ export async function createPuppyAction(data: CreatePuppyData) {
 export async function updatePuppyAction(id: string, data: UpdatePuppyData) {
   try {
     await requireAdmin();
-    if (data.description_es && data.description_es.length > 1000) {
-      return { success: false, error: 'DESCRIPTION_ES_TOO_LONG' };
-    }
-    if (data.description_en && data.description_en.length > 1000) {
-      return { success: false, error: 'DESCRIPTION_EN_TOO_LONG' };
-    }
 
-    let processedData = { ...data };
+    const cloudName = getCloudinaryCloudName();
+    if (!cloudName) return { success: false, error: 'server_misconfigured' };
 
-    if (data.media) {
-      const uploadedMedia = data.media.filter(file => file.isUploaded);
-      processedData = { ...processedData, media: uploadedMedia };
+    const parsedId = puppyIdSchema.safeParse(id);
+    if (!parsedId.success) {
+      logValidationIssues('updatePuppyAction', parsedId.error);
+      return { success: false, error: 'validation_failed' };
     }
 
+    const { updatePuppySchema } = buildPuppySchemas(cloudName);
+    const parsed = updatePuppySchema.safeParse(keepUploadedMedia(data));
+    if (!parsed.success) {
+      logValidationIssues('updatePuppyAction', parsed.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    const puppyId = String(parsedId.data);
     const puppy = await updatePuppyUseCase.execute({
-      id,
-      ...processedData,
+      id: puppyId,
+      ...parsed.data,
     });
 
     revalidatePath('/[locale]/admin/puppys', 'page');
-    revalidatePath(`/[locale]/admin/puppys/${id}`, 'page');
-    revalidatePath(`/[locale]/admin/puppys/${id}/edit`, 'page');
+    revalidatePath(`/[locale]/admin/puppys/${puppyId}`, 'page');
+    revalidatePath(`/[locale]/admin/puppys/${puppyId}/edit`, 'page');
 
     return { success: true, data: puppy };
   } catch (error) {
@@ -100,7 +115,14 @@ export async function getAllPuppiesAction() {
 export async function deletePuppyAction(id: string) {
   try {
     await requireAdmin();
-    await deletePuppyUseCase.execute({ id });
+
+    const parsedId = puppyIdSchema.safeParse(id);
+    if (!parsedId.success) {
+      logValidationIssues('deletePuppyAction', parsedId.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    await deletePuppyUseCase.execute({ id: String(parsedId.data) });
 
     revalidatePath('/[locale]/admin/puppys', 'page');
 

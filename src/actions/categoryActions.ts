@@ -17,6 +17,12 @@ import {
 import { CategoryFilters } from '@/lib/types/filters';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
+import { logValidationIssues } from '@/shared/validation/logValidationIssues';
+import {
+  categoryIdSchema,
+  categorySchema,
+  updateCategorySchema,
+} from '@/features/categories/schemas';
 
 export async function getAllCategoriesAction() {
   try {
@@ -61,7 +67,14 @@ export async function getCategoryWithPuppiesAction(id: number) {
 export async function createCategoryAction(data: CreateCategoryData) {
   try {
     await requireAdmin();
-    const category = await createCategoryUseCase.execute(data);
+
+    const parsed = categorySchema.safeParse(data);
+    if (!parsed.success) {
+      logValidationIssues('createCategoryAction', parsed.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    const category = await createCategoryUseCase.execute(parsed.data);
 
     revalidatePath('/[locale]/admin/categories', 'page');
 
@@ -81,13 +94,26 @@ export async function updateCategoryAction(
 ) {
   try {
     await requireAdmin();
+
+    const parsedId = categoryIdSchema.safeParse(id);
+    if (!parsedId.success) {
+      logValidationIssues('updateCategoryAction', parsedId.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    const parsed = updateCategorySchema.safeParse(data);
+    if (!parsed.success) {
+      logValidationIssues('updateCategoryAction', parsed.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
     const category = await updateCategoryUseCase.execute({
-      id: id.toString(),
-      ...data,
+      id: parsedId.data.toString(),
+      ...parsed.data,
     });
 
     revalidatePath('/[locale]/admin/categories', 'page');
-    revalidatePath(`/[locale]/admin/categories/${id}/edit`, 'page');
+    revalidatePath(`/[locale]/admin/categories/${parsedId.data}/edit`, 'page');
 
     return { success: true, data: category };
   } catch (error) {
@@ -102,7 +128,14 @@ export async function updateCategoryAction(
 export async function deleteCategoryAction(id: number) {
   try {
     await requireAdmin();
-    await deleteCategoryUseCase.execute({ id: id.toString() });
+
+    const parsedId = categoryIdSchema.safeParse(id);
+    if (!parsedId.success) {
+      logValidationIssues('deleteCategoryAction', parsedId.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    await deleteCategoryUseCase.execute({ id: parsedId.data.toString() });
 
     revalidatePath('/[locale]/admin/categories', 'page');
 
