@@ -10,7 +10,10 @@ interface HomeWhatsAppButtonProps {
 
 export default function HomeWhatsAppButton({ dict }: HomeWhatsAppButtonProps) {
   const handleClick = () => {
-    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+    if (
+      typeof window !== 'undefined' &&
+      (window as any).gtag_report_conversion
+    ) {
       (window as any).gtag_report_conversion();
     }
     openBasicWhatsAppContact(dict);
