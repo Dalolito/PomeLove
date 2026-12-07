@@ -2,7 +2,10 @@
 
 export default function FooterPhoneButton() {
   const handleClick = () => {
-    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+    if (
+      typeof window !== 'undefined' &&
+      (window as any).gtag_report_conversion
+    ) {
       (window as any).gtag_report_conversion();
     }
     window.open('https://wa.me/573004439574', '_blank', 'noopener,noreferrer');
