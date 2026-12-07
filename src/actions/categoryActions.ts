@@ -16,6 +16,7 @@ import {
 } from '@/domain/entities/Category';
 import { CategoryFilters } from '@/lib/types/filters';
 import { revalidatePath } from 'next/cache';
+import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 
 export async function getAllCategoriesAction() {
   try {
@@ -59,12 +60,16 @@ export async function getCategoryWithPuppiesAction(id: number) {
 
 export async function createCategoryAction(data: CreateCategoryData) {
   try {
+    await requireAdmin();
     const category = await createCategoryUseCase.execute(data);
 
     revalidatePath('/[locale]/admin/categories', 'page');
 
     return { success: true, data: category };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error creating category:', error);
     return { success: false, error: 'CREATE_CATEGORY_FAILED' };
   }
@@ -75,6 +80,7 @@ export async function updateCategoryAction(
   data: UpdateCategoryData
 ) {
   try {
+    await requireAdmin();
     const category = await updateCategoryUseCase.execute({
       id: id.toString(),
       ...data,
@@ -85,6 +91,9 @@ export async function updateCategoryAction(
 
     return { success: true, data: category };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error updating category:', error);
     return { success: false, error: 'UPDATE_CATEGORY_FAILED' };
   }
@@ -92,12 +101,16 @@ export async function updateCategoryAction(
 
 export async function deleteCategoryAction(id: number) {
   try {
+    await requireAdmin();
     await deleteCategoryUseCase.execute({ id: id.toString() });
 
     revalidatePath('/[locale]/admin/categories', 'page');
 
     return { success: true };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error deleting category:', error);
     return { success: false, error: 'DELETE_CATEGORY_FAILED' };
   }

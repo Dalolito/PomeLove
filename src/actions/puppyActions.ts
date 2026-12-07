@@ -12,9 +12,11 @@ import {
 import { CreatePuppyData, UpdatePuppyData } from '@/domain/entities/Puppy';
 import { PuppyFilters } from '@/lib/types/filters';
 import { revalidatePath } from 'next/cache';
+import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 
 export async function createPuppyAction(data: CreatePuppyData) {
   try {
+    await requireAdmin();
     if (data.description_es && data.description_es.length > 1000) {
       return { success: false, error: 'DESCRIPTION_ES_TOO_LONG' };
     }
@@ -31,6 +33,9 @@ export async function createPuppyAction(data: CreatePuppyData) {
 
     return { success: true, data: puppy };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error creating puppy:', error);
     return { success: false, error: 'CREATE_PUPPY_FAILED' };
   }
@@ -38,6 +43,7 @@ export async function createPuppyAction(data: CreatePuppyData) {
 
 export async function updatePuppyAction(id: string, data: UpdatePuppyData) {
   try {
+    await requireAdmin();
     if (data.description_es && data.description_es.length > 1000) {
       return { success: false, error: 'DESCRIPTION_ES_TOO_LONG' };
     }
@@ -63,6 +69,9 @@ export async function updatePuppyAction(id: string, data: UpdatePuppyData) {
 
     return { success: true, data: puppy };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error updating puppy:', error);
     return { success: false, error: 'UPDATE_PUPPY_FAILED' };
   }
@@ -90,12 +99,16 @@ export async function getAllPuppiesAction() {
 
 export async function deletePuppyAction(id: string) {
   try {
+    await requireAdmin();
     await deletePuppyUseCase.execute({ id });
 
     revalidatePath('/[locale]/admin/puppys', 'page');
 
     return { success: true };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error deleting puppy:', error);
     return { success: false, error: 'DELETE_PUPPY_FAILED' };
   }
