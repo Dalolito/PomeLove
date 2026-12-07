@@ -398,9 +398,9 @@
   },
   "errors": {
     "invalid_credentials": "Incorrect username or password",
-    "server_misconfigured": "The server is not configured correctly. Contact the administrator.",
+    "server_misconfigured": "Server configuration error. Contact the site administrator.",
     "too_many_attempts": "Too many failed attempts. Wait 15 minutes and try again.",
-    "validation_failed": "The submitted data is not valid.",
+    "validation_failed": "Some fields are not valid. Check them and try again.",
     "unauthorized": "Your session expired. Please sign in again.",
     "unexpected": "An unexpected error occurred. Please try again."
   }
