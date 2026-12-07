@@ -43,3 +43,8 @@ next-env.d.ts
 # uploaded files
 public/uploads/*
 !public/uploads/.gitkeep
+!.env.example
+
+# claude code (personal)
+CLAUDE.local.md
+.claude/settings.local.json
