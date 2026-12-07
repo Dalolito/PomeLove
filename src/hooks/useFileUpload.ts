@@ -4,19 +4,23 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 import { uploadMediaAction } from '@/actions/uploadActions';
 import { replaceText } from '@/lib/utils/textUtils';
+import type { Dictionary } from '@/lib/types/dictionary';
+import { useAdminActionError } from '@/hooks/useAdminActionError';
 import { BYTES_PER_MB, getMaxUploadSizeMb } from '@/features/media/constants';
 
 interface UseFileUploadProps {
   maxFiles: number;
-  fileSizeErrorText: string;
+  dict: Dictionary;
   onMediaChange?: (files: MediaFile[]) => void;
 }
 
 export function useFileUpload({
   maxFiles,
-  fileSizeErrorText,
+  dict,
   onMediaChange,
 }: UseFileUploadProps) {
+  const showActionError = useAdminActionError(dict);
+  const uploadErrors = dict.admin.media.upload.errors;
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [uploadingFiles, setUploadingFiles] = useState<Set<string>>(new Set());
@@ -98,12 +102,18 @@ export function useFileUpload({
           });
         } else {
           removeFile(fileId);
-          const errorMessage = result.error || 'Upload failed';
+          const errorMessage = showActionError(
+            result.error,
+            uploadErrors.uploadFailed
+          );
           setErrors(prev => [...prev, `${file.name}: ${errorMessage}`]);
         }
       } catch {
         removeFile(fileId);
-        setErrors(prev => [...prev, `${file.name}: Upload failed`]);
+        setErrors(prev => [
+          ...prev,
+          `${file.name}: ${uploadErrors.uploadFailed}`,
+        ]);
       } finally {
         setUploadingFiles(prev => {
           const newSet = new Set(prev);
@@ -112,7 +122,7 @@ export function useFileUpload({
         });
       }
     },
-    [updateFile, removeFile]
+    [updateFile, removeFile, showActionError, uploadErrors.uploadFailed]
   );
 
   const handleFiles = useCallback(
@@ -132,7 +142,7 @@ export function useFileUpload({
           .filter(file => !isWithinSizeLimit(file))
           .map(
             file =>
-              `${file.name}: ${replaceText(fileSizeErrorText, {
+              `${file.name}: ${replaceText(uploadErrors.fileSize, {
                 size: getMaxUploadSizeMb(file.type),
               })}`
           )
@@ -149,7 +159,7 @@ export function useFileUpload({
         await uploadFile(file, mediaFile.id);
       }
     },
-    [files.length, maxFiles, fileSizeErrorText, addFile, uploadFile]
+    [files.length, maxFiles, uploadErrors.fileSize, addFile, uploadFile]
   );
 
   const clearErrors = useCallback(() => {

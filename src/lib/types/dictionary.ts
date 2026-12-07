@@ -218,7 +218,7 @@ export interface Dictionary {
           fileSize: string;
           fileType: string;
           maxFiles: string;
-          uploadFailed?: string;
+          uploadFailed: string;
           [key: string]: string | undefined;
         };
       };

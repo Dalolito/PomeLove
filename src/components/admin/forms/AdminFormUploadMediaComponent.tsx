@@ -34,7 +34,7 @@ export default function UploadMediaComponent({
     setInitialFiles,
   } = useFileUpload({
     maxFiles,
-    fileSizeErrorText: dict.admin.media.upload.errors.fileSize,
+    dict,
     onMediaChange,
   });
 
