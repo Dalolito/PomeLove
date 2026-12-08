@@ -12,10 +12,16 @@ const ACTION_ID = '60abc';
 
 function buildRequest(
   path: string,
-  init: { method?: string; actionId?: string; cookie?: string } = {}
+  init: {
+    method?: string;
+    actionId?: string;
+    cookie?: string;
+    host?: string;
+  } = {}
 ): NextRequest {
   const headers = new Headers();
   if (init.actionId) headers.set('Next-Action', init.actionId);
+  if (init.host) headers.set('Host', init.host);
   if (init.cookie)
     headers.set('Cookie', `${SESSION_COOKIE_NAME}=${init.cookie}`);
   return new NextRequest(new URL(path, BASE_URL), {
@@ -78,5 +84,52 @@ describe('middleware', () => {
     );
 
     expect(redirectLocation(response)).toBeNull();
+  });
+});
+
+describe('middleware canonical domain', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('sends another host to the canonical domain in production', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+
+    const response = await middleware(
+      buildRequest('/es/catalog?category=2', { host: 'www.pomeloves.com' })
+    );
+
+    expect(response.status).toBe(301);
+    expect(redirectLocation(response)).toBe(
+      'https://pomeloves.com/es/catalog?category=2'
+    );
+  });
+
+  it.each(['pomeloves.com', 'localhost:3000', 'healthcheck.railway.app'])(
+    'serves %s without redirecting in production',
+    async host => {
+      vi.stubEnv('NODE_ENV', 'production');
+
+      const response = await middleware(buildRequest('/es/catalog', { host }));
+
+      expect(redirectLocation(response)).toBeNull();
+    }
+  );
+
+  it('does not redirect another host outside production', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+
+    const response = await middleware(
+      buildRequest('/es/catalog', { host: 'www.pomeloves.com' })
+    );
+
+    expect(redirectLocation(response)).toBeNull();
+  });
+
+  it('redirects the root to the default locale permanently', async () => {
+    const response = await middleware(buildRequest('/'));
+
+    expect(response.status).toBe(308);
+    expect(redirectLocation(response)).toBe(`${BASE_URL}/es`);
   });
 });

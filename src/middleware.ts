@@ -2,14 +2,33 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { SESSION_COOKIE_NAME, verifySession } from '@/shared/auth/sessionToken';
 import { DEFAULT_LOCALE, toLocale } from '@/shared/i18n/locales';
+import { CANONICAL_HOST, SITE_URL } from '@/shared/config/site';
 
 // any first segment, so unknown locales (/fr/admin) are protected too
 const ADMIN_PATH = /^\/[^/]+\/admin(\/|$)/;
 const LOGIN_PATH = /^\/[^/]+\/admin-login\/?$/;
 const LEGACY_ADMIN_PATH = /^\/admin(-login)?(\/|$)/;
 
+// local runs and Railway healthchecks must not be sent to the public domain
+const HOSTS_SERVED_AS_IS = [
+  CANONICAL_HOST,
+  'localhost',
+  '127.0.0.1',
+  'healthcheck.railway.app',
+];
+
 function redirectTo(path: string, request: NextRequest): NextResponse {
   return NextResponse.redirect(new URL(path, request.url));
+}
+
+function getCanonicalRedirect(request: NextRequest): NextResponse | null {
+  if (process.env.NODE_ENV !== 'production') return null;
+
+  const host = (request.headers.get('host') ?? '').split(':')[0];
+  if (HOSTS_SERVED_AS_IS.includes(host)) return null;
+
+  const { pathname, search } = request.nextUrl;
+  return NextResponse.redirect(`${SITE_URL}${pathname}${search}`, 301);
 }
 
 function isServerActionRequest(request: NextRequest): boolean {
@@ -17,10 +36,16 @@ function isServerActionRequest(request: NextRequest): boolean {
 }
 
 export async function middleware(request: NextRequest) {
+  const canonicalRedirect = getCanonicalRedirect(request);
+  if (canonicalRedirect) return canonicalRedirect;
+
   const { pathname } = request.nextUrl;
 
   if (pathname === '/') {
-    return redirectTo(`/${DEFAULT_LOCALE}`, request);
+    return NextResponse.redirect(
+      new URL(`/${DEFAULT_LOCALE}`, request.url),
+      308
+    );
   }
 
   if (LEGACY_ADMIN_PATH.test(pathname)) {
