@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { use } from 'react';
 import HeaderComponent from '@/components/layout/HeaderComponent';
 import FooterComponent from '@/components/layout/FooterComponent';
+import AnalyticsScripts from '@/features/analytics/components/analytics-scripts';
+import PageViewTracker from '@/features/analytics/components/page-view-tracker';
 
 export async function generateMetadata({
   params,
@@ -60,6 +62,9 @@ export default function LocaleLayout({
         currentLocale={locale}
         dict={dict}
       />
+
+      <AnalyticsScripts />
+      <PageViewTracker />
     </div>
   );
 }
