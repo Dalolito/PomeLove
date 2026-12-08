@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { getAllPuppiesAction } from '@/actions/puppyActions';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
 import CatalogContentComponent from '@/components/catalog/CatalogContentComponent';
-import { generateMetadata as generatePageMetadata } from '@/lib/utils/metadataUtils';
+import { buildPageMetadata } from '@/features/seo/metadata';
+import { toLocale } from '@/shared/i18n/locales';
 
 async function getDictionary(locale: string) {
   try {
@@ -26,11 +27,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const dict = await getDictionary(locale);
+  const pageMetadata = dict.metadata.catalog;
 
-  return generatePageMetadata({
-    dict,
-    page: 'catalog',
-    locale,
+  return buildPageMetadata({
+    locale: toLocale(locale),
+    path: '/catalog',
+    title: pageMetadata.title,
+    description: pageMetadata.description,
+    keywords: pageMetadata.keywords,
   });
 }
 

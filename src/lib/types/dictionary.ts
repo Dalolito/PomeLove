@@ -375,4 +375,9 @@ export interface Dictionary {
     unauthorized: string;
     unexpected: string;
   };
+  notFound: {
+    title: string;
+    description: string;
+    backHome: string;
+  };
 }

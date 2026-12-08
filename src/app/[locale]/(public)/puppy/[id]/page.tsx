@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 import { getPuppyDetailAction } from '@/actions/puppyActions';
 import PuppyDetailComponent from '@/components/puppy/PuppyDetailComponent';
 import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
-import { generateMetadata as generatePageMetadata } from '@/lib/utils/metadataUtils';
+import { replaceText } from '@/lib/utils/textUtils';
+import { buildPageMetadata } from '@/features/seo/metadata';
+import { toLocale } from '@/shared/i18n/locales';
 
 async function getDictionary(locale: string) {
   try {
@@ -30,24 +32,35 @@ export async function generateMetadata({
   const puppyResult = await getPuppyDetailAction(id);
 
   if (!puppyResult.success || !puppyResult.puppy) {
-    return {
-      title: `${dict.header.title} - Puppy Not Found`,
-    };
+    return { title: dict.notFound.title };
   }
 
   const puppy = puppyResult.puppy;
-  const description =
+  const puppyMetadata = dict.metadata.puppy;
+  const category = puppy.category?.name || dict.utils.fallbacks.noCategory;
+  const summary =
     getLocalizedDescription(puppy, locale).substring(0, 150) + '...';
+  const mainPhoto = puppy.media.find(media => media.type === 'image');
 
-  return generatePageMetadata({
-    dict,
-    page: 'puppy',
-    puppyData: {
+  return buildPageMetadata({
+    locale: toLocale(locale),
+    path: `/puppy/${id}`,
+    title: replaceText(puppyMetadata.titleTemplate, {
       name: puppy.name,
-      category: puppy.category?.name,
-      description: description,
+      category,
+    }),
+    description: replaceText(puppyMetadata.descriptionTemplate, {
+      category,
+      description: summary,
+    }),
+    keywords: replaceText(puppyMetadata.keywordsTemplate, {
+      name: puppy.name,
+      category,
+    }),
+    image: mainPhoto && {
+      url: mainPhoto.url,
+      alt: `${puppy.name} - ${category}`,
     },
-    locale,
   });
 }
 

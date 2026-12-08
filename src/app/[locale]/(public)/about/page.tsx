@@ -1,7 +1,8 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import AboutUsContentComponent from '@/components/about/AboutUsContentComponent';
-import { generateMetadata as generatePageMetadata } from '@/lib/utils/metadataUtils';
+import { buildPageMetadata } from '@/features/seo/metadata';
+import { toLocale } from '@/shared/i18n/locales';
 
 async function getDictionary(locale: string) {
   try {
@@ -22,11 +23,14 @@ export async function generateMetadata({
 }: AboutPageProps): Promise<Metadata> {
   const { locale } = await params;
   const dict = await getDictionary(locale);
+  const pageMetadata = dict.metadata.about;
 
-  return generatePageMetadata({
-    dict,
-    page: 'about',
-    locale,
+  return buildPageMetadata({
+    locale: toLocale(locale),
+    path: '/about',
+    title: pageMetadata.title,
+    description: pageMetadata.description,
+    keywords: pageMetadata.keywords,
   });
 }
 
