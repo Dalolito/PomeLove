@@ -75,7 +75,6 @@ export interface Dictionary {
     copyright: string;
     location?: string;
     phone: string;
-    facebookUrl: string;
   };
   admin: {
     menu: string;
