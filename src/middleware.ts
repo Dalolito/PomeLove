@@ -21,11 +21,18 @@ function redirectTo(path: string, request: NextRequest): NextResponse {
   return NextResponse.redirect(new URL(path, request.url));
 }
 
+// behind Railway's proxy the public host arrives in x-forwarded-host; host may be internal
+function getRequestHost(request: NextRequest): string {
+  const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0];
+  const host = forwardedHost?.trim() || request.headers.get('host') || '';
+  return host.split(':')[0];
+}
+
 function getCanonicalRedirect(request: NextRequest): NextResponse | null {
   if (process.env.NODE_ENV !== 'production') return null;
+  if (process.env.DISABLE_CANONICAL_REDIRECT === 'true') return null;
 
-  const host = (request.headers.get('host') ?? '').split(':')[0];
-  if (HOSTS_SERVED_AS_IS.includes(host)) return null;
+  if (HOSTS_SERVED_AS_IS.includes(getRequestHost(request))) return null;
 
   const { pathname, search } = request.nextUrl;
   return NextResponse.redirect(`${SITE_URL}${pathname}${search}`, 301);

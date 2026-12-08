@@ -17,11 +17,13 @@ function buildRequest(
     actionId?: string;
     cookie?: string;
     host?: string;
+    forwardedHost?: string;
   } = {}
 ): NextRequest {
   const headers = new Headers();
   if (init.actionId) headers.set('Next-Action', init.actionId);
   if (init.host) headers.set('Host', init.host);
+  if (init.forwardedHost) headers.set('X-Forwarded-Host', init.forwardedHost);
   if (init.cookie)
     headers.set('Cookie', `${SESSION_COOKIE_NAME}=${init.cookie}`);
   return new NextRequest(new URL(path, BASE_URL), {
@@ -115,6 +117,44 @@ describe('middleware canonical domain', () => {
       expect(redirectLocation(response)).toBeNull();
     }
   );
+
+  it('trusts x-forwarded-host over an internal host header', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+
+    const response = await middleware(
+      buildRequest('/es/catalog', {
+        host: 'pomelove.railway.internal:8080',
+        forwardedHost: 'pomeloves.com',
+      })
+    );
+
+    expect(redirectLocation(response)).toBeNull();
+  });
+
+  it('redirects when x-forwarded-host is another domain', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+
+    const response = await middleware(
+      buildRequest('/es/catalog', {
+        host: 'pomeloves.com',
+        forwardedHost: 'www.pomeloves.com, proxy.internal',
+      })
+    );
+
+    expect(response.status).toBe(301);
+    expect(redirectLocation(response)).toBe('https://pomeloves.com/es/catalog');
+  });
+
+  it('does not redirect when the kill switch is on', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('DISABLE_CANONICAL_REDIRECT', 'true');
+
+    const response = await middleware(
+      buildRequest('/es/catalog', { host: 'www.pomeloves.com' })
+    );
+
+    expect(redirectLocation(response)).toBeNull();
+  });
 
   it('does not redirect another host outside production', async () => {
     vi.stubEnv('NODE_ENV', 'development');
