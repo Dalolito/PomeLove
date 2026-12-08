@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Dictionary } from '@/lib/types/dictionary';
 import { openBasicWhatsAppContact } from '@/lib/utils/whatsappUtils';
+import { trackLead } from '@/features/analytics/tracking';
 
 interface HomeWhatsAppButtonProps {
   dict: Dictionary;
@@ -10,12 +11,7 @@ interface HomeWhatsAppButtonProps {
 
 export default function HomeWhatsAppButton({ dict }: HomeWhatsAppButtonProps) {
   const handleClick = () => {
-    if (
-      typeof window !== 'undefined' &&
-      (window as any).gtag_report_conversion
-    ) {
-      (window as any).gtag_report_conversion();
-    }
+    trackLead('general');
     openBasicWhatsAppContact(dict);
   };
 

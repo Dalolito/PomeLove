@@ -2,7 +2,6 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import type { Metadata } from 'next';
 import { generateMetadata as generatePageMetadata } from '@/lib/utils/metadataUtils';
-import AnalyticsProvider from '@/components/providers/AnalyticsProvider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -95,78 +94,12 @@ export default function RootLayout({
             __html: JSON.stringify(organizationSchema),
           }}
         />
-
-        {/* Google Pixel */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17521038351"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-17521038351');
-            `,
-          }}
-        />
-
-        {/* Meta Pixel Code */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '796967139337631');
-              fbq('track', 'PageView');
-            `,
-          }}
-        />
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: 'none' }}
-            src="https://www.facebook.com/tr?id=796967139337631&ev=PageView&noscript=1"
-          />
-        </noscript>
-        {/* End Meta Pixel Code */}
-
-        {/* Google Ads Conversion Script */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              function gtag_report_conversion(url) {
-                var callback = function () {
-                  if (typeof(url) != 'undefined') {
-                    window.location = url;
-                  }
-                };
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-17521038351/z_RSCNGhjZobEI-o16JB',
-                    'value': 3000.0,
-                    'currency': 'COP',
-                    'event_callback': callback
-                });
-                return false;
-              }
-            `,
-          }}
-        />
-        {/* End Google Ads Conversion Script */}
       </head>
       <body
         className={`${inter.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
-        <AnalyticsProvider>{children}</AnalyticsProvider>
+        {children}
       </body>
     </html>
   );

@@ -5,7 +5,7 @@ import { Puppy } from '@/domain/entities/Puppy';
 import { Category } from '@/domain/entities/Category';
 import { Dictionary } from '@/lib/types/dictionary';
 import { useCatalogFilters } from '@/hooks/useCatalogFilters';
-import { trackCatalogView } from '@/lib/utils/analyticsUtils';
+import { trackCatalogView } from '@/features/analytics/tracking';
 import CatalogHeaderComponent from '@/components/catalog/CatalogHeaderComponent';
 import CatalogFiltersComponent from '@/components/catalog/CatalogFiltersComponent';
 import PuppyGridComponent from '@/components/puppy/PuppyGridComponent';
