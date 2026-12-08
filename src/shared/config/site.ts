@@ -8,3 +8,11 @@ export const GOOGLE_ADS_LEAD_VALUE = 3000;
 export const GOOGLE_ADS_LEAD_CURRENCY = 'COP';
 
 export const META_PIXEL_ID = '796967139337631';
+
+export const CANONICAL_HOST = 'pomeloves.com';
+export const SITE_URL = `https://${CANONICAL_HOST}`;
+export const SITE_NAME = 'POMELOVE KOREA';
+export const SITE_ALTERNATE_NAME = 'PomeLove';
+
+export const SOCIAL_FACEBOOK_URL =
+  'https://www.facebook.com/catalina.londonoagudelo';

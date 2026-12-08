@@ -75,7 +75,6 @@ export interface Dictionary {
     copyright: string;
     location?: string;
     phone: string;
-    facebookUrl: string;
   };
   admin: {
     menu: string;
@@ -375,5 +374,10 @@ export interface Dictionary {
     validation_failed: string;
     unauthorized: string;
     unexpected: string;
+  };
+  notFound: {
+    title: string;
+    description: string;
+    backHome: string;
   };
 }
