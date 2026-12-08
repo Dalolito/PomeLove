@@ -9,6 +9,7 @@ import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
 import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
 import PuppyCardImageComponent from '@/components/ui/PuppyCardImageComponent';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import { trackLead } from '@/features/analytics/tracking';
 
 interface PuppyCardComponentProps {
   puppy: Puppy;
@@ -91,6 +92,7 @@ export default function PuppyCardComponent({
     (e: React.MouseEvent) => {
       e.preventDefault();
       e.stopPropagation();
+      trackLead(puppy.name);
       openWhatsAppContact(puppy, dict, locale);
     },
     [puppy, dict, locale]

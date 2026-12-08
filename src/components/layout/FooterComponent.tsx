@@ -104,7 +104,7 @@ export default function Footer({ title, currentLocale, dict }: FooterProps) {
                   height={16}
                   className="h-4 w-4"
                 />
-                <FooterPhoneButton />
+                <FooterPhoneButton phoneLabel={dict.footer.phone} />
               </p>
               <p className="flex items-center gap-2">
                 <svg

@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Dictionary } from '@/lib/types/dictionary';
 import { openBasicWhatsAppContact } from '@/lib/utils/whatsappUtils';
+import { trackLead } from '@/features/analytics/tracking';
 
 interface WhatsAppContactButtonProps {
   dict: Dictionary;
@@ -15,6 +16,7 @@ export default function WhatsAppContactButton({
   className = '',
 }: WhatsAppContactButtonProps) {
   const handleClick = () => {
+    trackLead('general');
     openBasicWhatsAppContact(dict);
   };
 

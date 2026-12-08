@@ -4,6 +4,7 @@ import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/lib/types/dictionary';
 import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import { trackLead } from '@/features/analytics/tracking';
 
 interface PuppyDetailContactComponentProps {
   puppy: Puppy;
@@ -19,6 +20,7 @@ export default function PuppyDetailContactComponent({
   className = '',
 }: PuppyDetailContactComponentProps) {
   const handleWhatsAppContact = () => {
+    trackLead(puppy.name);
     openWhatsAppContact(puppy, dict, locale);
   };
 
