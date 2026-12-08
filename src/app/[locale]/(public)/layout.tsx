@@ -1,28 +1,10 @@
-import type { Metadata } from 'next';
 import { use } from 'react';
 import HeaderComponent from '@/components/layout/HeaderComponent';
 import FooterComponent from '@/components/layout/FooterComponent';
 import AnalyticsScripts from '@/features/analytics/components/analytics-scripts';
 import PageViewTracker from '@/features/analytics/components/page-view-tracker';
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const dict = await getDictionary(locale);
-
-  return {
-    title: `${dict.header.title} - ${dict.header.subtitle}`,
-    description: dict.header.experience,
-    openGraph: {
-      title: dict.header.subtitle,
-      description: dict.header.experience,
-      locale: locale,
-    },
-  };
-}
+import JsonLd from '@/features/seo/components/json-ld';
+import { buildOrganizationSchema } from '@/features/seo/structured-data';
 
 async function getDictionary(locale: string) {
   try {
@@ -46,6 +28,8 @@ export default function LocaleLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <JsonLd data={buildOrganizationSchema()} />
+
       {/* Header with navigation and hamburger menu */}
       <HeaderComponent
         title={dict.header.title}

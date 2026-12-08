@@ -3,6 +3,10 @@ export const DEFAULT_LOCALE = 'es';
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
+export function isLocale(value: unknown): value is Locale {
+  return SUPPORTED_LOCALES.some(locale => locale === value);
+}
+
 export function toLocale(value: unknown): Locale {
-  return SUPPORTED_LOCALES.find(locale => locale === value) ?? DEFAULT_LOCALE;
+  return isLocale(value) ? value : DEFAULT_LOCALE;
 }
