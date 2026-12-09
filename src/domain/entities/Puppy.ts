@@ -1,5 +1,5 @@
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import { Category } from './Category';
+import { Category } from '@/domain/entities/Category';
 
 /**
  * @interface Puppy

@@ -2,7 +2,7 @@
 
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { aboutMedia } from '@/lib/data/aboutMedia';
-import AboutUsMediaCarouselComponent from './AboutUsMediaCarouselComponent';
+import AboutUsMediaCarouselComponent from '@/components/about/AboutUsMediaCarouselComponent';
 
 interface AboutUsBreedingProps {
   dict: Dictionary;
