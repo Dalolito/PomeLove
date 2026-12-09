@@ -6,21 +6,21 @@ import SimpleCarouselComponent from '@/components/puppy/SimpleCarouselComponent'
 
 interface PuppyDetailGalleryComponentProps {
   media: MediaFile[];
-  puppyName: string;
+  imageAlt: string;
   dict: Dictionary;
   className?: string;
 }
 
 export default function PuppyDetailGalleryComponent({
   media,
-  puppyName,
+  imageAlt,
   dict,
   className = '',
 }: PuppyDetailGalleryComponentProps) {
   return (
     <SimpleCarouselComponent
       media={media}
-      puppyName={puppyName}
+      imageAlt={imageAlt}
       className={className}
     />
   );

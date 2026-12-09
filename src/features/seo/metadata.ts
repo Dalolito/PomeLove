@@ -38,7 +38,7 @@ export function buildPageUrl(locale: Locale, path: string): string {
   return `${SITE_URL}/${locale}${path}`;
 }
 
-function buildLanguageAlternates(path: string): Record<string, string> {
+export function buildLanguageAlternates(path: string): Record<string, string> {
   const languages: Record<string, string> = Object.fromEntries(
     SUPPORTED_LOCALES.map(locale => [locale, buildPageUrl(locale, path)])
   );
