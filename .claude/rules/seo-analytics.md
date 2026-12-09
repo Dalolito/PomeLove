@@ -2,10 +2,10 @@
 paths:
   - 'src/app/**'
   - 'src/features/seo/**'
-  - 'src/features/analytics/**'
+  - 'src/shared/analytics/**'
   - 'src/lib/utils/metadataUtils.ts'
   - 'src/lib/utils/analyticsUtils.ts'
-  - 'src/dictionaries/**'
+  - 'src/shared/i18n/messages/**'
 ---
 
 # SEO, AI discoverability and analytics
@@ -45,7 +45,7 @@ The business lives on people finding it: through Google, Google/Meta ads, and AI
 
 ## Analytics and ads
 
-- A single tracking module (`features/analytics`) wraps `gtag`/`fbq`. Components call typed functions such as `trackWhatsAppClick({ puppyId, source })`, never `window.gtag`.
+- A single tracking module (`shared/analytics`) wraps `gtag`/`fbq`. Components call typed functions such as `trackWhatsAppClick({ puppyId, source })`, never `window.gtag`.
 - Load tags with `next/script` (`afterInteractive`), not raw `<script>` tags in `<head>`.
 - Use GA4 for analytics (via GTM, or gtag with the GA4 ID) next to the Google Ads tag and the Meta Pixel. IDs come from env vars.
 - Use the GA4 recommended event names:

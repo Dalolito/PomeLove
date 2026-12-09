@@ -16,7 +16,7 @@ The goals right now:
 - Tailwind CSS v4
 - Prisma 6 + MySQL
 - Cloudinary for puppy media
-- i18n: `es` (default) and `en`, using JSON dictionaries in `src/dictionaries/`
+- i18n: `es` (default) and `en`, using JSON dictionaries in `src/shared/i18n/messages/`
 - Hosting: Railway (app service + MySQL service). Migrations run on start (`prisma migrate deploy`).
 - Tracking: Google Ads tag, Meta Pixel. GA4 is not set up yet.
 - Node 22 (`.nvmrc`)
@@ -41,18 +41,24 @@ Local database: `docker compose up -d mysql`. Then set `DATABASE_URL` in `.env.l
 
 ## Structure
 
-### Today: layer based
+### Today: migrating from layers to features
+
+Done:
 
 ```
 src/
-  app/[locale]/(public|admin|auth)/  routes
-  actions/                           server actions
-  application/useCases/              use case classes
-  domain/                            entities + repository interfaces
-  infrastructure/                    Prisma repositories + DI wiring
-  components/                        UI grouped by area
-  hooks/  lib/  dictionaries/
+  features/   admin-auth, seo, puppies/schemas.ts, categories/schemas.ts, media (moves to shared next)
+  shared/
+    analytics/   tracking module, scripts and page view tracker
+    auth/        session (server-only) and session token (edge-safe)
+    config/      site.ts (public constants) and env.ts (server-only, the only reader of process.env)
+    db/          Prisma client (server-only)
+    i18n/        locales, getDictionary (the only loader), Dictionary type, messages/es.json and en.json
+    components/  not-found-content
+    validation/
 ```
+
+Still layer based, removed feature by feature: `actions/`, `application/useCases/`, `domain/`, `infrastructure/`, `components/`, `hooks/`, `lib/`.
 
 ### Target: feature based
 
@@ -61,8 +67,8 @@ The code migrates to this structure **gradually, one feature per PR**:
 ```
 src/
   app/        routes only: compose the page, no logic, no Prisma
-  features/   puppies, categories, catalog, about, contact, admin-auth, media, seo, analytics
-  shared/     db client, i18n, ui components, config (site.ts), utils
+  features/   puppies (catalog, detail, admin), categories, about, admin-auth, seo
+  shared/     db, config (site.ts, env.ts), i18n, auth, analytics, media, contact, components (ui, layout, admin), hooks, utils, validation
 ```
 
 Boundaries are `app → features → shared`:
@@ -71,6 +77,9 @@ Boundaries are `app → features → shared`:
 - `shared` never imports from `features` or `app`.
 - Use `@/` imports only, never `../`.
 - No barrel `index.ts` files.
+- ESLint enforces these boundaries (`no-restricted-imports` in `eslint.config.mjs`).
+- `process.env` is read only in `shared/config/env.ts`, through functions that validate on call, never on import.
+- Load dictionaries only with `getDictionary` from `shared/i18n/get-dictionary.ts`.
 
 Inside a feature, create only what is needed:
 
@@ -97,7 +106,7 @@ Use-case classes and repository interfaces are **not** recreated in the new stru
    - Open Graph image
    - `<html lang>` matches the locale
 6. **Internal navigation uses `<Link>`**, never `router.push` for plain navigation, so crawlers can follow it.
-7. **Tracking goes through one module** (`features/analytics`). Do not call `gtag`/`fbq` directly from components.
+7. **Tracking goes through one module** (`shared/analytics`). Do not call `gtag`/`fbq` directly from components.
 8. Server Components by default. `'use client'` only in leaf components that need state, effects or browser events. It never goes in `page.tsx` or `layout.tsx`.
 9. Images use `next/image`. Videos and heavy media live in Cloudinary, not in `public/`.
 10. Never run `prisma migrate reset`, `db:reset` or destructive SQL against a non-local database.
