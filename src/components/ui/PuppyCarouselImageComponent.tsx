@@ -177,7 +177,6 @@ export default function PuppyCarouselImageComponent({
         onClick={onClick}
         loading={isMobile ? 'eager' : priority ? 'eager' : 'lazy'}
         decoding="async"
-        crossOrigin="anonymous"
         referrerPolicy="no-referrer-when-downgrade"
       />
     </div>
