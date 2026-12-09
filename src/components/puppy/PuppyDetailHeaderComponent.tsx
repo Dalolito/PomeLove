@@ -1,6 +1,6 @@
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
 
 interface PuppyDetailHeaderComponentProps {
   puppy: Puppy;
@@ -66,13 +66,13 @@ export default function PuppyDetailHeaderComponent({
         </div>
 
         <div className="flex gap-3">
-          <PrimaryButtonComponent
+          <PrimaryButton
             href={`/${locale}/catalog`}
             size="md"
             className="whitespace-nowrap"
           >
             ← {dict.buttons.back_to_catalog}
-          </PrimaryButtonComponent>
+          </PrimaryButton>
         </div>
       </div>
     </div>

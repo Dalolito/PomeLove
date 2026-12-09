@@ -1,7 +1,7 @@
 'use client';
 
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
+import SecondaryButton from '@/shared/components/ui/secondary-button';
 
 interface FormActionButtonsProps {
   primaryText: string;
@@ -38,16 +38,16 @@ export default function FormActionButtons({
 
   return (
     <div className={`${containerClasses} ${className}`}>
-      <SecondaryButtonComponent
+      <SecondaryButton
         onClick={onSecondaryClick}
         size={size}
         disabled={secondaryDisabled}
         fullWidth={layout === 'vertical' ? fullWidth : false}
       >
         {secondaryText}
-      </SecondaryButtonComponent>
+      </SecondaryButton>
 
-      <PrimaryButtonComponent
+      <PrimaryButton
         type={primaryType}
         onClick={onPrimaryClick}
         size={size}
@@ -56,7 +56,7 @@ export default function FormActionButtons({
         fullWidth={layout === 'vertical' ? fullWidth : false}
       >
         {primaryText}
-      </PrimaryButtonComponent>
+      </PrimaryButton>
     </div>
   );
 }

@@ -12,7 +12,7 @@ interface FormInputProps {
   max?: string;
 }
 
-export default function FormInputComponent({
+export default function FormInput({
   type,
   value,
   onChange,

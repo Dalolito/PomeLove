@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import FormInputComponent from '@/components/ui/FormInputComponent';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import FormInput from '@/shared/components/ui/form-input';
+import PrimaryButton from '@/shared/components/ui/primary-button';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import { loginAction } from '@/features/admin-auth/actions';
 import type { LoginErrorCode } from '@/features/admin-auth/constants';
@@ -58,7 +58,7 @@ export default function LoginForm({
           </div>
         )}
 
-        <FormInputComponent
+        <FormInput
           type="text"
           name="username"
           label={loginText.username}
@@ -67,7 +67,7 @@ export default function LoginForm({
           disabled={isLoading}
         />
 
-        <FormInputComponent
+        <FormInput
           type="password"
           name="password"
           label={loginText.password}
@@ -76,14 +76,14 @@ export default function LoginForm({
           disabled={isLoading}
         />
 
-        <PrimaryButtonComponent
+        <PrimaryButton
           type="submit"
           fullWidth
           loading={isLoading}
           disabled={isLoading}
         >
           {isLoading ? loginText.submitting : loginText.submit}
-        </PrimaryButtonComponent>
+        </PrimaryButton>
       </form>
     </div>
   );

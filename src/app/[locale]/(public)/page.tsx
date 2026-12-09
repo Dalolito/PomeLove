@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import PuppyAvailableListComponent from '@/components/puppy/PuppyAvailableListComponent';
 import PuppyCardSkeletonComponent from '@/components/puppy/PuppyCardSkeletonComponent';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
+import SecondaryButton from '@/shared/components/ui/secondary-button';
 import HomeWhatsAppButton from '@/components/ui/HomeWhatsAppButton';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildWebSiteSchema } from '@/features/seo/structured-data';
@@ -90,21 +90,21 @@ export default function HomePage({
             </div>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-6">
-              <PrimaryButtonComponent
+              <PrimaryButton
                 size="xl"
                 href={`/${locale}/catalog`}
                 className="transform bg-gradient-to-r from-blue-600 to-blue-700 shadow-lg transition-all duration-200 hover:scale-105 hover:from-blue-700 hover:to-blue-800"
               >
                 🐕 {dict.buttons.search_puppy}
-              </PrimaryButtonComponent>
+              </PrimaryButton>
 
-              <SecondaryButtonComponent
+              <SecondaryButton
                 size="xl"
                 href={`/${locale}/about`}
                 className="transform border-2 border-gray-300 bg-white shadow-lg transition-all duration-200 hover:scale-105 hover:border-gray-400 hover:bg-gray-50"
               >
                 ℹ️ {dict.buttons.about_us}
-              </SecondaryButtonComponent>
+              </SecondaryButton>
             </div>
           </div>
         </div>
@@ -131,13 +131,13 @@ export default function HomePage({
           </Suspense>
 
           <div className="text-center">
-            <PrimaryButtonComponent
+            <PrimaryButton
               size="lg"
               href={`/${locale}/catalog`}
               className="transform bg-gradient-to-r from-emerald-600 to-emerald-700 shadow-lg transition-all duration-200 hover:scale-105 hover:from-emerald-700 hover:to-emerald-800"
             >
               {dict.home.viewAllPuppies}
-            </PrimaryButtonComponent>
+            </PrimaryButton>
           </div>
         </div>
       </section>

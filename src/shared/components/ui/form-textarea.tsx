@@ -10,7 +10,7 @@ interface FormTextareaProps {
   showCharCount?: boolean;
 }
 
-export default function FormTextareaComponent({
+export default function FormTextarea({
   value,
   onChange,
   label,

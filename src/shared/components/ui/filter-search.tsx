@@ -10,7 +10,7 @@ interface FilterSearchProps {
   className?: string;
 }
 
-export default function FilterSearchComponent({
+export default function FilterSearch({
   value,
   onChange,
   placeholder = 'Search...',

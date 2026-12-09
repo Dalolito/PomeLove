@@ -16,7 +16,7 @@ interface ButtonProps {
   className?: string;
 }
 
-export default function BaseButtonComponent({
+export default function BaseButton({
   children,
   onClick,
   href,

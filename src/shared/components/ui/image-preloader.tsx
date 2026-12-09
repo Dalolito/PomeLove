@@ -6,7 +6,7 @@ interface ImagePreloaderComponentProps {
   images: string[];
 }
 
-export default function ImagePreloaderComponent({
+export default function ImagePreloader({
   images,
 }: ImagePreloaderComponentProps) {
   useEffect(() => {

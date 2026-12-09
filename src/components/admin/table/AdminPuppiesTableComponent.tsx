@@ -1,5 +1,5 @@
 import AdminPuppiesTableRowComponent from '@/components/admin/table/AdminPuppiesTableRowComponent';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { Puppy } from '@/domain/entities/Puppy';
 import { replaceText } from '@/shared/i18n/replace-text';
@@ -57,12 +57,12 @@ export default function AdminPuppiesTableComponent({
               : dict.admin.table.empty.description}
           </p>
           {!hasActiveFilters && (
-            <PrimaryButtonComponent
+            <PrimaryButton
               href={`/${locale}/admin/puppys/create`}
               className="rounded-lg"
             >
               {dict.admin.table.empty.button}
-            </PrimaryButtonComponent>
+            </PrimaryButton>
           )}
         </div>
       </div>
@@ -91,12 +91,12 @@ export default function AdminPuppiesTableComponent({
               )}
             </div>
           </div>
-          <PrimaryButtonComponent
+          <PrimaryButton
             href={`/${locale}/admin/puppys/create`}
             className="w-full sm:w-auto"
           >
             + {dict.admin.table.actions.newPet}
-          </PrimaryButtonComponent>
+          </PrimaryButton>
         </div>
       </div>
 

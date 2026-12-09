@@ -1,9 +1,9 @@
 'use client';
 
 import { CategoryFilters } from '@/lib/types/filters';
-import FilterSelectComponent from '@/components/ui/FilterSelectComponent';
-import FilterSearchComponent from '@/components/ui/FilterSearchComponent';
-import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
+import FilterSelect from '@/shared/components/ui/filter-select';
+import FilterSearch from '@/shared/components/ui/filter-search';
+import SecondaryButton from '@/shared/components/ui/secondary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface AdminCategoriesFiltersComponentProps {
@@ -58,17 +58,17 @@ export default function AdminCategoriesFiltersComponent({
           {dict.admin.categories.filters?.title || 'Search Filters'}
         </h3>
         {hasActiveFilters && (
-          <SecondaryButtonComponent
+          <SecondaryButton
             onClick={onClearFilters}
             size="sm"
             className="text-xs"
           >
             {dict.admin.categories.filters?.clearFilters || 'Clear filters'}
-          </SecondaryButtonComponent>
+          </SecondaryButton>
         )}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <FilterSearchComponent
+        <FilterSearch
           value={filters.search || ''}
           onChange={onSearchChange}
           placeholder={
@@ -77,13 +77,13 @@ export default function AdminCategoriesFiltersComponent({
           }
           label={dict.admin.categories.filters?.searchLabel || 'Search'}
         />
-        <FilterSelectComponent
+        <FilterSelect
           value={filters.sortBy || 'name'}
           onChange={value => onFilterChange('sortBy', value)}
           label={dict.admin.categories.filters?.sortBy || 'Sort by'}
           options={sortByOptions}
         />
-        <FilterSelectComponent
+        <FilterSelect
           value={filters.sortOrder || 'asc'}
           onChange={value => onFilterChange('sortOrder', value)}
           label={dict.admin.categories.filters?.sortOrder || 'Order'}

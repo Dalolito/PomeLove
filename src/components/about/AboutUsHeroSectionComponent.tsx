@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
 import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
 
 interface AboutUsHeroProps {
@@ -52,13 +52,13 @@ export default function AboutUsHeroSectionComponent({
           </p>
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <PrimaryButtonComponent
+            <PrimaryButton
               href={`/${locale}/catalog`}
               size="xl"
               className="transform bg-gradient-to-r from-red-500 to-orange-500 shadow-lg transition-all duration-300 hover:scale-105 hover:from-red-600 hover:to-orange-600"
             >
               🐕 {dict.about?.hero?.cta || 'Conoce nuestros cachorros'}
-            </PrimaryButtonComponent>
+            </PrimaryButton>
           </div>
         </div>
       </div>

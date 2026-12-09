@@ -3,7 +3,7 @@
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
 
@@ -40,7 +40,7 @@ export default function PuppyDetailContactComponent({
       <p className="mb-6 text-gray-600">{dict.home.contactDescription}</p>
 
       <div className="space-y-3">
-        <PrimaryButtonComponent
+        <PrimaryButton
           onClick={handleWhatsAppContact}
           fullWidth
           size="lg"
@@ -56,9 +56,9 @@ export default function PuppyDetailContactComponent({
               ? dict.buttons.ask_about_puppy
               : dict.buttons.ask_about_similar}
           </span>
-        </PrimaryButtonComponent>
+        </PrimaryButton>
 
-        <PrimaryButtonComponent
+        <PrimaryButton
           onClick={handleFacebookContact}
           fullWidth
           size="lg"
@@ -70,7 +70,7 @@ export default function PuppyDetailContactComponent({
             className="mr-2 h-7 w-7"
           />
           {dict.home.facebookText}
-        </PrimaryButtonComponent>
+        </PrimaryButton>
       </div>
 
       <div className="mt-6 border-t border-gray-200 pt-6 text-center">

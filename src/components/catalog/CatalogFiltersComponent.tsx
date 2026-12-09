@@ -3,8 +3,8 @@
 import { Category } from '@/domain/entities/Category';
 import { CatalogFilters } from '@/lib/types/filters';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import FilterSelectComponent from '@/components/ui/FilterSelectComponent';
-import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
+import FilterSelect from '@/shared/components/ui/filter-select';
+import SecondaryButton from '@/shared/components/ui/secondary-button';
 
 interface CatalogFiltersComponentProps {
   categories: Category[];
@@ -90,32 +90,32 @@ export default function CatalogFiltersComponent({
           {dict.catalog.filters.title}
         </h3>
         {hasActiveFilters && (
-          <SecondaryButtonComponent
+          <SecondaryButton
             onClick={onClearFilters}
             size="sm"
             className="text-xs"
           >
             {dict.catalog.filters.clearFilters}
-          </SecondaryButtonComponent>
+          </SecondaryButton>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <FilterSelectComponent
+        <FilterSelect
           value={filters.categoryId || ''}
           onChange={value => onFilterChange('categoryId', value || undefined)}
           label={dict.catalog.filters.category}
           options={categoryOptions}
         />
 
-        <FilterSelectComponent
+        <FilterSelect
           value={filters.gender || 'all'}
           onChange={value => onFilterChange('gender', value)}
           label={dict.catalog.filters.gender}
           options={genderOptions}
         />
 
-        <FilterSelectComponent
+        <FilterSelect
           value={getAvailabilityValue()}
           onChange={handleAvailabilityChange}
           label={dict.catalog.filters.availability}

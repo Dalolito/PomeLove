@@ -7,7 +7,7 @@ interface FilterSelectProps {
   className?: string;
 }
 
-export default function FilterSelectComponent({
+export default function FilterSelect({
   value,
   onChange,
   label,

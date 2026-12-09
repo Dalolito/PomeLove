@@ -2,7 +2,7 @@ import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { getFilteredPuppiesAction } from '@/actions/puppyActions';
 import PuppyGridComponent from '@/components/puppy/PuppyGridComponent';
-import ImagePreloaderComponent from '@/components/ui/ImagePreloaderComponent';
+import ImagePreloader from '@/shared/components/ui/image-preloader';
 
 const PRELOADED_IMAGES = 6;
 
@@ -51,7 +51,7 @@ export default async function PuppyAvailableListComponent({
 
   return (
     <>
-      <ImagePreloaderComponent images={priorityImages} />
+      <ImagePreloader images={priorityImages} />
       <PuppyGridComponent
         puppies={puppies}
         dict={dict}

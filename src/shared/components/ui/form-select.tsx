@@ -13,7 +13,7 @@ interface FormSelectProps {
   className?: string;
 }
 
-export default function FormSelectComponent({
+export default function FormSelect({
   value,
   onChange,
   label,

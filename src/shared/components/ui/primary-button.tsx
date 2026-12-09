@@ -1,6 +1,6 @@
-import BaseButtonComponent from '@/components/ui/baseButtonComponent';
+import BaseButton from '@/shared/components/ui/base-button';
 
-interface SecondaryButtonProps {
+interface PrimaryButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
   href?: string;
@@ -12,6 +12,6 @@ interface SecondaryButtonProps {
   className?: string;
 }
 
-export default function SecondaryButton(props: SecondaryButtonProps) {
-  return <BaseButtonComponent {...props} variant="outline" />;
+export default function PrimaryButton(props: PrimaryButtonProps) {
+  return <BaseButton {...props} variant="primary" />;
 }
