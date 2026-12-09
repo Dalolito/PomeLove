@@ -127,7 +127,7 @@ const fatherImages = [
 const motherImages = [
   'https://images.unsplash.com/photo-1547407139-3c921a66005c?w=400&h=300&fit=crop',
   'https://images.unsplash.com/photo-1558788353-f76d92427f16?w=400&h=300&fit=crop',
-  'https://images.unsplash.com/photo-1583511655826-05700d52be8d?w=400&h=300&fit=crop',
+  'https://images.unsplash.com/photo-1605568427561-40dd23c2acea?w=400&h=300&fit=crop',
   'https://images.unsplash.com/photo-1547407139-3c921a66005c?w=400&h=300&fit=crop',
   'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=300&fit=crop',
 ];
@@ -143,82 +143,41 @@ function getRandomElement<T>(array: T[]): T {
 }
 
 function generatePuppiesData(
-  categoriesCount: number,
+  categoryIds: number[],
   puppiesPerCategory: number
 ): PuppyData[] {
-  const puppies: PuppyData[] = [];
-
-  for (let categoryId = 1; categoryId <= categoriesCount; categoryId++) {
-    for (let i = 0; i < puppiesPerCategory; i++) {
+  return categoryIds.flatMap(categoryId =>
+    Array.from({ length: puppiesPerCategory }, () => {
       const randomAge = getRandomAge();
-      const puppy: PuppyData = {
+      return {
         name: getRandomElement(puppyNames),
         description_es: getRandomElement(puppyDescriptionsES),
         description_en: getRandomElement(puppyDescriptionsEN),
         ageYears: randomAge.years,
         ageMonths: randomAge.months,
         gender: Math.random() > 0.5 ? 'male' : 'female',
-        categoryId: categoryId,
+        categoryId,
         fatherImage: getRandomElement(fatherImages),
         motherImage: getRandomElement(motherImages),
         available: Math.random() > 0.3,
       };
-
-      puppies.push(puppy);
-    }
-  }
-
-  return puppies;
+    })
+  );
 }
 
 export async function seedPuppies(prisma: PrismaClient) {
-  let puppiesCreated = 0;
-
-  const categories = await prisma.category.findMany({
-    select: { id: true },
-  });
+  const categories = await prisma.category.findMany({ select: { id: true } });
 
   if (categories.length === 0) {
     throw new Error('No categories available. Run CategorySeeder first.');
   }
 
-  const categoriesCount = categories.length;
   const puppiesPerCategory = 3;
-  const puppiesData = generatePuppiesData(categoriesCount, puppiesPerCategory);
+  const puppiesData = generatePuppiesData(
+    categories.map(category => category.id),
+    puppiesPerCategory
+  );
+  const { count } = await prisma.puppy.createMany({ data: puppiesData });
 
-  for (const puppyData of puppiesData) {
-    const existingPuppy = await prisma.puppy.findFirst({
-      where: {
-        name: puppyData.name,
-        categoryId: puppyData.categoryId,
-      },
-    });
-
-    if (!existingPuppy) {
-      await prisma.puppy.create({
-        data: {
-          name: puppyData.name,
-          description_es: puppyData.description_es,
-          description_en: puppyData.description_en,
-          ageYears: puppyData.ageYears,
-          ageMonths: puppyData.ageMonths,
-          gender: puppyData.gender,
-          categoryId: puppyData.categoryId,
-          fatherImage: puppyData.fatherImage,
-          motherImage: puppyData.motherImage,
-          available: puppyData.available,
-        },
-      });
-      puppiesCreated++;
-      console.log(
-        `  Puppy created: ${puppyData.name} (Category: ${puppyData.categoryId})`
-      );
-    } else {
-      console.log(
-        `  Puppy already exists: ${puppyData.name} in category ${puppyData.categoryId}`
-      );
-    }
-  }
-
-  return { puppiesCreated };
+  return { puppiesCreated: count };
 }

@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '@/app/globals.css';
-import { SITE_NAME, SITE_URL } from '@/shared/config/site';
+import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/shared/config/site';
 import { isLocale } from '@/shared/i18n/locales';
 
 const inter = Inter({
@@ -39,8 +39,12 @@ export const metadata: Metadata = {
   },
   other: {
     'msapplication-TileImage': '/logo.png',
-    'msapplication-TileColor': '#ffffff',
+    'msapplication-TileColor': THEME_COLOR,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
 };
 
 export default async function LocaleLayout({

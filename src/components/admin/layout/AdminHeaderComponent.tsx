@@ -28,9 +28,9 @@ export default function AdminHeader({
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-500">
               <span className="text-sm font-bold text-white">P</span>
             </div>
-            <h1 className="text-lg font-bold tracking-tight text-slate-800">
+            <span className="text-lg font-bold tracking-tight text-slate-800">
               {title}
-            </h1>
+            </span>
           </Link>
 
           <div className="relative flex items-center gap-3">

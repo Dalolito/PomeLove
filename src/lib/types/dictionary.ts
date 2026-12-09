@@ -379,5 +379,6 @@ export interface Dictionary {
     title: string;
     description: string;
     backHome: string;
+    browseCatalog: string;
   };
 }
