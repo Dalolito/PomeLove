@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 
-interface PuppyCarouselImageComponentProps {
+interface MediaCarouselImageProps {
   src: string | null | undefined;
   alt: string;
   priority?: boolean;
@@ -41,7 +41,7 @@ function isPlaceholder(url: string): boolean {
   return url === PLACEHOLDER_SRC;
 }
 
-export default function PuppyCarouselImageComponent({
+export default function MediaCarouselImage({
   src,
   alt,
   priority = false,
@@ -49,7 +49,7 @@ export default function PuppyCarouselImageComponent({
   onClick,
   className = '',
   isMobile = false,
-}: PuppyCarouselImageComponentProps) {
+}: MediaCarouselImageProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);

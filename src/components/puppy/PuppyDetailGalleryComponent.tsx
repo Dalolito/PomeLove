@@ -1,6 +1,6 @@
 'use client';
 
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
+import { MediaFile } from '@/shared/media/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import SimpleCarouselComponent from '@/components/puppy/SimpleCarouselComponent';
 

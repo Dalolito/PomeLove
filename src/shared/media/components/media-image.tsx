@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from 'react';
 
-interface PuppyImageComponentProps {
+interface MediaImageProps {
   src: string | null | undefined;
   alt: string;
   className?: string;
@@ -12,14 +12,14 @@ interface PuppyImageComponentProps {
   title?: string;
 }
 
-export default function PuppyImageComponent({
+export default function MediaImage({
   src,
   alt,
   className = '',
   priority = false,
   onLoad,
   title,
-}: PuppyImageComponentProps) {
+}: MediaImageProps) {
   const [hasError, setHasError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [retryCount, setRetryCount] = useState(0);

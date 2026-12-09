@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import { uploadImageAction } from '@/actions/uploadActions';
-import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
+import { MediaFile } from '@/shared/media/types';
+import { uploadImageAction } from '@/shared/media/actions';
+import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
@@ -17,7 +17,7 @@ interface SingleImageUploadProps {
   uploadType?: 'puppies' | 'parents';
 }
 
-export default function AdminFormSingleImageUploadComponent({
+export default function SingleImageUpload({
   label,
   description,
   value,
@@ -103,11 +103,7 @@ export default function AdminFormSingleImageUploadComponent({
 
       {value ? (
         <div className="group relative mx-auto h-40 w-40 overflow-hidden rounded-lg border border-gray-200">
-          <PuppyImageComponent
-            src={value.url}
-            alt={label}
-            className="h-full w-full"
-          />
+          <MediaImage src={value.url} alt={label} className="h-full w-full" />
           <button
             type="button"
             onClick={handleRemove}

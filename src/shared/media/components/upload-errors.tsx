@@ -5,7 +5,7 @@ interface ErrorMessagesProps {
   className?: string;
 }
 
-export default function ErrorMessagesComponent({
+export default function UploadErrors({
   errors,
   className = '',
 }: ErrorMessagesProps) {

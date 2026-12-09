@@ -1,9 +1,9 @@
 'use client';
 
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import { formatFileSize } from '@/lib/utils/textUtils';
+import { MediaFile } from '@/shared/media/types';
+import { formatFileSize } from '@/shared/media/utils';
 import { replaceText } from '@/shared/i18n/replace-text';
-import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
+import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface FileGridProps {
@@ -15,7 +15,7 @@ interface FileGridProps {
   className?: string;
 }
 
-export default function FileGridComponent({
+export default function FileGrid({
   dict,
   files,
   maxFiles,
@@ -42,7 +42,7 @@ export default function FileGridComponent({
           >
             <div className="relative aspect-square bg-gray-100">
               {file.type === 'image' ? (
-                <PuppyImageComponent
+                <MediaImage
                   src={file.url}
                   alt={file.name}
                   className="h-full w-full"

@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import PuppyCarouselImageComponent from '@/components/ui/PuppyCarouselImageComponent';
+import { MediaFile } from '@/shared/media/types';
+import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
 
 interface SimpleCarouselComponentProps {
   media: MediaFile[];
@@ -77,10 +77,7 @@ export default function SimpleCarouselComponent({
         className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}
       >
         <div className="flex aspect-square items-center justify-center bg-gray-100">
-          <PuppyCarouselImageComponent
-            src="/placeholder-puppy.svg"
-            alt={imageAlt}
-          />
+          <MediaCarouselImage src="/placeholder-puppy.svg" alt={imageAlt} />
         </div>
       </div>
     );
@@ -190,10 +187,7 @@ export default function SimpleCarouselComponent({
         className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}
       >
         <div className="flex aspect-square items-center justify-center bg-gray-100">
-          <PuppyCarouselImageComponent
-            src="/placeholder-puppy.svg"
-            alt={imageAlt}
-          />
+          <MediaCarouselImage src="/placeholder-puppy.svg" alt={imageAlt} />
         </div>
       </div>
     );
@@ -253,7 +247,7 @@ export default function SimpleCarouselComponent({
               )}
             </>
           ) : (
-            <PuppyCarouselImageComponent
+            <MediaCarouselImage
               src={currentMedia.url}
               alt={`${imageAlt} ${selectedIndex + 1}`}
               className="cursor-pointer transition-transform duration-200 hover:scale-105"
@@ -372,7 +366,7 @@ export default function SimpleCarouselComponent({
                       </svg>
                     </div>
                   ) : (
-                    <PuppyCarouselImageComponent
+                    <MediaCarouselImage
                       src={mediaItem.url}
                       alt={`${imageAlt} ${index + 1}`}
                     />
@@ -438,7 +432,7 @@ export default function SimpleCarouselComponent({
                 Tu navegador no soporta el elemento de video.
               </video>
             ) : (
-              <PuppyCarouselImageComponent
+              <MediaCarouselImage
                 src={currentMedia.url}
                 alt={imageAlt}
                 className="h-full w-full object-contain"

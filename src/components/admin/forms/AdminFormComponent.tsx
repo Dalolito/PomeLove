@@ -2,10 +2,10 @@
 
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
+import { MediaFile } from '@/shared/media/types';
 import AdminFormBasicInfoComponent from '@/components/admin/forms/AdminFormBasicInfoComponent';
 import AdminFormParentsComponent from '@/components/admin/forms/AdminFormParentsComponent';
-import AdminFormUploadMediaComponent from '@/components/admin/forms/AdminFormUploadMediaComponent';
+import MediaUpload from '@/shared/media/components/media-upload';
 import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
 import { createPuppyAction } from '@/actions/puppyActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
@@ -165,7 +165,7 @@ export default function AdminFormComponent({
         />
 
         <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-          <AdminFormUploadMediaComponent
+          <MediaUpload
             dict={dict}
             maxFiles={10}
             onMediaChange={handleMediaChange}

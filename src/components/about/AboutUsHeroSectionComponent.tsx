@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import PrimaryButton from '@/shared/components/ui/primary-button';
-import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
+import MediaImage from '@/shared/media/components/media-image';
 
 interface AboutUsHeroProps {
   dict: Dictionary;
@@ -30,7 +30,7 @@ export default function AboutUsHeroSectionComponent({
           <source src="/media/sended-dog-8.mp4" type="video/mp4" />
         </video>
         {!videoLoaded && (
-          <PuppyImageComponent
+          <MediaImage
             src="/media/sended-dog-1.jpeg"
             alt="Hero background"
             className="h-full w-full object-cover opacity-40"

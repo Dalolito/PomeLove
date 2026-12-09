@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import { useFileUpload } from '@/hooks/useFileUpload';
-import UploadAreaComponent from '@/components/admin/forms/UploadAreaComponent';
-import FileGridComponent from '@/components/admin/forms/FileGridComponent';
-import ErrorMessagesComponent from '@/components/admin/forms/ErrorMessagesComponent';
+import { MediaFile } from '@/shared/media/types';
+import { useFileUpload } from '@/shared/media/use-file-upload';
+import UploadArea from '@/shared/media/components/upload-area';
+import FileGrid from '@/shared/media/components/file-grid';
+import UploadErrors from '@/shared/media/components/upload-errors';
 import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface UploadMediaComponentProps {
@@ -16,7 +16,7 @@ interface UploadMediaComponentProps {
   className?: string;
 }
 
-export default function UploadMediaComponent({
+export default function MediaUpload({
   dict,
   maxFiles = 10,
   initialFiles = [],
@@ -77,7 +77,7 @@ export default function UploadMediaComponent({
         </p>
       </div>
 
-      <UploadAreaComponent
+      <UploadArea
         dict={dict}
         maxFiles={maxFiles}
         isDragOver={isDragOver}
@@ -87,9 +87,9 @@ export default function UploadMediaComponent({
         onFileSelect={handleFileChange}
       />
 
-      <ErrorMessagesComponent errors={errors} />
+      <UploadErrors errors={errors} />
 
-      <FileGridComponent
+      <FileGrid
         dict={dict}
         files={files}
         maxFiles={maxFiles}

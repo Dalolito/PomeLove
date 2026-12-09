@@ -4,7 +4,7 @@ import {
   BYTES_PER_MB,
   getMaxUploadSizeMb,
   UPLOAD_TYPES,
-} from '@/features/media/constants';
+} from '@/shared/media/constants';
 
 export const uploadSchema = z
   .object({

@@ -12,7 +12,7 @@ import {
 import { CreatePuppyData, UpdatePuppyData } from '@/domain/entities/Puppy';
 import { PuppyFilters } from '@/lib/types/filters';
 import { revalidatePath } from 'next/cache';
-import { getCloudinaryCloudName } from '@/lib/cloudinary';
+import { getCloudinaryCloudName } from '@/shared/media/cloudinary';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
 import { buildPuppySchemas, puppyIdSchema } from '@/features/puppies/schemas';

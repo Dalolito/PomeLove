@@ -3,10 +3,7 @@
 import { useRef } from 'react';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import {
-  MAX_IMAGE_SIZE_MB,
-  MAX_VIDEO_SIZE_MB,
-} from '@/features/media/constants';
+import { MAX_IMAGE_SIZE_MB, MAX_VIDEO_SIZE_MB } from '@/shared/media/constants';
 
 interface UploadAreaProps {
   dict: Dictionary;
@@ -19,7 +16,7 @@ interface UploadAreaProps {
   className?: string;
 }
 
-export default function UploadAreaComponent({
+export default function UploadArea({
   dict,
   maxFiles,
   isDragOver,

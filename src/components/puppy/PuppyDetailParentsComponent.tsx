@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import PuppyCarouselImageComponent from '@/components/ui/PuppyCarouselImageComponent';
+import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
 import { validateImageUrl } from '@/lib/utils/imageUtils';
 
 interface PuppyDetailParentsComponentProps {
@@ -67,7 +67,7 @@ export default function PuppyDetailParentsComponent({
               {dict.admin.forms.fields.fatherImage}
             </h3>
             <div className="mx-auto h-40 w-40 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
-              <PuppyCarouselImageComponent
+              <MediaCarouselImage
                 src={validatedFatherImage}
                 alt="Padre"
                 className="cursor-pointer object-cover"
@@ -83,7 +83,7 @@ export default function PuppyDetailParentsComponent({
               {dict.admin.forms.fields.motherImage}
             </h3>
             <div className="mx-auto h-40 w-40 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
-              <PuppyCarouselImageComponent
+              <MediaCarouselImage
                 src={validatedMotherImage}
                 alt="Madre"
                 className="cursor-pointer object-cover"
@@ -120,7 +120,7 @@ export default function PuppyDetailParentsComponent({
           </button>
 
           <div className="relative flex h-[90vh] w-[90vw] items-center justify-center p-4">
-            <PuppyCarouselImageComponent
+            <MediaCarouselImage
               src={modalImage.src}
               alt={modalImage.alt}
               className="h-full w-full object-contain"

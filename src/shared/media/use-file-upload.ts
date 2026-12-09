@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import { uploadMediaAction } from '@/actions/uploadActions';
+import { MediaFile } from '@/shared/media/types';
+import { uploadMediaAction } from '@/shared/media/actions';
 import { replaceText } from '@/shared/i18n/replace-text';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
-import { BYTES_PER_MB, getMaxUploadSizeMb } from '@/features/media/constants';
+import { BYTES_PER_MB, getMaxUploadSizeMb } from '@/shared/media/constants';
 
 interface UseFileUploadProps {
   maxFiles: number;

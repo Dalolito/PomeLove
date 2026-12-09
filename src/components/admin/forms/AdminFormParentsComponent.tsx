@@ -1,6 +1,6 @@
-import AdminFormSingleImageUploadComponent from '@/components/admin/forms/AdminFormSingleImageUploadComponent';
+import SingleImageUpload from '@/shared/media/components/single-image-upload';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
+import { MediaFile } from '@/shared/media/types';
 
 interface ParentsData {
   fatherImage: MediaFile | null;
@@ -39,7 +39,7 @@ export default function AdminFormParentsComponent({
         {/* Father Section */}
         <div className="flex flex-col items-center p-4">
           <div className="w-full max-w-sm">
-            <AdminFormSingleImageUploadComponent
+            <SingleImageUpload
               label={dict.admin.forms.fields.fatherImage}
               description={dict.admin.forms.fields.fatherImage}
               value={data.fatherImage}
@@ -54,7 +54,7 @@ export default function AdminFormParentsComponent({
         {/* Mother Section */}
         <div className="flex flex-col items-center p-4">
           <div className="w-full max-w-sm">
-            <AdminFormSingleImageUploadComponent
+            <SingleImageUpload
               label={dict.admin.forms.fields.motherImage}
               description={dict.admin.forms.fields.motherImage}
               value={data.motherImage}

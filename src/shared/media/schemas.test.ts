@@ -4,8 +4,8 @@ import {
   getMaxUploadSizeMb,
   MAX_IMAGE_SIZE_MB,
   MAX_VIDEO_SIZE_MB,
-} from '@/features/media/constants';
-import { uploadSchema } from '@/features/media/schemas';
+} from '@/shared/media/constants';
+import { uploadSchema } from '@/shared/media/schemas';
 
 // a real File of that many bytes, without allocating it
 function buildFile(type: string, sizeMb: number): File {

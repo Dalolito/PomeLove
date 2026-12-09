@@ -1,9 +1,9 @@
 'use server';
 
-import { getCloudinary } from '@/lib/cloudinary';
+import { getCloudinary } from '@/shared/media/cloudinary';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
-import { uploadSchema } from '@/features/media/schemas';
+import { uploadSchema } from '@/shared/media/schemas';
 
 interface UploadResult {
   success: boolean;
