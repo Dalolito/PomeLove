@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import { getActionErrorMessage } from '@/lib/utils/actionErrorUtils';
 import { toLocale } from '@/shared/i18n/locales';
-import { SESSION_EXPIRED_REASON } from '@/features/admin-auth/constants';
+import { SESSION_EXPIRED_REASON } from '@/shared/auth/constants';
 
 // sends the admin back to the login when an action reports the session is gone
 export function useRedirectOnUnauthorized() {
