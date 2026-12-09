@@ -5,7 +5,7 @@ import { PuppyFilters } from '@/lib/types/filters';
 import FilterSelectComponent from '@/components/ui/FilterSelectComponent';
 import FilterSearchComponent from '@/components/ui/FilterSearchComponent';
 import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface AdminPuppiesFiltersComponentProps {
   categories: Category[];

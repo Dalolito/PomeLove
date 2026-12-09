@@ -3,16 +3,7 @@ import type { Metadata } from 'next';
 import AboutUsContentComponent from '@/components/about/AboutUsContentComponent';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>;

@@ -1,6 +1,6 @@
 'use client';
 
-import type { Dictionary } from '@/lib/types/dictionary';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 import { logoutAction } from '@/features/admin-auth/actions';
 
 type LogoutButtonProps = {

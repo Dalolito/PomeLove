@@ -1,9 +1,10 @@
 'use client';
 
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import { replaceText, formatFileSize } from '@/lib/utils/textUtils';
+import { formatFileSize } from '@/lib/utils/textUtils';
+import { replaceText } from '@/shared/i18n/replace-text';
 import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface FileGridProps {
   dict: Dictionary;

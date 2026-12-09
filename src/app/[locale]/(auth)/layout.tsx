@@ -1,20 +1,11 @@
 import type { Metadata } from 'next';
 import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
 import { NO_INDEX } from '@/features/seo/metadata';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 export const metadata: Metadata = {
   robots: NO_INDEX,
 };
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
 
 export default async function AuthLayout({
   children,

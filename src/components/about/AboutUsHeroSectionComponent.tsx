@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
 import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
 

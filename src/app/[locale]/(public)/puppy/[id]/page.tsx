@@ -3,19 +3,10 @@ import type { Metadata } from 'next';
 import { getPuppyDetailAction } from '@/actions/puppyActions';
 import PuppyDetailComponent from '@/components/puppy/PuppyDetailComponent';
 import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
-import { replaceText } from '@/lib/utils/textUtils';
+import { replaceText } from '@/shared/i18n/replace-text';
 import { NO_INDEX, buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface PuppyDetailPageProps {
   params: Promise<{

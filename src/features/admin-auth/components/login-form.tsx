@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import FormInputComponent from '@/components/ui/FormInputComponent';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import type { Dictionary } from '@/lib/types/dictionary';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 import { loginAction } from '@/features/admin-auth/actions';
 import type { LoginErrorCode } from '@/features/admin-auth/constants';
 

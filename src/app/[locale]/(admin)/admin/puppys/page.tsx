@@ -2,16 +2,7 @@ import { Suspense } from 'react';
 import { getAllPuppiesAction } from '@/actions/puppyActions';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
 import AdminPuppiesContent from '@/components/admin/puppies/AdminPuppiesContent';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface AdminPuppiesPageProps {
   params: Promise<{ locale: string }>;

@@ -2,7 +2,7 @@
 
 import { memo, useMemo, useCallback } from 'react';
 import { Puppy } from '@/domain/entities/Puppy';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import PuppyCardComponent from '@/components/puppy/PuppyCardComponent';
 import PuppyCardSkeletonComponent from '@/components/puppy/PuppyCardSkeletonComponent';
 

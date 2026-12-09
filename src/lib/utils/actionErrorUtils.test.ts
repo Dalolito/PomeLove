@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import en from '@/dictionaries/en.json';
-import es from '@/dictionaries/es.json';
-import type { Dictionary } from '@/lib/types/dictionary';
+import en from '@/shared/i18n/messages/en.json';
+import es from '@/shared/i18n/messages/es.json';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 import { getActionErrorMessage } from '@/lib/utils/actionErrorUtils';
 
 const FALLBACK = 'fallback message';

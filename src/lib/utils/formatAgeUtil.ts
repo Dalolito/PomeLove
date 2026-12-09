@@ -1,5 +1,5 @@
-import { Dictionary } from '@/lib/types/dictionary';
-import { replaceText } from './textUtils';
+import { Dictionary } from '@/shared/i18n/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
 
 export const formatAge = (
   ageYears: number,

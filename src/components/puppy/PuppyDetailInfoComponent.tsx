@@ -1,5 +1,5 @@
 import { Puppy } from '@/domain/entities/Puppy';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { formatAge } from '@/lib/utils/formatAgeUtil';
 import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
 

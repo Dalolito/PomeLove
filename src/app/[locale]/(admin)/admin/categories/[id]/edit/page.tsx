@@ -1,16 +1,7 @@
 import AdminEditCategoryFormComponent from '@/components/admin/forms/AdminEditCategoryFormComponent';
 import { getCategoryByIdAction } from '@/actions/categoryActions';
 import { notFound } from 'next/navigation';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface EditCategoryPageProps {
   params: Promise<{

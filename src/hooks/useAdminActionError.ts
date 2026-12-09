@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import type { Dictionary } from '@/lib/types/dictionary';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 import { getActionErrorMessage } from '@/lib/utils/actionErrorUtils';
 import { toLocale } from '@/shared/i18n/locales';
 import { SESSION_EXPIRED_REASON } from '@/features/admin-auth/constants';

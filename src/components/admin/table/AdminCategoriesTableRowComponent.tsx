@@ -1,7 +1,7 @@
 'use client';
 
 import AdminCategoriesTableButtonsComponent from '@/components/admin/table/AdminCategoriesTableButtonsComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { Category } from '@/domain/entities/Category';
 
 interface AdminCategoriesTableRowProps {

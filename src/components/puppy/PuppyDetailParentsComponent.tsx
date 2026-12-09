@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import PuppyCarouselImageComponent from '@/components/ui/PuppyCarouselImageComponent';
 import { validateImageUrl } from '@/lib/utils/imageUtils';
 

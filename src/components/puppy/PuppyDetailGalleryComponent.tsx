@@ -1,7 +1,7 @@
 'use client';
 
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import SimpleCarouselComponent from '@/components/puppy/SimpleCarouselComponent';
 
 interface PuppyDetailGalleryComponentProps {

@@ -11,17 +11,8 @@ import { buildWebSiteSchema } from '@/features/seo/structured-data';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
 
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
-
 import { use } from 'react';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 export async function generateMetadata({
   params,

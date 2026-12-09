@@ -3,7 +3,7 @@
 import { useMemo, useEffect, useState } from 'react';
 import { Puppy } from '@/domain/entities/Puppy';
 import { Category } from '@/domain/entities/Category';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { useCatalogFilters } from '@/hooks/useCatalogFilters';
 import { trackCatalogView } from '@/features/analytics/tracking';
 import CatalogHeaderComponent from '@/components/catalog/CatalogHeaderComponent';

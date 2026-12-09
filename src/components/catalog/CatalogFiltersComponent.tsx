@@ -2,7 +2,7 @@
 
 import { Category } from '@/domain/entities/Category';
 import { CatalogFilters } from '@/lib/types/filters';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import FilterSelectComponent from '@/components/ui/FilterSelectComponent';
 import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
 

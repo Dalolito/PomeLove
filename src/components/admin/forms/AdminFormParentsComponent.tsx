@@ -1,5 +1,5 @@
 import AdminFormSingleImageUploadComponent from '@/components/admin/forms/AdminFormSingleImageUploadComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 
 interface ParentsData {

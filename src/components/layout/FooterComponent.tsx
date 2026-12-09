@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import WhatsAppContactButton from '@/components/layout/WhatsAppContactButton';
 import FooterPhoneButton from '@/components/layout/FooterPhoneButton';
 import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { hasValidSession } from '@/shared/auth/session';
 import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
 import { NO_INDEX } from '@/features/seo/metadata';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 export async function generateMetadata({
   params,
@@ -24,16 +25,6 @@ export async function generateMetadata({
     },
     robots: NO_INDEX,
   };
-}
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
 }
 
 export default async function AdminLayout({

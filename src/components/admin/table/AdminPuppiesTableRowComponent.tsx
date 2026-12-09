@@ -2,7 +2,7 @@
 
 import AdminPuppiesTableButtonsComponent from '@/components/admin/table/AdminPuppiesTableButtonsComponent';
 import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { Puppy } from '@/domain/entities/Puppy';
 import { formatAge } from '@/lib/utils/formatAgeUtil';
 import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';

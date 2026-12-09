@@ -1,5 +1,5 @@
 import { Puppy } from '@/domain/entities/Puppy';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { getFilteredPuppiesAction } from '@/actions/puppyActions';
 import PuppyGridComponent from '@/components/puppy/PuppyGridComponent';
 import ImagePreloaderComponent from '@/components/ui/ImagePreloaderComponent';

@@ -3,8 +3,8 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 import { uploadMediaAction } from '@/actions/uploadActions';
-import { replaceText } from '@/lib/utils/textUtils';
-import type { Dictionary } from '@/lib/types/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 import { useAdminActionError } from '@/hooks/useAdminActionError';
 import { BYTES_PER_MB, getMaxUploadSizeMb } from '@/features/media/constants';
 
