@@ -407,6 +407,7 @@
   "notFound": {
     "title": "Página no encontrada",
     "description": "La página que buscas no existe o fue movida.",
-    "backHome": "Volver al inicio"
+    "backHome": "Volver al inicio",
+    "browseCatalog": "Ver cachorros disponibles"
   }
 }
