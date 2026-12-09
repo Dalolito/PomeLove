@@ -8,7 +8,7 @@ import { formatAge } from '@/lib/utils/formatAgeUtil';
 import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
 import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
 import PuppyCardImageComponent from '@/components/ui/PuppyCardImageComponent';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 
 interface PuppyCardComponentProps {

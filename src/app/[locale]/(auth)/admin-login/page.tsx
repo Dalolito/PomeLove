@@ -1,5 +1,5 @@
 import LoginForm from '@/features/admin-auth/components/login-form';
-import { SESSION_EXPIRED_REASON } from '@/features/admin-auth/constants';
+import { SESSION_EXPIRED_REASON } from '@/shared/auth/constants';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface AdminLoginPageProps {

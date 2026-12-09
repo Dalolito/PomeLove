@@ -9,6 +9,3 @@ export type LoginErrorCode =
   | 'too_many_attempts'
   | 'validation_failed'
   | 'unexpected';
-
-// ?reason= value the admin forms add when they redirect to the login
-export const SESSION_EXPIRED_REASON = 'session_expired';

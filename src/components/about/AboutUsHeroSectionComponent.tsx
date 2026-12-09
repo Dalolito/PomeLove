@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
+import MediaImage from '@/shared/media/components/media-image';
 
 interface AboutUsHeroProps {
   dict: Dictionary;
@@ -30,7 +30,7 @@ export default function AboutUsHeroSectionComponent({
           <source src="/media/sended-dog-8.mp4" type="video/mp4" />
         </video>
         {!videoLoaded && (
-          <PuppyImageComponent
+          <MediaImage
             src="/media/sended-dog-1.jpeg"
             alt="Hero background"
             className="h-full w-full object-cover opacity-40"
@@ -52,13 +52,13 @@ export default function AboutUsHeroSectionComponent({
           </p>
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <PrimaryButtonComponent
+            <PrimaryButton
               href={`/${locale}/catalog`}
               size="xl"
               className="transform bg-gradient-to-r from-red-500 to-orange-500 shadow-lg transition-all duration-300 hover:scale-105 hover:from-red-600 hover:to-orange-600"
             >
               🐕 {dict.about?.hero?.cta || 'Conoce nuestros cachorros'}
-            </PrimaryButtonComponent>
+            </PrimaryButton>
           </div>
         </div>
       </div>

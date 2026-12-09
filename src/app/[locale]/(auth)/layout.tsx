@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
+import AdminHeader from '@/shared/components/admin/admin-header';
 import { NO_INDEX } from '@/features/seo/metadata';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
@@ -19,11 +19,11 @@ export default async function AuthLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
-      <AdminHeaderComponent
+      <AdminHeader
         title={dict.header.title}
         currentLocale={locale}
         dict={dict}
-        showLogout={false}
+        showMenu={false}
       />
 
       <main className="flex-1 px-4 py-1 lg:px-8">

@@ -1,5 +1,5 @@
 import AdminCategoriesTableRowComponent from '@/components/admin/table/AdminCategoriesTableRowComponent';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import PrimaryButton from '@/shared/components/ui/primary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { Category } from '@/domain/entities/Category';
 import { replaceText } from '@/shared/i18n/replace-text';
@@ -49,12 +49,12 @@ export default function AdminCategoriesTableComponent({
           <p className="mb-6 text-center text-gray-600">
             {dict.admin.categories.empty.description}
           </p>
-          <PrimaryButtonComponent
+          <PrimaryButton
             href={`/${locale}/admin/categories/create`}
             className="rounded-lg"
           >
             {dict.admin.categories.empty.button}
-          </PrimaryButtonComponent>
+          </PrimaryButton>
         </div>
       </div>
     );
@@ -76,12 +76,12 @@ export default function AdminCategoriesTableComponent({
               })}
             </p>
           </div>
-          <PrimaryButtonComponent
+          <PrimaryButton
             href={`/${locale}/admin/categories/create`}
             className="w-full sm:w-auto"
           >
             + {dict.admin.categories.actions.newCategory}
-          </PrimaryButtonComponent>
+          </PrimaryButton>
         </div>
       </div>
 

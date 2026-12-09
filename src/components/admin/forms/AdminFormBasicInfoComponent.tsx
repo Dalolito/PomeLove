@@ -1,9 +1,9 @@
 'use client';
 
 import { Dictionary } from '@/shared/i18n/dictionary';
-import FormInputComponent from '@/components/ui/FormInputComponent';
-import FormSelectComponent from '@/components/ui/FormSelectComponent';
-import FormTextareaComponent from '@/components/ui/FormTextareaComponent';
+import FormInput from '@/shared/components/ui/form-input';
+import FormSelect from '@/shared/components/ui/form-select';
+import FormTextarea from '@/shared/components/ui/form-textarea';
 
 interface FormData {
   name: string;
@@ -49,7 +49,7 @@ export default function AdminFormBasicInfoComponent({
       </h3>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <FormInputComponent
+        <FormInput
           type="text"
           value={data.name}
           onChange={value => onChange('name', value)}
@@ -59,7 +59,7 @@ export default function AdminFormBasicInfoComponent({
         />
 
         <div className="grid grid-cols-2 gap-2">
-          <FormInputComponent
+          <FormInput
             type="number"
             value={data.ageYears.toString()}
             onChange={value => onChange('ageYears', parseInt(value) || 0)}
@@ -69,7 +69,7 @@ export default function AdminFormBasicInfoComponent({
             max="20"
             required
           />
-          <FormInputComponent
+          <FormInput
             type="number"
             value={data.ageMonths.toString()}
             onChange={value => onChange('ageMonths', parseInt(value) || 0)}
@@ -81,7 +81,7 @@ export default function AdminFormBasicInfoComponent({
           />
         </div>
 
-        <FormSelectComponent
+        <FormSelect
           value={data.gender}
           onChange={value => onChange('gender', value)}
           label={dict.admin.forms.fields.gender}
@@ -90,7 +90,7 @@ export default function AdminFormBasicInfoComponent({
           required
         />
 
-        <FormSelectComponent
+        <FormSelect
           value={data.categoryId}
           onChange={value => onChange('categoryId', value)}
           label={dict.admin.forms.fields.category}
@@ -101,7 +101,7 @@ export default function AdminFormBasicInfoComponent({
       </div>
 
       <div className="mt-4 space-y-4">
-        <FormTextareaComponent
+        <FormTextarea
           value={data.description_es}
           onChange={value => onChange('description_es', value)}
           label={`${dict.admin.forms.fields.description} (Español)`}
@@ -111,7 +111,7 @@ export default function AdminFormBasicInfoComponent({
           showCharCount={true}
         />
 
-        <FormTextareaComponent
+        <FormTextarea
           value={data.description_en}
           onChange={value => onChange('description_en', value)}
           label={`${dict.admin.forms.fields.description} (English)`}

@@ -1,7 +1,7 @@
 'use client';
 
 import AdminPuppiesTableButtonsComponent from '@/components/admin/table/AdminPuppiesTableButtonsComponent';
-import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
+import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { Puppy } from '@/domain/entities/Puppy';
 import { formatAge } from '@/lib/utils/formatAgeUtil';
@@ -57,7 +57,7 @@ export default function AdminPuppiesTableRowComponent({
     <tr className={`border-b border-gray-200 hover:bg-gray-50 ${className}`}>
       <td className="px-2 py-3 sm:px-4">
         <div className="h-16 w-16 overflow-hidden rounded-lg bg-gray-100 sm:h-20 sm:w-20">
-          <PuppyImageComponent
+          <MediaImage
             src={getMainImage()}
             alt={puppy.name}
             className="h-full w-full object-cover"

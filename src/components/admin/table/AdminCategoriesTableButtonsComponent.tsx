@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { useRedirectOnUnauthorized } from '@/hooks/useAdminActionError';
-import DeleteConfirmationModal from '@/components/ui/DeleteConfirmationModal';
+import { useRedirectOnUnauthorized } from '@/shared/hooks/use-admin-action-error';
+import DeleteConfirmationModal from '@/shared/components/ui/delete-confirmation-modal';
 import {
   deleteCategoryAction,
   getCategoryWithPuppiesAction,

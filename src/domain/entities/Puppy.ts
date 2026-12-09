@@ -1,4 +1,4 @@
-import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
+import { MediaFile } from '@/shared/media/types';
 import { Category } from '@/domain/entities/Category';
 
 /**

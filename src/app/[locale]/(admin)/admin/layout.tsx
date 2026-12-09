@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { hasValidSession } from '@/shared/auth/session';
-import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
+import AdminHeader from '@/shared/components/admin/admin-header';
+import LogoutButton from '@/features/admin-auth/components/logout-button';
 import { NO_INDEX } from '@/features/seo/metadata';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
@@ -45,10 +46,11 @@ export default async function AdminLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
-      <AdminHeaderComponent
+      <AdminHeader
         title={dict.header.title}
         currentLocale={locale}
         dict={dict}
+        actions={<LogoutButton dict={dict} locale={locale} />}
       />
 
       <main className="flex-1 px-4 py-6 lg:px-8">

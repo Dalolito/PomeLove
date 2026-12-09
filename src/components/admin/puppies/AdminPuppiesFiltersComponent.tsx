@@ -2,9 +2,9 @@
 
 import { Category } from '@/domain/entities/Category';
 import { PuppyFilters } from '@/lib/types/filters';
-import FilterSelectComponent from '@/components/ui/FilterSelectComponent';
-import FilterSearchComponent from '@/components/ui/FilterSearchComponent';
-import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
+import FilterSelect from '@/shared/components/ui/filter-select';
+import FilterSearch from '@/shared/components/ui/filter-search';
+import SecondaryButton from '@/shared/components/ui/secondary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface AdminPuppiesFiltersComponentProps {
@@ -78,17 +78,17 @@ export default function AdminPuppiesFiltersComponent({
           {dict.admin.filters?.title || 'Search Filters'}
         </h3>
         {hasActiveFilters && (
-          <SecondaryButtonComponent
+          <SecondaryButton
             onClick={onClearFilters}
             size="sm"
             className="text-xs"
           >
             {dict.admin.filters?.clearFilters || 'Clear filters'}
-          </SecondaryButtonComponent>
+          </SecondaryButton>
         )}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <FilterSearchComponent
+        <FilterSearch
           value={filters.search || ''}
           onChange={onSearchChange}
           placeholder={
@@ -96,19 +96,19 @@ export default function AdminPuppiesFiltersComponent({
           }
           label={dict.admin.filters?.searchLabel || 'Search'}
         />
-        <FilterSelectComponent
+        <FilterSelect
           value={filters.categoryId || ''}
           onChange={value => onFilterChange('categoryId', value || undefined)}
           label={dict.admin.filters?.category || 'Category'}
           options={categoryOptions}
         />
-        <FilterSelectComponent
+        <FilterSelect
           value={filters.gender || 'all'}
           onChange={value => onFilterChange('gender', value)}
           label={dict.admin.filters?.gender || 'Gender'}
           options={genderOptions}
         />
-        <FilterSelectComponent
+        <FilterSelect
           value={getAvailabilityValue()}
           onChange={handleAvailabilityChange}
           label={dict.admin.filters?.availability || 'Availability'}

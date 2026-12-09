@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import PuppyCarouselImageComponent from '@/components/ui/PuppyCarouselImageComponent';
+import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
 
 interface MediaItem {
   id: string;
@@ -387,7 +387,7 @@ export default function AboutUsMediaCarouselComponent({
                   <div className="h-8 w-8 animate-spin rounded-full border-4 border-red-500 border-t-transparent"></div>
                 </div>
               )}
-              <PuppyCarouselImageComponent
+              <MediaCarouselImage
                 src={
                   currentItem?.url && currentItem.url.trim() !== ''
                     ? currentItem.url

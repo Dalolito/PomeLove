@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
-import FormInputComponent from '@/components/ui/FormInputComponent';
+import FormActionButtons from '@/shared/components/admin/form-action-buttons';
+import FormInput from '@/shared/components/ui/form-input';
 import { createCategoryAction } from '@/actions/categoryActions';
-import { useAdminActionError } from '@/hooks/useAdminActionError';
+import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
 interface AdminCategoryFormComponentProps {
   dict: any;
@@ -103,7 +103,7 @@ export default function AdminCategoryFormComponent({
           </h3>
 
           <div className="space-y-4">
-            <FormInputComponent
+            <FormInput
               type="text"
               value={formData.name}
               onChange={value => handleFieldChange('name', value)}
@@ -115,7 +115,7 @@ export default function AdminCategoryFormComponent({
               required
             />
 
-            <FormInputComponent
+            <FormInput
               type="number"
               value={formData.minPriceCOP}
               onChange={value => handleFieldChange('minPriceCOP', value)}
@@ -130,7 +130,7 @@ export default function AdminCategoryFormComponent({
               required
             />
 
-            <FormInputComponent
+            <FormInput
               type="number"
               value={formData.minPriceUSD}
               onChange={value => handleFieldChange('minPriceUSD', value)}
@@ -148,7 +148,7 @@ export default function AdminCategoryFormComponent({
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-          <AdminFormActionButtonsComponent
+          <FormActionButtons
             primaryText={dict.admin.forms.save}
             secondaryText={dict.admin.forms.cancel}
             primaryType="submit"
