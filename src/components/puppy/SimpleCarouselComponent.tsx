@@ -6,13 +6,13 @@ import PuppyCarouselImageComponent from '@/components/ui/PuppyCarouselImageCompo
 
 interface SimpleCarouselComponentProps {
   media: MediaFile[];
-  puppyName: string;
+  imageAlt: string;
   className?: string;
 }
 
 export default function SimpleCarouselComponent({
   media,
-  puppyName,
+  imageAlt,
   className = '',
 }: SimpleCarouselComponentProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -79,7 +79,7 @@ export default function SimpleCarouselComponent({
         <div className="flex aspect-square items-center justify-center bg-gray-100">
           <PuppyCarouselImageComponent
             src="/placeholder-puppy.svg"
-            alt={puppyName}
+            alt={imageAlt}
           />
         </div>
       </div>
@@ -192,7 +192,7 @@ export default function SimpleCarouselComponent({
         <div className="flex aspect-square items-center justify-center bg-gray-100">
           <PuppyCarouselImageComponent
             src="/placeholder-puppy.svg"
-            alt={puppyName}
+            alt={imageAlt}
           />
         </div>
       </div>
@@ -255,7 +255,7 @@ export default function SimpleCarouselComponent({
           ) : (
             <PuppyCarouselImageComponent
               src={currentMedia.url}
-              alt={`${puppyName} - ${currentMedia.type} ${selectedIndex + 1}`}
+              alt={`${imageAlt} ${selectedIndex + 1}`}
               className="cursor-pointer transition-transform duration-200 hover:scale-105"
               onClick={() => setShowModal(true)}
             />
@@ -374,7 +374,7 @@ export default function SimpleCarouselComponent({
                   ) : (
                     <PuppyCarouselImageComponent
                       src={mediaItem.url}
-                      alt={`${puppyName} - Thumbnail ${index + 1}`}
+                      alt={`${imageAlt} ${index + 1}`}
                     />
                   )}
                 </button>
@@ -440,7 +440,7 @@ export default function SimpleCarouselComponent({
             ) : (
               <PuppyCarouselImageComponent
                 src={currentMedia.url}
-                alt={`${puppyName} - Enlarged view`}
+                alt={imageAlt}
                 className="h-full w-full object-contain"
               />
             )}
