@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 interface ButtonProps {
   children: ReactNode;
@@ -28,8 +28,6 @@ export default function BaseButtonComponent({
   fullWidth = false,
   className = '',
 }: ButtonProps) {
-  const router = useRouter();
-
   // Color variants configuration
   const variants = {
     primary: 'bg-red-500 hover:bg-red-600 text-white shadow-sm',
@@ -53,23 +51,28 @@ export default function BaseButtonComponent({
 
   const widthClasses = fullWidth ? 'w-full' : '';
 
-  // Handle click - navigate if href provided, otherwise call onClick
-  const handleClick = () => {
-    if (disabled || loading) return;
+  const isInactive = disabled || loading;
 
-    if (href) {
-      router.push(href);
-    } else if (onClick) {
-      onClick();
-    }
-  };
+  const classes = ` ${variants[variant]} ${sizes[size]} ${disabledClasses} ${widthClasses} rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 active:scale-95 active:transform ${className} `;
+
+  // inline-flex centering matches how a <button> lays out its content
+  if (href && !isInactive) {
+    return (
+      <Link
+        href={href}
+        className={`inline-flex items-center justify-center ${classes}`}
+      >
+        {children}
+      </Link>
+    );
+  }
 
   return (
     <button
       type={type}
-      onClick={handleClick}
-      disabled={disabled || loading}
-      className={` ${variants[variant]} ${sizes[size]} ${disabledClasses} ${widthClasses} rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 active:scale-95 active:transform ${className} `}
+      onClick={onClick}
+      disabled={isInactive}
+      className={classes}
     >
       {loading ? (
         <div className="flex items-center justify-center gap-2">
