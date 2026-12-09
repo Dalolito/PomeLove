@@ -47,14 +47,18 @@ Done:
 
 ```
 src/
-  features/   admin-auth, seo, puppies/schemas.ts, categories/schemas.ts, media (moves to shared next)
+  features/   admin-auth, seo, puppies/schemas.ts, categories/schemas.ts
   shared/
     analytics/   tracking module, scripts and page view tracker
-    auth/        session (server-only) and session token (edge-safe)
+    auth/        session (server-only), session token (edge-safe) and constants
     config/      site.ts (public constants) and env.ts (server-only, the only reader of process.env)
     db/          Prisma client (server-only)
     i18n/        locales, getDictionary (the only loader), Dictionary type, messages/es.json and en.json
-    components/  not-found-content
+    components/  ui (buttons, form fields, filters, modal), layout (header, footer, menus), admin (header, form buttons), not-found-content
+    contact/     WhatsApp and phone links and buttons
+    media/       upload action, Cloudinary (server-only), upload schemas, upload hook and media components
+    hooks/       use-admin-action-error
+    utils/       action-error
     validation/
 ```
 

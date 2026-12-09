@@ -3,8 +3,7 @@ paths:
   - 'src/app/**'
   - 'src/features/seo/**'
   - 'src/shared/analytics/**'
-  - 'src/lib/utils/metadataUtils.ts'
-  - 'src/lib/utils/analyticsUtils.ts'
+  - 'src/shared/contact/**'
   - 'src/shared/i18n/messages/**'
 ---
 
