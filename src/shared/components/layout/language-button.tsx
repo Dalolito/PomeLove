@@ -10,7 +10,7 @@ interface LanguageButtonComponentProps {
 
 const LOCALE_PREFIX = /^\/(es|en)(?=\/|$)/;
 
-export default function LanguageButtonComponent({
+export default function LanguageButton({
   currentLocale,
   dict,
 }: LanguageButtonComponentProps) {

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import HamburgerMenuComponent from '@/components/layout/HamburgerMenuComponent';
-import LanguageButtonComponent from '@/components/layout/LanguageButtonComponent';
+import HamburgerMenu from '@/shared/components/layout/hamburger-menu';
+import LanguageButton from '@/shared/components/layout/language-button';
 
 import { Dictionary } from '@/shared/i18n/dictionary';
 
@@ -31,13 +31,10 @@ export default function Header({ title, currentLocale, dict }: HeaderProps) {
           {/* Navigation */}
           <div className="relative flex items-center gap-3">
             {/* Language switcher */}
-            <LanguageButtonComponent
-              currentLocale={currentLocale}
-              dict={dict}
-            />
+            <LanguageButton currentLocale={currentLocale} dict={dict} />
 
             {/* Hamburger menu */}
-            <HamburgerMenuComponent currentLocale={currentLocale} dict={dict} />
+            <HamburgerMenu currentLocale={currentLocale} dict={dict} />
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { use } from 'react';
-import HeaderComponent from '@/components/layout/HeaderComponent';
-import FooterComponent from '@/components/layout/FooterComponent';
+import Header from '@/shared/components/layout/header';
+import Footer from '@/shared/components/layout/footer';
 import AnalyticsScripts from '@/shared/analytics/components/analytics-scripts';
 import PageViewTracker from '@/shared/analytics/components/page-view-tracker';
 import JsonLd from '@/features/seo/components/json-ld';
@@ -22,21 +22,13 @@ export default function LocaleLayout({
       <JsonLd data={buildOrganizationSchema()} />
 
       {/* Header with navigation and hamburger menu */}
-      <HeaderComponent
-        title={dict.header.title}
-        currentLocale={locale}
-        dict={dict}
-      />
+      <Header title={dict.header.title} currentLocale={locale} dict={dict} />
 
       {/* Main content for each page */}
       <main className="flex-1">{children}</main>
 
       {/* Footer with contact info and social media */}
-      <FooterComponent
-        title={dict.header.title}
-        currentLocale={locale}
-        dict={dict}
-      />
+      <Footer title={dict.header.title} currentLocale={locale} dict={dict} />
 
       <AnalyticsScripts />
       <PageViewTracker />

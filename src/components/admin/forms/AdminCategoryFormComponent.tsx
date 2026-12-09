@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
+import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import FormInput from '@/shared/components/ui/form-input';
 import { createCategoryAction } from '@/actions/categoryActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
@@ -148,7 +148,7 @@ export default function AdminCategoryFormComponent({
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-          <AdminFormActionButtonsComponent
+          <FormActionButtons
             primaryText={dict.admin.forms.save}
             secondaryText={dict.admin.forms.cancel}
             primaryType="submit"

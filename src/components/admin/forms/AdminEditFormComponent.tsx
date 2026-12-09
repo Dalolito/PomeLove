@@ -7,7 +7,7 @@ import { Puppy } from '@/domain/entities/Puppy';
 import AdminFormBasicInfoComponent from '@/components/admin/forms/AdminFormBasicInfoComponent';
 import AdminFormParentsComponent from '@/components/admin/forms/AdminFormParentsComponent';
 import MediaUpload from '@/shared/media/components/media-upload';
-import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
+import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import { updatePuppyAction } from '@/actions/puppyActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
@@ -253,7 +253,7 @@ export default function AdminEditFormComponent({
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-          <AdminFormActionButtonsComponent
+          <FormActionButtons
             primaryText={dict.admin.forms.save}
             secondaryText={dict.admin.forms.cancel}
             primaryType="submit"

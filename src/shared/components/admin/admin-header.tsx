@@ -1,21 +1,23 @@
-import AdminHamburgerMenuComponent from '@/components/admin/layout/AdminHamburgerMenuComponent';
-import LanguageButtonComponent from '@/components/layout/LanguageButtonComponent';
-import LogoutButton from '@/features/admin-auth/components/logout-button';
+import AdminHamburgerMenu from '@/shared/components/admin/admin-hamburger-menu';
+import LanguageButton from '@/shared/components/layout/language-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 interface AdminHeaderProps {
   title: string;
   currentLocale: string;
   dict: Dictionary;
-  showLogout?: boolean;
+  actions?: ReactNode;
+  showMenu?: boolean;
 }
 
 export default function AdminHeader({
   title,
   currentLocale,
   dict,
-  showLogout = true,
+  actions,
+  showMenu = true,
 }: AdminHeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
@@ -34,18 +36,12 @@ export default function AdminHeader({
           </Link>
 
           <div className="relative flex items-center gap-3">
-            {showLogout && <LogoutButton dict={dict} locale={currentLocale} />}
+            {actions}
 
-            <LanguageButtonComponent
-              currentLocale={currentLocale}
-              dict={dict}
-            />
+            <LanguageButton currentLocale={currentLocale} dict={dict} />
 
-            {showLogout && (
-              <AdminHamburgerMenuComponent
-                currentLocale={currentLocale}
-                dict={dict}
-              />
+            {showMenu && (
+              <AdminHamburgerMenu currentLocale={currentLocale} dict={dict} />
             )}
           </div>
         </div>
