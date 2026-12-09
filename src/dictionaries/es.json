@@ -11,17 +11,17 @@
       "keywords": "pomerania medellin, pomerania, pomeranian, cachorros pomerania medellin, pomerania coreano, criadores pomerania medellin, venta pomerania medellin, pomerania colombia, pomerania antioquia"
     },
     "catalog": {
-      "title": "Catálogo de Pomerania Medellín - POMELOVE KOREA | Pomerania Disponibles",
+      "title": "Catálogo de Pomerania Medellín | Pomerania Disponibles",
       "description": "Explora nuestro catálogo de Pomerania en Medellín. Cachorros de Pomerania disponibles con pedigrí coreano. Pomerania Medellín, Pomerania Colombia. Encuentra tu compañero perfecto.",
       "keywords": "catalogo pomerania medellin, pomerania disponibles medellin, pomerania venta medellin, pomerania medellin, pomerania colombia, cachorros pomerania medellin, pomerania antioquia"
     },
     "about": {
-      "title": "Sobre Nosotros - POMELOVE KOREA | Criadores de Pomerania en Medellín",
+      "title": "Sobre Nosotros | Criadores de Pomerania en Medellín",
       "description": "Conoce más sobre POMELOVE KOREA, criadores especializados de Pomerania en Medellín con 15+ años de experiencia y exportación a más de 15 países. Pomerania Medellín, Pomerania Colombia.",
       "keywords": "sobre nosotros pomerania medellin, pomerania criadores medellin, pomerania experiencia medellin, pomerania exportacion medellin, pomerania medellin, pomerania antioquia"
     },
     "puppy": {
-      "titleTemplate": "{name} - Pomerania {category} Medellín | POMELOVE KOREA",
+      "titleTemplate": "{name} - Pomerania {category} Medellín",
       "descriptionTemplate": "Hermoso cachorro de Pomerania {category} en Medellín. {description} Pomerania Medellín, Pomerania Colombia.",
       "keywordsTemplate": "{name} pomerania medellin, pomerania {category} medellin, pomerania venta medellin, pomerania medellin, pomerania colombia, cachorro pomerania medellin, pomerania antioquia"
     }
@@ -52,8 +52,7 @@
       "pet": "Mascota"
     },
     "errors": {
-      "unexpected": "Error inesperado",
-      "unexpectedImageUpload": "Error inesperado al subir la imagen"
+      "unexpected": "Error inesperado"
     }
   },
   "home": {
@@ -75,8 +74,7 @@
     },
     "copyright": "Todos los derechos reservados.",
     "location": "Medellín, Colombia",
-    "phone": "+57 300 443 9574",
-    "facebookUrl": "https://www.facebook.com/catalina.londonoagudelo"
+    "phone": "+57 300 443 9574"
   },
   "admin": {
     "menu": "Menú Admin",
@@ -89,7 +87,9 @@
         "username": "Usuario",
         "password": "Contraseña",
         "submit": "Iniciar Sesión",
-        "error": "Credenciales incorrectas"
+        "submitting": "Iniciando sesión...",
+        "usernamePlaceholder": "Ingresa tu usuario",
+        "passwordPlaceholder": "Ingresa tu contraseña"
       },
       "logout": {
         "button": "Salir",
@@ -140,9 +140,7 @@
       },
       "errors": {
         "createFailed": "Error al crear la mascota",
-        "updateFailed": "Error al actualizar la mascota",
-        "deleteFailed": "Error al eliminar la mascota",
-        "validationFailed": "Error de validación"
+        "updateFailed": "Error al actualizar la mascota"
       }
     },
     "categories": {
@@ -180,8 +178,7 @@
       },
       "errors": {
         "createFailed": "Error al crear la categoría",
-        "updateFailed": "Error al actualizar la categoría",
-        "deleteFailed": "Error al eliminar la categoría"
+        "updateFailed": "Error al actualizar la categoría"
       },
       "deleteConfirmation": {
         "title": "Confirmar Eliminación de Categoría",
@@ -209,7 +206,7 @@
         "title": "Subir Archivos",
         "description": "Sube fotos y videos de tu mascota",
         "dropText": "Arrastra archivos aquí o haz clic para seleccionar",
-        "supportText": "Soporta imágenes y videos hasta {size}MB cada uno",
+        "supportText": "Imágenes hasta {imageSize}MB y videos hasta {videoSize}MB",
         "maxFilesText": "Máximo {count} archivos permitidos",
         "uploadedFiles": "Archivos Subidos ({current}/{max})",
         "removeFile": "Eliminar archivo",
@@ -398,5 +395,18 @@
         "description": "Nuestra pasión por esta raza nos ha llevado a ofrecer solo lo mejor para nuestros cachorros, siempre garantizando estándares elevados en todos nuestros procesos."
       }
     }
+  },
+  "errors": {
+    "invalid_credentials": "Usuario o contraseña incorrectos",
+    "server_misconfigured": "Error de configuración del servidor. Contacta al administrador del sitio.",
+    "too_many_attempts": "Demasiados intentos fallidos. Espera 15 minutos e inténtalo de nuevo.",
+    "validation_failed": "Algunos datos no son válidos. Revisa los campos e inténtalo de nuevo.",
+    "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
+    "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o fue movida.",
+    "backHome": "Volver al inicio"
   }
 }

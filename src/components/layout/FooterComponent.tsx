@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Dictionary } from '@/lib/types/dictionary';
 import WhatsAppContactButton from '@/components/layout/WhatsAppContactButton';
 import FooterPhoneButton from '@/components/layout/FooterPhoneButton';
+import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
 
 interface FooterProps {
   title: string;
@@ -16,7 +17,7 @@ export default function Footer({ title, currentLocale, dict }: FooterProps) {
   const staticContactLinks = [
     {
       name: 'Facebook',
-      url: 'https://www.facebook.com/catalina.londonoagudelo',
+      url: SOCIAL_FACEBOOK_URL,
       icon: (
         <div className="flex h-5 w-5 items-center justify-center rounded bg-blue-600 text-xs font-bold text-white">
           f
@@ -104,7 +105,7 @@ export default function Footer({ title, currentLocale, dict }: FooterProps) {
                   height={16}
                   className="h-4 w-4"
                 />
-                <FooterPhoneButton />
+                <FooterPhoneButton phoneLabel={dict.footer.phone} />
               </p>
               <p className="flex items-center gap-2">
                 <svg

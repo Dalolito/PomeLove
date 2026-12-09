@@ -1,6 +1,6 @@
 import AdminHamburgerMenuComponent from '@/components/admin/layout/AdminHamburgerMenuComponent';
 import LanguageButtonComponent from '@/components/layout/LanguageButtonComponent';
-import LogoutButtonComponent from '@/components/admin/auth/LogoutButtonComponent';
+import LogoutButton from '@/features/admin-auth/components/logout-button';
 import { Dictionary } from '@/lib/types/dictionary';
 import Link from 'next/link';
 
@@ -34,7 +34,7 @@ export default function AdminHeader({
           </Link>
 
           <div className="relative flex items-center gap-3">
-            {showLogout && <LogoutButtonComponent dict={dict} />}
+            {showLogout && <LogoutButton dict={dict} locale={currentLocale} />}
 
             <LanguageButtonComponent
               currentLocale={currentLocale}

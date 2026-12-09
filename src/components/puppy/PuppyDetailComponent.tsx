@@ -3,7 +3,7 @@
 import React from 'react';
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/lib/types/dictionary';
-import { trackViewItem } from '@/lib/utils/analyticsUtils';
+import { trackViewItem } from '@/features/analytics/tracking';
 import PuppyDetailHeaderComponent from '@/components/puppy/PuppyDetailHeaderComponent';
 import PuppyDetailGalleryComponent from '@/components/puppy/PuppyDetailGalleryComponent';
 import PuppyDetailInfoComponent from '@/components/puppy/PuppyDetailInfoComponent';
@@ -42,7 +42,7 @@ export default function PuppyDetailComponent({
         <div className="space-y-6">
           <PuppyDetailGalleryComponent
             media={puppy.media}
-            puppyName={puppy.name}
+            imageAlt={`${puppy.name} - ${puppy.category?.name || dict.utils.fallbacks.pet}`}
             dict={dict}
           />
 

@@ -1,22 +1,27 @@
 'use client';
 
-import { logoutAction } from '@/actions/authActions';
+import type { Dictionary } from '@/lib/types/dictionary';
+import { logoutAction } from '@/features/admin-auth/actions';
 
-interface LogoutButtonProps {
-  dict: any;
+type LogoutButtonProps = {
+  dict: Dictionary;
+  locale: string;
   className?: string;
-}
+};
 
-export default function LogoutButtonComponent({
+export default function LogoutButton({
   dict,
+  locale,
   className = '',
 }: LogoutButtonProps) {
+  // handlers
   const handleLogout = async () => {
     if (confirm(dict.admin.auth.logout.confirm)) {
-      await logoutAction();
+      await logoutAction(locale);
     }
   };
 
+  // render
   return (
     <button
       onClick={handleLogout}

@@ -2,7 +2,7 @@
 
 import { Disclosure } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
 interface MenuItem {
@@ -22,7 +22,6 @@ export default function HamburgerMenu({
   currentLocale,
   dict,
 }: HamburgerMenuProps) {
-  const router = useRouter();
   const menuRef = useRef<HTMLDivElement>(null);
 
   const getNavigationText = (key: string): string => {
@@ -48,11 +47,6 @@ export default function HamburgerMenu({
       icon: 'ℹ️',
     },
   ];
-
-  const handleMenuItemClick = (href: string, close: () => void) => {
-    router.push(href);
-    close();
-  };
 
   const handleClickOutside = (event: MouseEvent, close: () => void) => {
     if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -88,8 +82,10 @@ export default function HamburgerMenu({
 
             {/* Mobile menu panel */}
             <div className="relative">
+              {/* unmount={false} keeps the closed panel's links in the html for crawlers */}
               <Disclosure.Panel
                 as="div"
+                unmount={false}
                 className="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-gray-100 bg-white shadow-xl"
               >
                 {/* Menu header */}
@@ -103,9 +99,10 @@ export default function HamburgerMenu({
                 <nav className="p-4">
                   <div className="space-y-2">
                     {menuItems.map(item => (
-                      <button
+                      <Link
                         key={item.key}
-                        onClick={() => handleMenuItemClick(item.href, close)}
+                        href={item.href}
+                        onClick={() => close()}
                         className="group flex w-full items-center gap-4 rounded-lg p-3 text-left transition-colors hover:bg-gray-50"
                       >
                         <span className="text-xl transition-transform group-hover:scale-110">
@@ -114,7 +111,7 @@ export default function HamburgerMenu({
                         <span className="font-medium text-slate-700 group-hover:text-slate-900">
                           {getNavigationText(item.key)}
                         </span>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 </nav>

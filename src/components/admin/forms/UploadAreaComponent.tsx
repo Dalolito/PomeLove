@@ -2,13 +2,15 @@
 
 import { useRef } from 'react';
 import { replaceText } from '@/lib/utils/textUtils';
-
 import { Dictionary } from '@/lib/types/dictionary';
+import {
+  MAX_IMAGE_SIZE_MB,
+  MAX_VIDEO_SIZE_MB,
+} from '@/features/media/constants';
 
 interface UploadAreaProps {
   dict: Dictionary;
   maxFiles: number;
-  maxFileSize?: number;
   isDragOver: boolean;
   onDragOver: (event: React.DragEvent) => void;
   onDragLeave: (event: React.DragEvent) => void;
@@ -20,7 +22,6 @@ interface UploadAreaProps {
 export default function UploadAreaComponent({
   dict,
   maxFiles,
-  maxFileSize = 50,
   isDragOver,
   onDragOver,
   onDragLeave,
@@ -66,7 +67,8 @@ export default function UploadAreaComponent({
           </p>
           <p className="text-sm text-gray-500">
             {replaceText(dict.admin.media.upload.supportText, {
-              size: maxFileSize,
+              imageSize: MAX_IMAGE_SIZE_MB,
+              videoSize: MAX_VIDEO_SIZE_MB,
             })}
           </p>
           <p className="mt-1 text-xs text-gray-400">

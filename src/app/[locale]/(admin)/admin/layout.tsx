@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { hasValidSession } from '@/shared/auth/session';
 import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
+import { NO_INDEX } from '@/features/seo/metadata';
 
 export async function generateMetadata({
   params,
@@ -10,13 +13,16 @@ export async function generateMetadata({
   const dict = await getDictionary(locale);
 
   return {
-    title: `${dict.header.title} - ${dict.admin?.subtitle || 'Admin'}`,
+    title: {
+      absolute: `${dict.header.title} - ${dict.admin?.subtitle || 'Admin'}`,
+    },
     description: `${dict.admin?.subtitle || 'Administration panel'} - ${dict.header.experience}`,
     openGraph: {
       title: `${dict.header.title} - Admin`,
       description: dict.admin?.subtitle || 'Administration panel',
       locale: locale,
     },
+    robots: NO_INDEX,
   };
 }
 
@@ -38,6 +44,12 @@ export default async function AdminLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+
+  // required: the middleware lets server action POSTs through, so pages must check the session here
+  if (!(await hasValidSession())) {
+    redirect(`/${locale}/admin-login`);
+  }
+
   const dict = await getDictionary(locale);
 
   return (

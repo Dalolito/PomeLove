@@ -1,4 +1,10 @@
+import type { Metadata } from 'next';
 import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
+import { NO_INDEX } from '@/features/seo/metadata';
+
+export const metadata: Metadata = {
+  robots: NO_INDEX,
+};
 
 async function getDictionary(locale: string) {
   try {

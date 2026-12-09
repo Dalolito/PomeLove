@@ -1,19 +1,9 @@
 'use server';
 
-import cloudinary from '@/lib/cloudinary';
-
-const ALLOWED_MIME_TYPES = [
-  'image/jpeg',
-  'image/jpg',
-  'image/png',
-  'image/webp',
-  'image/gif',
-  'video/mp4',
-  'video/webm',
-  'video/ogg',
-  'video/quicktime',
-];
-const MAX_FILE_SIZE = 50 * 1024 * 1024;
+import { getCloudinary } from '@/lib/cloudinary';
+import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
+import { logValidationIssues } from '@/shared/validation/logValidationIssues';
+import { uploadSchema } from '@/features/media/schemas';
 
 interface UploadResult {
   success: boolean;
@@ -25,33 +15,24 @@ export async function uploadMediaAction(
   formData: FormData
 ): Promise<UploadResult> {
   try {
-    const file = formData.get('file') as File;
+    await requireAdmin();
 
-    if (!file) {
-      return { success: false, error: 'NO_FILE_PROVIDED' };
+    const parsed = uploadSchema.safeParse({
+      file: formData.get('file'),
+      type: formData.get('type') ?? undefined,
+    });
+    if (!parsed.success) {
+      logValidationIssues('uploadMediaAction', parsed.error);
+      return { success: false, error: 'validation_failed' };
     }
 
-    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      return { success: false, error: 'INVALID_FILE_TYPE' };
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-      return { success: false, error: 'FILE_TOO_LARGE' };
-    }
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
-    const timestamp = Date.now();
+    const { file, type } = parsed.data;
+    const buffer = Buffer.from(await file.arrayBuffer());
     const random = Math.random().toString(36).substring(2, 15);
-    const extension = file.name.split('.').pop();
-    const filename = `${timestamp}_${random}`;
+    const filename = `${Date.now()}_${random}`;
+    const folder = `pomelove/${type}`;
 
-    const uploadType = (formData.get('type') as string) || 'puppies';
-    const folder =
-      uploadType === 'parents' ? 'pomelove/parents' : 'pomelove/puppies';
-
-    const uploadResult = await cloudinary.uploader.upload(
+    const uploadResult = await getCloudinary().uploader.upload(
       `data:${file.type};base64,${buffer.toString('base64')}`,
       {
         public_id: `${folder}/${filename}`,
@@ -62,6 +43,9 @@ export async function uploadMediaAction(
 
     return { success: true, url: uploadResult.secure_url };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error uploading media:', error);
     return { success: false, error: 'UPLOAD_FAILED' };
   }
@@ -70,5 +54,10 @@ export async function uploadMediaAction(
 export async function uploadImageAction(
   formData: FormData
 ): Promise<UploadResult> {
+  try {
+    await requireAdmin();
+  } catch {
+    return { success: false, error: 'unauthorized' };
+  }
   return uploadMediaAction(formData);
 }

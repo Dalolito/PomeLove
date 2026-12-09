@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Dictionary } from '@/lib/types/dictionary';
+import { useRedirectOnUnauthorized } from '@/hooks/useAdminActionError';
 import DeleteConfirmationModal from '@/components/ui/DeleteConfirmationModal';
 import {
   deleteCategoryAction,
@@ -25,6 +26,7 @@ export default function AdminCategoriesTableButtonsComponent({
   className = '',
 }: AdminCategoriesTableButtonsProps) {
   const router = useRouter();
+  const redirectOnUnauthorized = useRedirectOnUnauthorized();
   const [isDeleting, setIsDeleting] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [puppiesCount, setPuppiesCount] = useState(0);
@@ -53,7 +55,7 @@ export default function AdminCategoriesTableButtonsComponent({
       const result = await deleteCategoryAction(categoryId);
       if (result.success) {
         setShowDeleteModal(false);
-      } else {
+      } else if (!redirectOnUnauthorized(result.error)) {
         console.error('Error deleting category:', result.error);
       }
     } catch (error) {

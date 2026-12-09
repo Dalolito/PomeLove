@@ -31,11 +31,11 @@ npm run lint
 npm run typecheck
 npm run format:check
 npm run build
-npm run db:migrate     # apply migrations
+npm run test           # vitest
+npm run db:migrate     # apply migrations (db:* scripts read .env.local via dotenv-cli)
 npm run db:seed        # seed local data
+npm run admin:hash -- '<password>'  # bcrypt hash for ADMIN_PASSWORD_HASH
 ```
-
-There is no test runner yet. Add Vitest with the first business-rule test.
 
 Local database: `docker compose up -d mysql`. Then set `DATABASE_URL` in `.env.local` (see `.env.example`).
 
@@ -101,15 +101,17 @@ Use-case classes and repository interfaces are **not** recreated in the new stru
 8. Server Components by default. `'use client'` only in leaf components that need state, effects or browser events. It never goes in `page.tsx` or `layout.tsx`.
 9. Images use `next/image`. Videos and heavy media live in Cloudinary, not in `public/`.
 10. Never run `prisma migrate reset`, `db:reset` or destructive SQL against a non-local database.
+11. **Never remove the session check in the admin layout** (`app/[locale]/(admin)/admin/layout.tsx`). The middleware lets server action POSTs through without a session, so that check is what protects the admin pages.
 
 ## How we work
 
 - Detailed rules: `.claude/rules/clean-code.md`, `.claude/rules/frontend.md`, `.claude/rules/seo-analytics.md`.
 - Git flow: `docs/git-workflow.md`. Workflow summary:
-  1. One task = one branch = one PR.
-  2. Never commit to `main`.
-  3. Use plan mode for multi-module changes.
-  4. Ask before each commit.
-  5. Run `lint`, `typecheck`, `format:check` and `build` before pushing, and show the output.
-  6. Open the PR with the template and never merge.
+  1. `main` is production (Railway auto-deploys every push). `develop` is the integration branch.
+  2. One task = one branch **from `develop`** = one PR **into `develop`**. Never commit to `main` or `develop` directly.
+  3. A release is a PR `develop → main`, opened only when the user asks.
+  4. Use plan mode for multi-module changes.
+  5. Ask before each commit.
+  6. Run `lint`, `typecheck`, `format:check` and `build` before pushing, and show the output.
+  7. Open the PR with the template and never merge.
 - Code, commits, PR titles: English. PR descriptions: Spanish.

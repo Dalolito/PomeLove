@@ -6,7 +6,10 @@ import PuppyCardSkeletonComponent from '@/components/puppy/PuppyCardSkeletonComp
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
 import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
 import HomeWhatsAppButton from '@/components/ui/HomeWhatsAppButton';
-import { generateMetadata as generatePageMetadata } from '@/lib/utils/metadataUtils';
+import JsonLd from '@/features/seo/components/json-ld';
+import { buildWebSiteSchema } from '@/features/seo/structured-data';
+import { buildPageMetadata } from '@/features/seo/metadata';
+import { toLocale } from '@/shared/i18n/locales';
 
 async function getDictionary(locale: string) {
   try {
@@ -27,11 +30,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const dict = await getDictionary(locale);
+  const pageMetadata = dict.metadata.home;
 
-  return generatePageMetadata({
-    dict,
-    page: 'home',
-    locale,
+  return buildPageMetadata({
+    locale: toLocale(locale),
+    path: '',
+    title: { absolute: pageMetadata.title },
+    description: pageMetadata.description,
+    keywords: pageMetadata.keywords,
   });
 }
 
@@ -53,6 +59,8 @@ export default function HomePage({
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <JsonLd data={buildWebSiteSchema()} />
+
       <section className="relative border-b bg-white">
         <div className="container mx-auto px-4 py-12 lg:py-16">
           <div className="mx-auto max-w-4xl text-center">

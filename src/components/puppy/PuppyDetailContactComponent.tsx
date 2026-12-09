@@ -4,6 +4,8 @@ import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/lib/types/dictionary';
 import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
+import { trackLead } from '@/features/analytics/tracking';
+import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
 
 interface PuppyDetailContactComponentProps {
   puppy: Puppy;
@@ -19,11 +21,12 @@ export default function PuppyDetailContactComponent({
   className = '',
 }: PuppyDetailContactComponentProps) {
   const handleWhatsAppContact = () => {
+    trackLead(puppy.name);
     openWhatsAppContact(puppy, dict, locale);
   };
 
   const handleFacebookContact = () => {
-    window.open(dict.footer.facebookUrl, '_blank');
+    window.open(SOCIAL_FACEBOOK_URL, '_blank');
   };
 
   return (

@@ -53,7 +53,6 @@ export interface Dictionary {
     };
     errors: {
       unexpected: string;
-      unexpectedImageUpload: string;
     };
   };
   home: {
@@ -76,11 +75,25 @@ export interface Dictionary {
     copyright: string;
     location?: string;
     phone: string;
-    facebookUrl: string;
   };
   admin: {
     menu: string;
     puppys: string;
+    auth: {
+      login: {
+        title: string;
+        username: string;
+        password: string;
+        submit: string;
+        submitting: string;
+        usernamePlaceholder: string;
+        passwordPlaceholder: string;
+      };
+      logout: {
+        button: string;
+        confirm: string;
+      };
+    };
     categories: {
       title: string;
       subtitle: string;
@@ -117,7 +130,6 @@ export interface Dictionary {
       errors: {
         createFailed: string;
         updateFailed: string;
-        deleteFailed: string;
       };
       deleteConfirmation: {
         title: string;
@@ -181,7 +193,6 @@ export interface Dictionary {
       };
       errors?: {
         createFailed?: string;
-        validationFailed?: string;
         [key: string]: string | undefined;
       };
     };
@@ -203,7 +214,7 @@ export interface Dictionary {
           fileSize: string;
           fileType: string;
           maxFiles: string;
-          uploadFailed?: string;
+          uploadFailed: string;
           [key: string]: string | undefined;
         };
       };
@@ -355,5 +366,18 @@ export interface Dictionary {
         description: string;
       };
     };
+  };
+  errors: {
+    invalid_credentials: string;
+    server_misconfigured: string;
+    too_many_attempts: string;
+    validation_failed: string;
+    unauthorized: string;
+    unexpected: string;
+  };
+  notFound: {
+    title: string;
+    description: string;
+    backHome: string;
   };
 }

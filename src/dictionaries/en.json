@@ -11,17 +11,17 @@
       "keywords": "pomeranian medellin, pomeranian, pomeranian puppies medellin, korean pomeranian, pomeranian breeders medellin, pomeranian for sale medellin, pomeranian colombia, pomeranian antioquia"
     },
     "catalog": {
-      "title": "Pomeranian Catalog Medellín - POMELOVE KOREA | Available Pomeranians",
+      "title": "Pomeranian Catalog Medellín | Available Pomeranians",
       "description": "Explore our catalog of Pomeranians in Medellín. Available Pomeranian puppies with Korean pedigree. Pomeranian Medellín, Pomeranian Colombia. Find your perfect companion.",
       "keywords": "pomeranian catalog medellin, available pomeranians medellin, pomeranian for sale medellin, pomeranian medellin, pomeranian colombia, pomeranian puppies medellin, pomeranian antioquia"
     },
     "about": {
-      "title": "About Us - POMELOVE KOREA | Pomeranian Breeders in Medellín",
+      "title": "About Us | Pomeranian Breeders in Medellín",
       "description": "Learn more about POMELOVE KOREA, specialized Pomeranian breeders in Medellín with 15+ years of experience and exports to more than 15 countries. Pomeranian Medellín, Pomeranian Colombia.",
       "keywords": "about us pomeranian medellin, pomeranian breeders medellin, pomeranian experience medellin, pomeranian export medellin, pomeranian medellin, pomeranian antioquia"
     },
     "puppy": {
-      "titleTemplate": "{name} - Pomeranian {category} Medellín | POMELOVE KOREA",
+      "titleTemplate": "{name} - Pomeranian {category} Medellín",
       "descriptionTemplate": "Beautiful Pomeranian {category} puppy in Medellín. {description} Pomeranian Medellín, Pomeranian Colombia.",
       "keywordsTemplate": "{name} pomeranian medellin, pomeranian {category} medellin, pomeranian for sale medellin, pomeranian medellin, pomeranian colombia, pomeranian puppy medellin, pomeranian antioquia"
     }
@@ -52,8 +52,7 @@
       "pet": "Pet"
     },
     "errors": {
-      "unexpected": "Unexpected error",
-      "unexpectedImageUpload": "Unexpected error uploading image"
+      "unexpected": "Unexpected error"
     }
   },
   "home": {
@@ -74,8 +73,7 @@
       "contact": "Contact"
     },
     "copyright": "All rights reserved.",
-    "phone": "+57 300 443 9574",
-    "facebookUrl": "https://www.facebook.com/catalina.londonoagudelo"
+    "phone": "+57 300 443 9574"
   },
   "admin": {
     "menu": "Admin Menu",
@@ -88,7 +86,9 @@
         "username": "Username",
         "password": "Password",
         "submit": "Sign In",
-        "error": "Invalid credentials"
+        "submitting": "Signing in...",
+        "usernamePlaceholder": "Enter your username",
+        "passwordPlaceholder": "Enter your password"
       },
       "logout": {
         "button": "Logout",
@@ -135,9 +135,7 @@
       },
       "errors": {
         "createFailed": "Error creating pet",
-        "updateFailed": "Error updating pet",
-        "deleteFailed": "Error deleting pet",
-        "validationFailed": "Validation error"
+        "updateFailed": "Error updating pet"
       }
     },
     "categories": {
@@ -175,8 +173,7 @@
       },
       "errors": {
         "createFailed": "Error creating category",
-        "updateFailed": "Error updating category",
-        "deleteFailed": "Error deleting category"
+        "updateFailed": "Error updating category"
       },
       "deleteConfirmation": {
         "title": "Confirm Category Deletion",
@@ -204,7 +201,7 @@
         "title": "Upload Media",
         "description": "Upload photos and videos of your pet",
         "dropText": "Drop files here or click to browse",
-        "supportText": "Supports images and videos up to {size}MB each",
+        "supportText": "Images up to {imageSize}MB and videos up to {videoSize}MB",
         "maxFilesText": "Maximum {count} files allowed",
         "uploadedFiles": "Uploaded Files ({current}/{max})",
         "removeFile": "Remove file",
@@ -393,5 +390,18 @@
         "description": "Our passion for this breed has led us to offer only the best for our puppies, always guaranteeing high standards in all our processes."
       }
     }
+  },
+  "errors": {
+    "invalid_credentials": "Incorrect username or password",
+    "server_misconfigured": "Server configuration error. Contact the site administrator.",
+    "too_many_attempts": "Too many failed attempts. Wait 15 minutes and try again.",
+    "validation_failed": "Some fields are not valid. Check them and try again.",
+    "unauthorized": "Your session expired. Please sign in again.",
+    "unexpected": "An unexpected error occurred. Please try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or was moved.",
+    "backHome": "Back to home"
   }
 }

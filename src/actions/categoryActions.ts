@@ -16,6 +16,13 @@ import {
 } from '@/domain/entities/Category';
 import { CategoryFilters } from '@/lib/types/filters';
 import { revalidatePath } from 'next/cache';
+import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
+import { logValidationIssues } from '@/shared/validation/logValidationIssues';
+import {
+  categoryIdSchema,
+  categorySchema,
+  updateCategorySchema,
+} from '@/features/categories/schemas';
 
 export async function getAllCategoriesAction() {
   try {
@@ -59,12 +66,23 @@ export async function getCategoryWithPuppiesAction(id: number) {
 
 export async function createCategoryAction(data: CreateCategoryData) {
   try {
-    const category = await createCategoryUseCase.execute(data);
+    await requireAdmin();
+
+    const parsed = categorySchema.safeParse(data);
+    if (!parsed.success) {
+      logValidationIssues('createCategoryAction', parsed.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    const category = await createCategoryUseCase.execute(parsed.data);
 
     revalidatePath('/[locale]/admin/categories', 'page');
 
     return { success: true, data: category };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error creating category:', error);
     return { success: false, error: 'CREATE_CATEGORY_FAILED' };
   }
@@ -75,16 +93,33 @@ export async function updateCategoryAction(
   data: UpdateCategoryData
 ) {
   try {
+    await requireAdmin();
+
+    const parsedId = categoryIdSchema.safeParse(id);
+    if (!parsedId.success) {
+      logValidationIssues('updateCategoryAction', parsedId.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    const parsed = updateCategorySchema.safeParse(data);
+    if (!parsed.success) {
+      logValidationIssues('updateCategoryAction', parsed.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
     const category = await updateCategoryUseCase.execute({
-      id: id.toString(),
-      ...data,
+      id: parsedId.data.toString(),
+      ...parsed.data,
     });
 
     revalidatePath('/[locale]/admin/categories', 'page');
-    revalidatePath(`/[locale]/admin/categories/${id}/edit`, 'page');
+    revalidatePath(`/[locale]/admin/categories/${parsedId.data}/edit`, 'page');
 
     return { success: true, data: category };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error updating category:', error);
     return { success: false, error: 'UPDATE_CATEGORY_FAILED' };
   }
@@ -92,12 +127,23 @@ export async function updateCategoryAction(
 
 export async function deleteCategoryAction(id: number) {
   try {
-    await deleteCategoryUseCase.execute({ id: id.toString() });
+    await requireAdmin();
+
+    const parsedId = categoryIdSchema.safeParse(id);
+    if (!parsedId.success) {
+      logValidationIssues('deleteCategoryAction', parsedId.error);
+      return { success: false, error: 'validation_failed' };
+    }
+
+    await deleteCategoryUseCase.execute({ id: parsedId.data.toString() });
 
     revalidatePath('/[locale]/admin/categories', 'page');
 
     return { success: true };
   } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return { success: false, error: 'unauthorized' };
+    }
     console.error('Error deleting category:', error);
     return { success: false, error: 'DELETE_CATEGORY_FAILED' };
   }

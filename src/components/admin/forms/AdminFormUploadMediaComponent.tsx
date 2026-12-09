@@ -11,7 +11,6 @@ import { Dictionary } from '@/lib/types/dictionary';
 interface UploadMediaComponentProps {
   dict: Dictionary;
   maxFiles?: number;
-  maxFileSize?: number;
   initialFiles?: MediaFile[];
   onMediaChange?: (files: MediaFile[]) => void;
   className?: string;
@@ -20,7 +19,6 @@ interface UploadMediaComponentProps {
 export default function UploadMediaComponent({
   dict,
   maxFiles = 10,
-  maxFileSize = 50,
   initialFiles = [],
   onMediaChange,
   className = '',
@@ -36,6 +34,7 @@ export default function UploadMediaComponent({
     setInitialFiles,
   } = useFileUpload({
     maxFiles,
+    dict,
     onMediaChange,
   });
 
@@ -81,7 +80,6 @@ export default function UploadMediaComponent({
       <UploadAreaComponent
         dict={dict}
         maxFiles={maxFiles}
-        maxFileSize={maxFileSize}
         isDragOver={isDragOver}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}

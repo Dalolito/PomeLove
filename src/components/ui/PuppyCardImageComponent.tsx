@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 
 interface PuppyCardImageComponentProps {
   src: string | null | undefined;
@@ -9,39 +9,55 @@ interface PuppyCardImageComponentProps {
   onLoad?: () => void;
 }
 
+const PLACEHOLDER_SRC = '/placeholder-puppy.svg';
+
+function getImageSrc(src: string | null | undefined): string {
+  if (!src || typeof src !== 'string' || src.trim() === '') {
+    return PLACEHOLDER_SRC;
+  }
+
+  const trimmedSrc = src.trim();
+
+  if (trimmedSrc === '') {
+    return PLACEHOLDER_SRC;
+  }
+
+  if (trimmedSrc.includes('unsplash.com') && !trimmedSrc.includes('w=')) {
+    const separator = trimmedSrc.includes('?') ? '&' : '?';
+    return `${trimmedSrc}${separator}w=300&h=300&fit=crop&q=80`;
+  }
+
+  return trimmedSrc;
+}
+
+function isPlaceholder(url: string): boolean {
+  return url === PLACEHOLDER_SRC;
+}
+
 export default function PuppyCardImageComponent({
   src,
   alt,
   priority = false,
   onLoad,
 }: PuppyCardImageComponentProps) {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [hasError, setHasError] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [retryCount, setRetryCount] = useState(0);
-  const [currentSrc, setCurrentSrc] = useState<string>('');
+  // the real url from the first render, so the server html has the photo
+  const [currentSrc, setCurrentSrc] = useState(() => getImageSrc(src));
+  const [isLoading, setIsLoading] = useState(
+    () => !isPlaceholder(getImageSrc(src))
+  );
+  const [previousSrc, setPreviousSrc] = useState(src);
 
-  const getImageSrc = (): string => {
-    if (!src || typeof src !== 'string' || src.trim() === '') {
-      return '/placeholder-puppy.svg';
-    }
-
-    const trimmedSrc = src.trim();
-
-    if (trimmedSrc === '') {
-      return '/placeholder-puppy.svg';
-    }
-
-    if (trimmedSrc.includes('unsplash.com') && !trimmedSrc.includes('w=')) {
-      const separator = trimmedSrc.includes('?') ? '&' : '?';
-      return `${trimmedSrc}${separator}w=300&h=300&fit=crop&q=80`;
-    }
-
-    return trimmedSrc;
-  };
-
-  const isPlaceholder = (url: string): boolean => {
-    return url === '/placeholder-puppy.svg';
-  };
+  if (src !== previousSrc) {
+    const nextSrc = getImageSrc(src);
+    setPreviousSrc(src);
+    setCurrentSrc(nextSrc);
+    setRetryCount(0);
+    setHasError(false);
+    setIsLoading(!isPlaceholder(nextSrc));
+  }
 
   const handleLoad = useCallback(() => {
     setIsLoading(false);
@@ -89,20 +105,24 @@ export default function PuppyCardImageComponent({
 
     setHasError(true);
     setIsLoading(false);
-    setCurrentSrc('/placeholder-puppy.svg');
+    setCurrentSrc(PLACEHOLDER_SRC);
   }, [currentSrc, retryCount]);
 
+  // the image may finish loading before hydration, when React is not listening yet
   useEffect(() => {
-    const initialSrc = getImageSrc();
-    setCurrentSrc(initialSrc);
-    setRetryCount(0);
-    setHasError(false);
-    setIsLoading(!isPlaceholder(initialSrc));
-  }, [src]);
+    const image = imgRef.current;
+    if (!image?.complete) return;
+    if (image.naturalWidth > 0) {
+      handleLoad();
+    } else {
+      handleError();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const finalSrc =
     hasError || !currentSrc || currentSrc.trim() === ''
-      ? '/placeholder-puppy.svg'
+      ? PLACEHOLDER_SRC
       : currentSrc;
 
   return (
@@ -124,8 +144,9 @@ export default function PuppyCardImageComponent({
       )}
 
       <img
+        ref={imgRef}
         key={currentSrc}
-        src={finalSrc || '/placeholder-puppy.svg'}
+        src={finalSrc || PLACEHOLDER_SRC}
         alt={alt}
         className={`h-full w-full object-cover transition-all duration-300 ${
           isLoading && !isPlaceholder(currentSrc) ? 'opacity-0' : 'opacity-100'
