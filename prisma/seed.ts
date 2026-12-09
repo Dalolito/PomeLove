@@ -3,12 +3,38 @@ import { seedCategories } from './seeders/categorySeeder';
 import { seedPuppies } from './seeders/puppySeeder';
 import { seedPuppyMedia } from './seeders/puppyMediaSeeder';
 
-const prisma = new PrismaClient();
+const LOCAL_DATABASE_HOSTS = ['localhost', '127.0.0.1', 'mysql'];
+
+// the seed wipes the tables it fills, so it must never reach a shared database
+function assertLocalDatabase(): void {
+  const databaseUrl = process.env.DATABASE_URL;
+  const host = databaseUrl ? new URL(databaseUrl).hostname : '';
+
+  if (!LOCAL_DATABASE_HOSTS.includes(host)) {
+    throw new Error(
+      `Refusing to seed: DATABASE_URL host "${host}" is not a local database.`
+    );
+  }
+}
+
+async function clearSeededTables(prisma: PrismaClient): Promise<void> {
+  await prisma.$transaction([
+    prisma.puppyMedia.deleteMany(),
+    prisma.puppy.deleteMany(),
+    prisma.category.deleteMany(),
+  ]);
+}
 
 async function main() {
+  assertLocalDatabase();
+  const prisma = new PrismaClient();
+
   console.log('Starting seeding process...\n');
 
   try {
+    console.log('Clearing seeded tables...');
+    await clearSeededTables(prisma);
+
     console.log('Seeding categories...');
     const categoriesResult = await seedCategories(prisma);
     console.log(`${categoriesResult.categoriesCreated} categories created\n`);
