@@ -5,7 +5,7 @@ import PuppyAvailableListComponent from '@/components/puppy/PuppyAvailableListCo
 import PuppyCardSkeletonComponent from '@/components/puppy/PuppyCardSkeletonComponent';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
-import HomeWhatsAppButton from '@/components/ui/HomeWhatsAppButton';
+import HomeWhatsAppButton from '@/shared/contact/components/home-whatsapp-button';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildWebSiteSchema } from '@/features/seo/structured-data';
 import { buildPageMetadata } from '@/features/seo/metadata';

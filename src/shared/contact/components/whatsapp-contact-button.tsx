@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { openBasicWhatsAppContact } from '@/lib/utils/whatsappUtils';
+import { openBasicWhatsAppContact } from '@/shared/contact/whatsapp';
 import { trackLead } from '@/shared/analytics/tracking';
 
 interface WhatsAppContactButtonProps {

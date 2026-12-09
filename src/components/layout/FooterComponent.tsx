@@ -1,8 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import WhatsAppContactButton from '@/components/layout/WhatsAppContactButton';
-import FooterPhoneButton from '@/components/layout/FooterPhoneButton';
+import WhatsAppContactButton from '@/shared/contact/components/whatsapp-contact-button';
+import PhoneButton from '@/shared/contact/components/phone-button';
 import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
 
 interface FooterProps {
@@ -105,7 +105,7 @@ export default function Footer({ title, currentLocale, dict }: FooterProps) {
                   height={16}
                   className="h-4 w-4"
                 />
-                <FooterPhoneButton phoneLabel={dict.footer.phone} />
+                <PhoneButton phoneLabel={dict.footer.phone} />
               </p>
               <p className="flex items-center gap-2">
                 <svg

@@ -1,15 +1,13 @@
 'use client';
 
-import { openWhatsAppChat } from '@/lib/utils/whatsappUtils';
+import { openWhatsAppChat } from '@/shared/contact/whatsapp';
 import { trackLead } from '@/shared/analytics/tracking';
 
 type FooterPhoneButtonProps = {
   phoneLabel: string;
 };
 
-export default function FooterPhoneButton({
-  phoneLabel,
-}: FooterPhoneButtonProps) {
+export default function PhoneButton({ phoneLabel }: FooterPhoneButtonProps) {
   const handleClick = () => {
     trackLead();
     openWhatsAppChat();

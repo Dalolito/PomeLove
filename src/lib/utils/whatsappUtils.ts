@@ -1,9 +1,10 @@
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
-import { WHATSAPP_PHONE } from '@/shared/config/site';
-
-const WHATSAPP_CHAT_URL = `https://wa.me/${WHATSAPP_PHONE}`;
+import {
+  openWhatsAppChat,
+  openWhatsAppMessage,
+} from '@/shared/contact/whatsapp';
 
 export function openWhatsAppContact(
   puppy: Puppy,
@@ -12,10 +13,10 @@ export function openWhatsAppContact(
 ): void {
   try {
     const message = generateWhatsAppMessage(puppy, dict, locale);
-    openInNewTab(buildWhatsAppUrl(message));
+    openWhatsAppMessage(message);
   } catch (error) {
     console.error('Error opening WhatsApp:', error);
-    openInNewTab(WHATSAPP_CHAT_URL);
+    openWhatsAppChat();
   }
 }
 
@@ -40,22 +41,4 @@ function generateWhatsAppMessage(
     category: puppy.category.name,
     gender: genderText,
   });
-}
-
-function buildWhatsAppUrl(message: string): string {
-  return `${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(message)}`;
-}
-
-export function openBasicWhatsAppContact(dict: Dictionary): void {
-  const basicMessage =
-    dict.whatsapp?.basicMessage || dict.utils.errors.unexpected;
-  openInNewTab(buildWhatsAppUrl(basicMessage));
-}
-
-export function openWhatsAppChat(): void {
-  openInNewTab(WHATSAPP_CHAT_URL);
-}
-
-function openInNewTab(url: string): void {
-  window.open(url, '_blank', 'noopener,noreferrer');
 }
