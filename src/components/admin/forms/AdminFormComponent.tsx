@@ -8,7 +8,7 @@ import AdminFormParentsComponent from '@/components/admin/forms/AdminFormParents
 import AdminFormUploadMediaComponent from '@/components/admin/forms/AdminFormUploadMediaComponent';
 import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
 import { createPuppyAction } from '@/actions/puppyActions';
-import { useAdminActionError } from '@/hooks/useAdminActionError';
+import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
 interface AdminFormComponentProps {
   dict: any;

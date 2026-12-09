@@ -5,7 +5,7 @@ import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 import { uploadImageAction } from '@/actions/uploadActions';
 import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { useAdminActionError } from '@/hooks/useAdminActionError';
+import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
 interface SingleImageUploadProps {
   label: string;

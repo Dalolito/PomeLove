@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { useRedirectOnUnauthorized } from '@/hooks/useAdminActionError';
+import { useRedirectOnUnauthorized } from '@/shared/hooks/use-admin-action-error';
 import DeleteConfirmationModal from '@/components/ui/DeleteConfirmationModal';
 import {
   deleteCategoryAction,

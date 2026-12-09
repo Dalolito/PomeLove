@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import AdminFormActionButtonsComponent from '@/components/admin/forms/AdminFormActionButtonsComponent';
 import FormInputComponent from '@/components/ui/FormInputComponent';
 import { createCategoryAction } from '@/actions/categoryActions';
-import { useAdminActionError } from '@/hooks/useAdminActionError';
+import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
 interface AdminCategoryFormComponentProps {
   dict: any;

@@ -5,7 +5,7 @@ import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 import { uploadMediaAction } from '@/actions/uploadActions';
 import { replaceText } from '@/shared/i18n/replace-text';
 import type { Dictionary } from '@/shared/i18n/dictionary';
-import { useAdminActionError } from '@/hooks/useAdminActionError';
+import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 import { BYTES_PER_MB, getMaxUploadSizeMb } from '@/features/media/constants';
 
 interface UseFileUploadProps {

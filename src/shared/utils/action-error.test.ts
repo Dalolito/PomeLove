@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import en from '@/shared/i18n/messages/en.json';
 import es from '@/shared/i18n/messages/es.json';
 import type { Dictionary } from '@/shared/i18n/dictionary';
-import { getActionErrorMessage } from '@/lib/utils/actionErrorUtils';
+import { getActionErrorMessage } from '@/shared/utils/action-error';
 
 const FALLBACK = 'fallback message';
 const dictionaries = { es: es as Dictionary, en: en as Dictionary };
