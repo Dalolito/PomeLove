@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/databaseConnection';
+import { prisma } from '@/shared/db/client';
 import { CategoryRepository as ICategoryRepository } from '@/domain/repositories/CategoryRepository';
 import {
   Category,
