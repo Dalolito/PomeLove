@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { trackPageView } from '@/features/analytics/tracking';
+import { trackPageView } from '@/shared/analytics/tracking';
 
 // module scope survives the remount that a language switch (/es → /en) causes
 let lastTrackedPathname: string | null = null;

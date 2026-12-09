@@ -9,7 +9,7 @@ import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
 import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
 import PuppyCardImageComponent from '@/components/ui/PuppyCardImageComponent';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import { trackLead } from '@/features/analytics/tracking';
+import { trackLead } from '@/shared/analytics/tracking';
 
 interface PuppyCardComponentProps {
   puppy: Puppy;

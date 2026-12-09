@@ -1,7 +1,7 @@
 'use client';
 
 import { openWhatsAppChat } from '@/lib/utils/whatsappUtils';
-import { trackLead } from '@/features/analytics/tracking';
+import { trackLead } from '@/shared/analytics/tracking';
 
 type FooterPhoneButtonProps = {
   phoneLabel: string;
