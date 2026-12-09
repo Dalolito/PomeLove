@@ -1,7 +1,7 @@
 import AdminHamburgerMenuComponent from '@/components/admin/layout/AdminHamburgerMenuComponent';
 import LanguageButtonComponent from '@/components/layout/LanguageButtonComponent';
 import LogoutButton from '@/features/admin-auth/components/logout-button';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import Link from 'next/link';
 
 interface AdminHeaderProps {

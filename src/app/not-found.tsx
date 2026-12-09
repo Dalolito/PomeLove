@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/app/globals.css';
-import dict from '@/dictionaries/es.json';
+import dict from '@/shared/i18n/messages/es.json';
 import { NO_INDEX } from '@/features/seo/metadata';
 import { DEFAULT_LOCALE } from '@/shared/i18n/locales';
 

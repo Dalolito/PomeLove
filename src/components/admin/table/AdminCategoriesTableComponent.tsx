@@ -1,8 +1,8 @@
 import AdminCategoriesTableRowComponent from '@/components/admin/table/AdminCategoriesTableRowComponent';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { Category } from '@/domain/entities/Category';
-import { replaceText } from '@/lib/utils/textUtils';
+import { replaceText } from '@/shared/i18n/replace-text';
 
 interface AdminCategoriesTableComponentProps {
   categories: Category[];

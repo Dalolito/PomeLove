@@ -6,7 +6,7 @@ import { useFileUpload } from '@/hooks/useFileUpload';
 import UploadAreaComponent from '@/components/admin/forms/UploadAreaComponent';
 import FileGridComponent from '@/components/admin/forms/FileGridComponent';
 import ErrorMessagesComponent from '@/components/admin/forms/ErrorMessagesComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface UploadMediaComponentProps {
   dict: Dictionary;

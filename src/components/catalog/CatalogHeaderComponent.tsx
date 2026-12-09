@@ -1,6 +1,6 @@
 import { Category } from '@/domain/entities/Category';
-import { Dictionary } from '@/lib/types/dictionary';
-import { replaceText } from '@/lib/utils/textUtils';
+import { Dictionary } from '@/shared/i18n/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
 
 interface CatalogHeaderComponentProps {
   selectedCategory: Category | null;

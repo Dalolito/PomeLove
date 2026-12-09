@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createSession, deleteSession } from '@/shared/auth/session';
+import { getAdminCredentials } from '@/shared/config/env';
 import { toLocale } from '@/shared/i18n/locales';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
 import { getClientIp } from '@/features/admin-auth/clientIp';
@@ -32,18 +33,17 @@ async function checkCredentials(
   username: string,
   password: string
 ): Promise<LoginErrorCode | null> {
-  const adminUsername = process.env.ADMIN_USERNAME;
-  const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;
+  const credentials = getAdminCredentials();
 
-  if (!adminUsername || !adminPasswordHash) {
+  if (!credentials) {
     console.error('ADMIN_USERNAME or ADMIN_PASSWORD_HASH is not set');
     return 'server_misconfigured';
   }
 
-  const isUsernameValid = isSameUsername(username, adminUsername);
+  const isUsernameValid = isSameUsername(username, credentials.username);
   const isPasswordValid = await bcrypt.compare(
     password,
-    isUsernameValid ? adminPasswordHash : DUMMY_PASSWORD_HASH
+    isUsernameValid ? credentials.passwordHash : DUMMY_PASSWORD_HASH
   );
 
   return isUsernameValid && isPasswordValid ? null : 'invalid_credentials';

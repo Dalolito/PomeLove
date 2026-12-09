@@ -2,9 +2,9 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { openBasicWhatsAppContact } from '@/lib/utils/whatsappUtils';
-import { trackLead } from '@/features/analytics/tracking';
+import { trackLead } from '@/shared/analytics/tracking';
 
 interface WhatsAppContactButtonProps {
   dict: Dictionary;

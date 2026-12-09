@@ -1,7 +1,7 @@
 'use client';
 
-import { Dictionary } from '@/lib/types/dictionary';
-import AboutUsMediaCarouselComponent from './AboutUsMediaCarouselComponent';
+import { Dictionary } from '@/shared/i18n/dictionary';
+import AboutUsMediaCarouselComponent from '@/components/about/AboutUsMediaCarouselComponent';
 import CountUpComponent from '@/components/ui/CountUpComponent';
 import { aboutMedia } from '@/lib/data/aboutMedia';
 

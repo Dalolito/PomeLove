@@ -11,7 +11,7 @@ interface MenuItem {
   icon: string;
 }
 
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface AdminHamburgerMenuProps {
   currentLocale: string;

@@ -1,4 +1,5 @@
 import { jwtVerify, SignJWT, type JWTPayload } from 'jose';
+import { getSessionSecret } from '@/shared/config/env';
 
 // edge-safe: imported by the middleware, so no Node APIs here
 
@@ -7,20 +8,11 @@ export const SESSION_DURATION_SECONDS = 60 * 60 * 24 * 7;
 
 const SESSION_SUBJECT = 'admin';
 const SESSION_ALGORITHM = 'HS256';
-const MIN_SECRET_LENGTH = 32;
 
 export type SessionPayload = JWTPayload & { sub: typeof SESSION_SUBJECT };
 
-function getSessionSecret(): Uint8Array {
-  const secret = process.env.SESSION_SECRET;
-
-  if (!secret || secret.length < MIN_SECRET_LENGTH) {
-    throw new Error(
-      `SESSION_SECRET is missing or shorter than ${MIN_SECRET_LENGTH} characters`
-    );
-  }
-
-  return new TextEncoder().encode(secret);
+function getSessionKey(): Uint8Array {
+  return new TextEncoder().encode(getSessionSecret());
 }
 
 export async function signSessionToken(): Promise<string> {
@@ -29,7 +21,7 @@ export async function signSessionToken(): Promise<string> {
     .setSubject(SESSION_SUBJECT)
     .setIssuedAt()
     .setExpirationTime(`${SESSION_DURATION_SECONDS}s`)
-    .sign(getSessionSecret());
+    .sign(getSessionKey());
 }
 
 export async function verifySession(
@@ -39,7 +31,7 @@ export async function verifySession(
 
   let secret: Uint8Array;
   try {
-    secret = getSessionSecret();
+    secret = getSessionKey();
   } catch (error) {
     console.error(error);
     return null;

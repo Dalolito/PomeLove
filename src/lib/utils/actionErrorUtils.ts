@@ -1,4 +1,4 @@
-import type { Dictionary } from '@/lib/types/dictionary';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 
 // codes the admin actions return that have their own translated message
 const TRANSLATED_ACTION_ERRORS = [

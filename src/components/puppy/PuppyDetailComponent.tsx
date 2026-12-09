@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { Puppy } from '@/domain/entities/Puppy';
-import { Dictionary } from '@/lib/types/dictionary';
-import { trackViewItem } from '@/features/analytics/tracking';
+import { Dictionary } from '@/shared/i18n/dictionary';
+import { trackViewItem } from '@/shared/analytics/tracking';
 import PuppyDetailHeaderComponent from '@/components/puppy/PuppyDetailHeaderComponent';
 import PuppyDetailGalleryComponent from '@/components/puppy/PuppyDetailGalleryComponent';
 import PuppyDetailInfoComponent from '@/components/puppy/PuppyDetailInfoComponent';

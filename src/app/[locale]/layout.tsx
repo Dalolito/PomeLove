@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '@/app/globals.css';
+import { getGoogleVerificationCode } from '@/shared/config/env';
 import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/shared/config/site';
 import { isLocale } from '@/shared/i18n/locales';
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   verification: {
-    google: process.env.GOOGLE_VERIFICATION_CODE,
+    google: getGoogleVerificationCode(),
   },
   other: {
     'msapplication-TileImage': '/logo.png',

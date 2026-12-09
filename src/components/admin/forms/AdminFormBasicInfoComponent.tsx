@@ -1,6 +1,6 @@
 'use client';
 
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import FormInputComponent from '@/components/ui/FormInputComponent';
 import FormSelectComponent from '@/components/ui/FormSelectComponent';
 import FormTextareaComponent from '@/components/ui/FormTextareaComponent';

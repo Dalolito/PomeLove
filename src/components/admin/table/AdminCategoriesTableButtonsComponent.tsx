@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { useRedirectOnUnauthorized } from '@/hooks/useAdminActionError';
 import DeleteConfirmationModal from '@/components/ui/DeleteConfirmationModal';
 import {

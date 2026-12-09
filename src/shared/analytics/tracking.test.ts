@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { trackLead } from '@/features/analytics/tracking';
+import { trackLead } from '@/shared/analytics/tracking';
 
 const LEAD_CONVERSION = {
   send_to: 'AW-17521038351/z_RSCNGhjZobEI-o16JB',

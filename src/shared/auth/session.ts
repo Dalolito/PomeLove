@@ -7,6 +7,7 @@ import {
   signSessionToken,
   verifySession,
 } from '@/shared/auth/sessionToken';
+import { isProduction } from '@/shared/config/env';
 
 export class UnauthorizedError extends Error {
   constructor() {
@@ -21,7 +22,7 @@ export async function createSession(): Promise<void> {
 
   cookieStore.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isProduction(),
     sameSite: 'lax',
     path: '/',
     maxAge: SESSION_DURATION_SECONDS,

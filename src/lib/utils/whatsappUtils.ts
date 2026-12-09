@@ -1,6 +1,6 @@
 import { Puppy } from '@/domain/entities/Puppy';
-import { Dictionary } from '@/lib/types/dictionary';
-import { replaceText } from '@/lib/utils/textUtils';
+import { Dictionary } from '@/shared/i18n/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
 import { WHATSAPP_PHONE } from '@/shared/config/site';
 
 const WHATSAPP_CHAT_URL = `https://wa.me/${WHATSAPP_PHONE}`;

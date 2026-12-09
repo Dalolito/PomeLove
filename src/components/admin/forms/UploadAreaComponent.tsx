@@ -1,8 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
-import { replaceText } from '@/lib/utils/textUtils';
-import { Dictionary } from '@/lib/types/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import {
   MAX_IMAGE_SIZE_MB,
   MAX_VIDEO_SIZE_MB,

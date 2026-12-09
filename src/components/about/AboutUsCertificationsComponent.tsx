@@ -1,6 +1,6 @@
 'use client';
 
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface AboutUsCertificationsProps {
   dict: Dictionary;

@@ -73,6 +73,7 @@
       "contact": "Contact"
     },
     "copyright": "All rights reserved.",
+    "location": "Medellín, Colombia",
     "phone": "+57 300 443 9574"
   },
   "admin": {
@@ -105,6 +106,7 @@
       "edit": "Edit",
       "delete": "Delete",
       "description": "Add a new pet to the system",
+      "editDescription": "Update this pet's information",
       "basicInfo": "Basic Information",
       "fields": {
         "name": "Name",
@@ -115,7 +117,10 @@
         "category": "Category",
         "fatherImage": "Father Image",
         "motherImage": "Mother Image",
-        "media": "Media Files"
+        "media": "Media Files",
+        "availability": "Availability",
+        "minPriceCOP": "Minimum Price (COP)",
+        "minPriceUSD": "Minimum Price (USD)"
       },
       "placeholders": {
         "name": "Enter the puppy's name",

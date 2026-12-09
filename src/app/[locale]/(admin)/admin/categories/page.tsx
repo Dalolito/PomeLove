@@ -1,16 +1,7 @@
 import { Suspense } from 'react';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
 import AdminCategoriesContent from '@/components/admin/categories/AdminCategoriesContent';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface AdminCategoriesPageProps {
   params: Promise<{ locale: string }>;

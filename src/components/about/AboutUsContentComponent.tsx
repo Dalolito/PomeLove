@@ -1,6 +1,6 @@
 'use client';
 
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import AboutUsHeroSectionComponent from '@/components/about/AboutUsHeroSectionComponent';
 import AboutUsHappyClientsComponent from '@/components/about/AboutUsHappyClientsComponent';
 import AboutUsExperienceComponent from '@/components/about/AboutUsExperienceComponent';

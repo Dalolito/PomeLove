@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HamburgerMenuComponent from '@/components/layout/HamburgerMenuComponent';
 import LanguageButtonComponent from '@/components/layout/LanguageButtonComponent';
 
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 
 interface HeaderProps {
   title: string;

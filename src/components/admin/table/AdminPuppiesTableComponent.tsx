@@ -1,8 +1,8 @@
 import AdminPuppiesTableRowComponent from '@/components/admin/table/AdminPuppiesTableRowComponent';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { Puppy } from '@/domain/entities/Puppy';
-import { replaceText } from '@/lib/utils/textUtils';
+import { replaceText } from '@/shared/i18n/replace-text';
 
 interface AdminPuppiesTableComponentProps {
   puppies: Puppy[];

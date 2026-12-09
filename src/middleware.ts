@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { SESSION_COOKIE_NAME, verifySession } from '@/shared/auth/sessionToken';
 import { DEFAULT_LOCALE, toLocale } from '@/shared/i18n/locales';
+import { isCanonicalRedirectDisabled, isProduction } from '@/shared/config/env';
 import { CANONICAL_HOST, SITE_URL } from '@/shared/config/site';
 
 // any first segment, so unknown locales (/fr/admin) are protected too
@@ -29,8 +30,8 @@ function getRequestHost(request: NextRequest): string {
 }
 
 function getCanonicalRedirect(request: NextRequest): NextResponse | null {
-  if (process.env.NODE_ENV !== 'production') return null;
-  if (process.env.DISABLE_CANONICAL_REDIRECT === 'true') return null;
+  if (!isProduction()) return null;
+  if (isCanonicalRedirectDisabled()) return null;
 
   if (HOSTS_SERVED_AS_IS.includes(getRequestHost(request))) return null;
 

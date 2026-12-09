@@ -1,6 +1,6 @@
 import 'server-only';
 import type { SitemapPuppy } from '@/features/seo/sitemap';
-import { prisma } from '@/lib/databaseConnection';
+import { prisma } from '@/shared/db/client';
 
 export async function listPuppiesForSitemap(): Promise<SitemapPuppy[]> {
   const puppies = await prisma.puppy.findMany({

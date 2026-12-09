@@ -1,20 +1,11 @@
 import { use } from 'react';
 import HeaderComponent from '@/components/layout/HeaderComponent';
 import FooterComponent from '@/components/layout/FooterComponent';
-import AnalyticsScripts from '@/features/analytics/components/analytics-scripts';
-import PageViewTracker from '@/features/analytics/components/page-view-tracker';
+import AnalyticsScripts from '@/shared/analytics/components/analytics-scripts';
+import PageViewTracker from '@/shared/analytics/components/page-view-tracker';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildOrganizationSchema } from '@/features/seo/structured-data';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 export default function LocaleLayout({
   children,

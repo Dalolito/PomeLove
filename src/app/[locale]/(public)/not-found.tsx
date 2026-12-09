@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import en from '@/dictionaries/en.json';
-import es from '@/dictionaries/es.json';
+import en from '@/shared/i18n/messages/en.json';
+import es from '@/shared/i18n/messages/es.json';
 import { NO_INDEX } from '@/features/seo/metadata';
 import NotFoundContent from '@/shared/components/not-found-content';
 

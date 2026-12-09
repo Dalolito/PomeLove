@@ -1,10 +1,10 @@
 'use client';
 
 import { Puppy } from '@/domain/entities/Puppy';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
 import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import { trackLead } from '@/features/analytics/tracking';
+import { trackLead } from '@/shared/analytics/tracking';
 import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
 
 interface PuppyDetailContactComponentProps {

@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import { MediaFile } from '@/application/useCases/utils/MediaUploadUseCase';
 import { uploadImageAction } from '@/actions/uploadActions';
 import PuppyImageComponent from '@/components/ui/PuppyImageComponent';
-import { Dictionary } from '@/lib/types/dictionary';
+import { Dictionary } from '@/shared/i18n/dictionary';
 import { useAdminActionError } from '@/hooks/useAdminActionError';
 
 interface SingleImageUploadProps {
