@@ -64,4 +64,9 @@ describe('buildLlmsTxt', () => {
       `${es.seo.llms.locationLabel}: Medellín, Colombia`
     );
   });
+
+  // SOCIAL_FACEBOOK_URL is a personal profile, not a business account
+  it('does not link the personal Facebook profile', () => {
+    expect(llmsTxt).not.toContain('facebook.com');
+  });
 });

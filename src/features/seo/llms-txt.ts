@@ -1,5 +1,5 @@
 import { buildPageUrl } from '@/features/seo/metadata';
-import { SITE_NAME, SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
+import { SITE_NAME } from '@/shared/config/site';
 import { WHATSAPP_CHAT_URL } from '@/shared/contact/whatsapp';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import type { Locale } from '@/shared/i18n/locales';
@@ -54,7 +54,6 @@ function buildLocaleSections({
     '',
     `## ${labels.contactTitle}`,
     `- WhatsApp: ${WHATSAPP_CHAT_URL} (${dict.footer.phone})`,
-    `- Facebook: ${SOCIAL_FACEBOOK_URL}`,
     `- ${labels.locationLabel}: ${dict.footer.location}`,
     '',
     `## ${labels.faqTitle}`,
