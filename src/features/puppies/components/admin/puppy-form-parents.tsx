@@ -1,0 +1,71 @@
+import SingleImageUpload from '@/shared/media/components/single-image-upload';
+import { Dictionary } from '@/shared/i18n/dictionary';
+import { MediaFile } from '@/shared/media/types';
+
+interface ParentsData {
+  fatherImage: MediaFile | null;
+  motherImage: MediaFile | null;
+}
+
+interface PuppyFormParentsProps {
+  data: ParentsData;
+  dict: Dictionary;
+  onChange: (field: keyof ParentsData, value: MediaFile | null) => void;
+  className?: string;
+}
+
+export default function PuppyFormParents({
+  data,
+  dict,
+  onChange,
+  className = '',
+}: PuppyFormParentsProps) {
+  return (
+    <div
+      className={`rounded-lg border border-gray-200 bg-white p-6 shadow-sm ${className}`}
+    >
+      {/* Header Section */}
+      <div className="mb-6 text-center">
+        <h3 className="mb-2 text-xl font-semibold text-gray-800">
+          {dict.admin.forms.sections.parents}
+        </h3>
+        <p className="mx-auto max-w-2xl text-sm text-gray-600">
+          {dict.admin.forms.sections.parentsDescription}
+        </p>
+      </div>
+
+      {/* Upload Sections */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
+        {/* Father Section */}
+        <div className="flex flex-col items-center p-4">
+          <div className="w-full max-w-sm">
+            <SingleImageUpload
+              label={dict.admin.forms.fields.fatherImage}
+              description={dict.admin.forms.fields.fatherImage}
+              value={data.fatherImage}
+              onChange={file => onChange('fatherImage', file)}
+              dict={dict}
+              uploadType="parents"
+              className="text-center"
+            />
+          </div>
+        </div>
+
+        {/* Mother Section */}
+        <div className="flex flex-col items-center p-4">
+          <div className="w-full max-w-sm">
+            <SingleImageUpload
+              label={dict.admin.forms.fields.motherImage}
+              description={dict.admin.forms.fields.motherImage}
+              value={data.motherImage}
+              onChange={file => onChange('motherImage', file)}
+              dict={dict}
+              uploadType="parents"
+              className="text-center"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

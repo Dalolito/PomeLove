@@ -1,14 +1,9 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import '@/app/globals.css';
-import { SITE_NAME, SITE_URL } from '@/shared/config/site';
+import { getGoogleVerificationCode } from '@/shared/config/env';
+import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/shared/config/site';
 import { isLocale } from '@/shared/i18n/locales';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,12 +30,16 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   verification: {
-    google: process.env.GOOGLE_VERIFICATION_CODE,
+    google: getGoogleVerificationCode(),
   },
   other: {
     'msapplication-TileImage': '/logo.png',
-    'msapplication-TileColor': '#ffffff',
+    'msapplication-TileColor': THEME_COLOR,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
 };
 
 export default async function LocaleLayout({
@@ -57,10 +56,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${inter.variable} font-sans antialiased`}
-        suppressHydrationWarning
-      >
+      <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>

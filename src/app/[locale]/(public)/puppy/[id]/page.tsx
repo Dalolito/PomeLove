@@ -1,21 +1,17 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getPuppyDetailAction } from '@/actions/puppyActions';
-import PuppyDetailComponent from '@/components/puppy/PuppyDetailComponent';
-import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
-import { replaceText } from '@/lib/utils/textUtils';
-import { buildPageMetadata } from '@/features/seo/metadata';
+import PuppyDetail from '@/features/puppies/components/puppy-detail';
+import { getCachedPuppyDetail } from '@/features/puppies/queries';
+import type { PuppyDetailData } from '@/features/puppies/types';
+import { OG_IMAGE_WIDTH } from '@/features/puppies/constants';
+import { getLocalizedDescription } from '@/features/puppies/utils';
+import { replaceText } from '@/shared/i18n/replace-text';
+import JsonLd from '@/features/seo/components/json-ld';
+import { buildPageMetadata, buildPageUrl } from '@/features/seo/metadata';
+import { buildBreadcrumbSchema } from '@/features/seo/structured-data';
 import { toLocale } from '@/shared/i18n/locales';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { buildCloudinaryImageUrl } from '@/shared/media/cloudinary-url';
 
 interface PuppyDetailPageProps {
   params: Promise<{
@@ -29,13 +25,13 @@ export async function generateMetadata({
 }: PuppyDetailPageProps): Promise<Metadata> {
   const { locale, id } = await params;
   const dict = await getDictionary(locale);
-  const puppyResult = await getPuppyDetailAction(id);
+  const puppy = await findPuppy(id);
 
-  if (!puppyResult.success || !puppyResult.puppy) {
+  if (!puppy) {
+    // Next adds the noindex robots meta to the 404 response
     return { title: dict.notFound.title };
   }
 
-  const puppy = puppyResult.puppy;
   const puppyMetadata = dict.metadata.puppy;
   const category = puppy.category?.name || dict.utils.fallbacks.noCategory;
   const summary =
@@ -58,7 +54,7 @@ export async function generateMetadata({
       category,
     }),
     image: mainPhoto && {
-      url: mainPhoto.url,
+      url: buildCloudinaryImageUrl(mainPhoto.url, OG_IMAGE_WIDTH),
       alt: `${puppy.name} - ${category}`,
     },
   });
@@ -70,19 +66,35 @@ export default async function PuppyDetailPage({
   const { locale, id } = await params;
   const dict = await getDictionary(locale);
 
-  const puppyResult = await getPuppyDetailAction(id);
+  const puppy = await findPuppy(id);
 
-  if (!puppyResult.success || !puppyResult.puppy) {
+  if (!puppy) {
     notFound();
   }
 
+  // the same trail as the visible breadcrumb in PuppyDetailHeader
+  const pageLocale = toLocale(locale);
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: dict.navigation.home, url: buildPageUrl(pageLocale, '') },
+    {
+      name: dict.navigation.catalog,
+      url: buildPageUrl(pageLocale, '/catalog'),
+    },
+    { name: puppy.name, url: buildPageUrl(pageLocale, `/puppy/${id}`) },
+  ]);
+
   return (
     <div className="min-h-screen bg-gray-50">
-      <PuppyDetailComponent
-        puppy={puppyResult.puppy}
-        dict={dict}
-        locale={locale}
-      />
+      <JsonLd data={breadcrumb} />
+      <PuppyDetail puppy={puppy} dict={dict} locale={locale} />
     </div>
   );
+}
+
+// a failed read renders the 404, as it did before
+function findPuppy(id: string): Promise<PuppyDetailData | null> {
+  return getCachedPuppyDetail(id).catch(error => {
+    console.error('Error getting puppy detail:', error);
+    return null;
+  });
 }

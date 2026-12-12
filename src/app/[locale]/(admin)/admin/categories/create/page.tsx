@@ -1,14 +1,5 @@
-import AdminCategoryFormComponent from '@/components/admin/forms/AdminCategoryFormComponent';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import CategoryCreateForm from '@/features/categories/components/admin/category-create-form';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface CreateCategoryPageProps {
   params: Promise<{ locale: string }>;
@@ -33,7 +24,7 @@ export default async function CreateCategoryPage({
         </p>
       </div>
 
-      <AdminCategoryFormComponent dict={dict} locale={locale} />
+      <CategoryCreateForm dict={dict} locale={locale} />
     </div>
   );
 }

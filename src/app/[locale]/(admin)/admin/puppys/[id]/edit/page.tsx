@@ -1,17 +1,11 @@
-import AdminEditFormComponent from '@/components/admin/forms/AdminEditFormComponent';
-import { getAllCategoriesAction } from '@/actions/categoryActions';
-import { getPuppyByIdAction } from '@/actions/puppyActions';
 import { notFound } from 'next/navigation';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { redirectIfUnauthorized } from '@/shared/auth/session';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { listCategories } from '@/features/categories/queries';
+import PuppyEditForm from '@/features/puppies/components/admin/puppy-edit-form';
+import { getPuppyFormValues } from '@/features/puppies/queries';
+import type { PuppyFormValues } from '@/features/puppies/types';
+import { toCategoryOptions } from '@/features/puppies/utils';
 
 interface EditPuppyPageProps {
   params: Promise<{
@@ -24,17 +18,17 @@ export default async function EditPuppyPage({ params }: EditPuppyPageProps) {
   const { locale, id } = await params;
   const dict = await getDictionary(locale);
 
-  const [puppyResult, categoriesResult] = await Promise.all([
-    getPuppyByIdAction(id),
-    getAllCategoriesAction(),
+  const [puppy, categories] = await Promise.all([
+    findPuppyFormValues(id, locale),
+    listCategories().catch(error => {
+      console.error('Error getting categories:', error);
+      return [];
+    }),
   ]);
 
-  if (!puppyResult.success || !puppyResult.puppy) {
+  if (!puppy) {
     notFound();
   }
-
-  const puppy = puppyResult.puppy;
-  const categories = categoriesResult.success ? categoriesResult.data : [];
 
   return (
     <div className="w-full">
@@ -48,12 +42,24 @@ export default async function EditPuppyPage({ params }: EditPuppyPageProps) {
         </p>
       </div>
 
-      <AdminEditFormComponent
+      <PuppyEditForm
         puppy={puppy}
         dict={dict}
-        categories={categories || []}
+        categories={toCategoryOptions(categories)}
         locale={locale}
       />
     </div>
   );
+}
+
+// without a session go to the login; a read error shows the 404 as before
+async function findPuppyFormValues(
+  id: string,
+  locale: string
+): Promise<PuppyFormValues | null> {
+  return getPuppyFormValues(id).catch(error => {
+    redirectIfUnauthorized(error, locale);
+    console.error('Error loading puppy form values:', error);
+    return null;
+  });
 }

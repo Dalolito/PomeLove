@@ -1,27 +1,17 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import PuppyAvailableListComponent from '@/components/puppy/PuppyAvailableListComponent';
-import PuppyCardSkeletonComponent from '@/components/puppy/PuppyCardSkeletonComponent';
-import PrimaryButtonComponent from '@/components/ui/PrimaryButtonComponent';
-import SecondaryButtonComponent from '@/components/ui/SecondaryButtonComponent';
-import HomeWhatsAppButton from '@/components/ui/HomeWhatsAppButton';
+import AvailablePuppies from '@/features/puppies/components/available-puppies';
+import PuppyCardSkeleton from '@/features/puppies/components/puppy-card-skeleton';
+import PrimaryButton from '@/shared/components/ui/primary-button';
+import SecondaryButton from '@/shared/components/ui/secondary-button';
+import HomeWhatsAppButton from '@/shared/contact/components/home-whatsapp-button';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildWebSiteSchema } from '@/features/seo/structured-data';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
 
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
-
 import { use } from 'react';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 export async function generateMetadata({
   params,
@@ -52,7 +42,7 @@ export default function HomePage({
   const LoadingSkeleton = () => (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {Array.from({ length: 8 }).map((_, index) => (
-        <PuppyCardSkeletonComponent key={index} />
+        <PuppyCardSkeleton key={index} />
       ))}
     </div>
   );
@@ -99,21 +89,21 @@ export default function HomePage({
             </div>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-6">
-              <PrimaryButtonComponent
+              <PrimaryButton
                 size="xl"
                 href={`/${locale}/catalog`}
                 className="transform bg-gradient-to-r from-blue-600 to-blue-700 shadow-lg transition-all duration-200 hover:scale-105 hover:from-blue-700 hover:to-blue-800"
               >
                 🐕 {dict.buttons.search_puppy}
-              </PrimaryButtonComponent>
+              </PrimaryButton>
 
-              <SecondaryButtonComponent
+              <SecondaryButton
                 size="xl"
                 href={`/${locale}/about`}
                 className="transform border-2 border-gray-300 bg-white shadow-lg transition-all duration-200 hover:scale-105 hover:border-gray-400 hover:bg-gray-50"
               >
                 ℹ️ {dict.buttons.about_us}
-              </SecondaryButtonComponent>
+              </SecondaryButton>
             </div>
           </div>
         </div>
@@ -131,7 +121,7 @@ export default function HomePage({
           </div>
 
           <Suspense fallback={<LoadingSkeleton />}>
-            <PuppyAvailableListComponent
+            <AvailablePuppies
               dict={dict}
               locale={locale}
               maxPuppies={8}
@@ -140,13 +130,13 @@ export default function HomePage({
           </Suspense>
 
           <div className="text-center">
-            <PrimaryButtonComponent
+            <PrimaryButton
               size="lg"
               href={`/${locale}/catalog`}
               className="transform bg-gradient-to-r from-emerald-600 to-emerald-700 shadow-lg transition-all duration-200 hover:scale-105 hover:from-emerald-700 hover:to-emerald-800"
             >
               {dict.home.viewAllPuppies}
-            </PrimaryButtonComponent>
+            </PrimaryButton>
           </div>
         </div>
       </section>

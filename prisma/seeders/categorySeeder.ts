@@ -20,27 +20,6 @@ const categoriesData: CategoryData[] = [
 ];
 
 export async function seedCategories(prisma: PrismaClient) {
-  let categoriesCreated = 0;
-
-  for (const categoryData of categoriesData) {
-    const existingCategory = await prisma.category.findFirst({
-      where: { name: categoryData.name },
-    });
-
-    if (!existingCategory) {
-      await prisma.category.create({
-        data: {
-          name: categoryData.name,
-          minPriceCOP: categoryData.minPriceCOP,
-          minPriceUSD: categoryData.minPriceUSD,
-        },
-      });
-      categoriesCreated++;
-      console.log(`  Category created: ${categoryData.name}`);
-    } else {
-      console.log(`  Category already exists: ${categoryData.name}`);
-    }
-  }
-
-  return { categoriesCreated };
+  const { count } = await prisma.category.createMany({ data: categoriesData });
+  return { categoriesCreated: count };
 }

@@ -16,8 +16,5 @@ node_modules/
 # Database
 prisma/migrations/
 
-# Public assets
-public/uploads/
-
 # Cache
 .eslintcache

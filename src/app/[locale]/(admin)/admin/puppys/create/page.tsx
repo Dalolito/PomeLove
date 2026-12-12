@@ -1,15 +1,7 @@
-import AdminFormComponent from '@/components/admin/forms/AdminFormComponent';
-import { getAllCategoriesAction } from '@/actions/categoryActions';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { listCategories } from '@/features/categories/queries';
+import PuppyCreateForm from '@/features/puppies/components/admin/puppy-create-form';
+import { toCategoryOptions } from '@/features/puppies/utils';
 
 interface CreatePuppyPageProps {
   params: Promise<{ locale: string }>;
@@ -21,8 +13,10 @@ export default async function CreatePuppyPage({
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
-  const categoriesResult = await getAllCategoriesAction();
-  const categories = categoriesResult.success ? categoriesResult.data : [];
+  const categories = await listCategories().catch(error => {
+    console.error('Error getting categories:', error);
+    return [];
+  });
 
   return (
     <div className="w-full">
@@ -37,9 +31,9 @@ export default async function CreatePuppyPage({
       </div>
 
       {/* Form Section */}
-      <AdminFormComponent
+      <PuppyCreateForm
         dict={dict}
-        categories={categories || []}
+        categories={toCategoryOptions(categories)}
         locale={locale}
       />
     </div>

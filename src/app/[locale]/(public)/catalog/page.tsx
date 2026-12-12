@@ -1,20 +1,13 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { getAllPuppiesAction } from '@/actions/puppyActions';
-import { getAllCategoriesAction } from '@/actions/categoryActions';
-import CatalogContentComponent from '@/components/catalog/CatalogContentComponent';
-import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
-
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
+import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { listCachedCategories } from '@/features/categories/queries';
+import CatalogContent from '@/features/puppies/components/catalog-content';
+import { listCachedPuppies } from '@/features/puppies/queries';
+import JsonLd from '@/features/seo/components/json-ld';
+import { buildPageMetadata, buildPageUrl } from '@/features/seo/metadata';
+import { buildBreadcrumbSchema } from '@/features/seo/structured-data';
 
 interface CatalogPageProps {
   params: Promise<{ locale: string }>;
@@ -42,13 +35,29 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
-  const [puppiesResult, categoriesResult] = await Promise.all([
-    getAllPuppiesAction(),
-    getAllCategoriesAction(),
+  const [puppies, categories] = await Promise.all([
+    listCachedPuppies().catch(error => {
+      console.error('Error getting all puppies:', error);
+      return [];
+    }),
+    listCachedCategories().catch(error => {
+      console.error('Error getting categories:', error);
+      return [];
+    }),
+  ]);
+
+  const pageLocale = toLocale(locale);
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: dict.navigation.home, url: buildPageUrl(pageLocale, '') },
+    {
+      name: dict.navigation.catalog,
+      url: buildPageUrl(pageLocale, '/catalog'),
+    },
   ]);
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <JsonLd data={breadcrumb} />
       <Suspense
         fallback={
           <div className="flex items-center justify-center p-8">
@@ -59,9 +68,9 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
           </div>
         }
       >
-        <CatalogContentComponent
-          initialPuppies={puppiesResult.puppies || []}
-          categories={categoriesResult.data || []}
+        <CatalogContent
+          initialPuppies={puppies}
+          categories={categories}
           dict={dict}
           locale={locale}
         />

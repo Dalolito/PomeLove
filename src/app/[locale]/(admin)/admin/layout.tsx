@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { buildAdminLoginPath } from '@/shared/auth/constants';
 import { hasValidSession } from '@/shared/auth/session';
-import AdminHeaderComponent from '@/components/admin/layout/AdminHeaderComponent';
+import AdminHeader from '@/shared/components/admin/admin-header';
+import LogoutButton from '@/features/admin-auth/components/logout-button';
 import { NO_INDEX } from '@/features/seo/metadata';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 export async function generateMetadata({
   params,
@@ -26,16 +29,6 @@ export async function generateMetadata({
   };
 }
 
-async function getDictionary(locale: string) {
-  try {
-    const dict = await import(`@/dictionaries/${locale}.json`);
-    return dict.default;
-  } catch {
-    const dict = await import('@/dictionaries/es.json');
-    return dict.default;
-  }
-}
-
 export default async function AdminLayout({
   children,
   params,
@@ -47,17 +40,18 @@ export default async function AdminLayout({
 
   // required: the middleware lets server action POSTs through, so pages must check the session here
   if (!(await hasValidSession())) {
-    redirect(`/${locale}/admin-login`);
+    redirect(buildAdminLoginPath(locale));
   }
 
   const dict = await getDictionary(locale);
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
-      <AdminHeaderComponent
+      <AdminHeader
         title={dict.header.title}
         currentLocale={locale}
         dict={dict}
+        actions={<LogoutButton dict={dict} locale={locale} />}
       />
 
       <main className="flex-1 px-4 py-6 lg:px-8">

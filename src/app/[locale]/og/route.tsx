@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import en from '@/dictionaries/en.json';
-import es from '@/dictionaries/es.json';
+import en from '@/shared/i18n/messages/en.json';
+import es from '@/shared/i18n/messages/es.json';
 import { DEFAULT_OG_IMAGE_SIZE } from '@/features/seo/metadata';
 import { SITE_NAME } from '@/shared/config/site';
 import { isLocale } from '@/shared/i18n/locales';
