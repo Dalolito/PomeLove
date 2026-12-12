@@ -1,13 +1,15 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PuppyDetail from '@/features/puppies/components/puppy-detail';
-import { getPuppyDetail } from '@/features/puppies/queries';
+import { getCachedPuppyDetail } from '@/features/puppies/queries';
 import type { PuppyDetailData } from '@/features/puppies/types';
+import { OG_IMAGE_WIDTH } from '@/features/puppies/constants';
 import { getLocalizedDescription } from '@/features/puppies/utils';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { buildCloudinaryImageUrl } from '@/shared/media/cloudinary-url';
 
 interface PuppyDetailPageProps {
   params: Promise<{
@@ -50,7 +52,7 @@ export async function generateMetadata({
       category,
     }),
     image: mainPhoto && {
-      url: mainPhoto.url,
+      url: buildCloudinaryImageUrl(mainPhoto.url, OG_IMAGE_WIDTH),
       alt: `${puppy.name} - ${category}`,
     },
   });
@@ -77,7 +79,7 @@ export default async function PuppyDetailPage({
 
 // a failed read renders the 404, as it did before
 function findPuppy(id: string): Promise<PuppyDetailData | null> {
-  return getPuppyDetail(id).catch(error => {
+  return getCachedPuppyDetail(id).catch(error => {
     console.error('Error getting puppy detail:', error);
     return null;
   });

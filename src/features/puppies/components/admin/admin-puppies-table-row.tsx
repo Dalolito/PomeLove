@@ -3,7 +3,10 @@
 import AdminPuppiesTableButtons from '@/features/puppies/components/admin/admin-puppies-table-buttons';
 import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
+import {
+  ADMIN_ROW_IMAGE_WIDTHS,
+  PLACEHOLDER_IMAGE,
+} from '@/features/puppies/constants';
 import type { AdminPuppyRow } from '@/features/puppies/types';
 import { formatAge, getLocalizedDescription } from '@/features/puppies/utils';
 
@@ -38,6 +41,7 @@ export default function AdminPuppiesTableRow({
           <MediaImage
             src={puppy.mainImageUrl ?? PLACEHOLDER_IMAGE}
             alt={puppy.name}
+            widths={ADMIN_ROW_IMAGE_WIDTHS}
             className="h-full w-full object-cover"
           />
         </div>

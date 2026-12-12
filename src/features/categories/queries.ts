@@ -1,7 +1,9 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 import type { Prisma } from '@prisma/client';
 import { requireAdmin } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
+import { CACHE_TAGS } from '@/shared/config/cache-tags';
 import type {
   CategoryFilters,
   CategoryItem,
@@ -21,6 +23,13 @@ export async function listCategories(): Promise<CategoryItem[]> {
     orderBy: { name: 'asc' },
   });
 }
+
+// for the public catalog; the admin forms read the database directly
+export const listCachedCategories = unstable_cache(
+  listCategories,
+  ['categories-list'],
+  { tags: [CACHE_TAGS.categories] }
+);
 
 export async function listAdminCategories(
   filters: CategoryFilters

@@ -3,6 +3,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { PuppyMedia } from '@/features/puppies/types';
 import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
+import {
+  GALLERY_IMAGE_SIZES,
+  GALLERY_IMAGE_WIDTHS,
+  GALLERY_MODAL_WIDTHS,
+  GALLERY_THUMBNAIL_WIDTHS,
+} from '@/features/puppies/constants';
 
 interface PuppyGalleryCarouselProps {
   media: PuppyMedia[];
@@ -77,7 +83,11 @@ export default function PuppyGalleryCarousel({
         className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}
       >
         <div className="flex aspect-square items-center justify-center bg-gray-100">
-          <MediaCarouselImage src="/placeholder-puppy.svg" alt={imageAlt} />
+          <MediaCarouselImage
+            src="/placeholder-puppy.svg"
+            alt={imageAlt}
+            priority
+          />
         </div>
       </div>
     );
@@ -187,7 +197,11 @@ export default function PuppyGalleryCarousel({
         className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}
       >
         <div className="flex aspect-square items-center justify-center bg-gray-100">
-          <MediaCarouselImage src="/placeholder-puppy.svg" alt={imageAlt} />
+          <MediaCarouselImage
+            src="/placeholder-puppy.svg"
+            alt={imageAlt}
+            priority
+          />
         </div>
       </div>
     );
@@ -250,6 +264,10 @@ export default function PuppyGalleryCarousel({
             <MediaCarouselImage
               src={currentMedia.url}
               alt={`${imageAlt} ${selectedIndex + 1}`}
+              widths={GALLERY_IMAGE_WIDTHS}
+              sizes={GALLERY_IMAGE_SIZES}
+              // the first media is the LCP image in the server html
+              priority={selectedIndex === 0}
               className="cursor-pointer transition-transform duration-200 hover:scale-105"
               onClick={() => setShowModal(true)}
             />
@@ -369,6 +387,7 @@ export default function PuppyGalleryCarousel({
                     <MediaCarouselImage
                       src={mediaItem.url}
                       alt={`${imageAlt} ${index + 1}`}
+                      widths={GALLERY_THUMBNAIL_WIDTHS}
                     />
                   )}
                 </button>
@@ -435,6 +454,7 @@ export default function PuppyGalleryCarousel({
               <MediaCarouselImage
                 src={currentMedia.url}
                 alt={imageAlt}
+                widths={GALLERY_MODAL_WIDTHS}
                 className="h-full w-full object-contain"
               />
             )}

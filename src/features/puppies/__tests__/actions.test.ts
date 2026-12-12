@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
 import {
@@ -14,7 +14,11 @@ import {
   filterPuppiesAction,
   updatePuppyAction,
 } from '@/features/puppies/actions';
-import { listAdminPuppies, listPuppies } from '@/features/puppies/queries';
+import {
+  listAdminPuppies,
+  listCachedPuppies,
+  listPuppies,
+} from '@/features/puppies/queries';
 import type {
   AdminPuppyRow,
   PuppyCardData,
@@ -23,6 +27,7 @@ import type {
 
 vi.mock('@/features/puppies/queries', () => ({
   listPuppies: vi.fn(),
+  listCachedPuppies: vi.fn(),
   listAdminPuppies: vi.fn(),
 }));
 
@@ -36,7 +41,10 @@ vi.mock('@/shared/media/cloudinary', () => ({
   deleteMediaByUrls: vi.fn(),
 }));
 
-vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
+vi.mock('next/cache', () => ({
+  revalidatePath: vi.fn(),
+  revalidateTag: vi.fn(),
+}));
 
 // the transaction runs its callback with the same mocked client
 vi.mock('@/shared/db/client', () => {
@@ -61,6 +69,8 @@ const listAdminPuppiesMock = vi.mocked(listAdminPuppies);
 const requireAdminMock = vi.mocked(requireAdmin);
 const cloudNameMock = vi.mocked(getCloudinaryCloudName);
 const revalidatePathMock = vi.mocked(revalidatePath);
+const revalidateTagMock = vi.mocked(revalidateTag);
+const listCachedPuppiesMock = vi.mocked(listCachedPuppies);
 const createPuppy = vi.mocked(prisma.puppy.create);
 const updatePuppy = vi.mocked(prisma.puppy.update);
 const deletePuppy = vi.mocked(prisma.puppy.delete);
@@ -133,6 +143,7 @@ function expectNoWrites() {
   expect(createMedia).not.toHaveBeenCalled();
   expect(deleteMedia).not.toHaveBeenCalled();
   expect(revalidatePathMock).not.toHaveBeenCalled();
+  expect(revalidateTagMock).not.toHaveBeenCalled();
 }
 
 const PUPPY: PuppyCardData = {
@@ -196,6 +207,17 @@ describe('filterPuppiesAction', () => {
       gender: 'female',
       available: true,
     });
+  });
+
+  // any caller can send a new filter combination: a cached read would add a
+  // data cache entry for each one
+  it('reads the database directly, never the data cache', async () => {
+    listPuppiesMock.mockResolvedValue([]);
+
+    await filterPuppiesAction({ categoryId: '2147483647' });
+
+    expect(listPuppiesMock).toHaveBeenCalledTimes(1);
+    expect(listCachedPuppiesMock).not.toHaveBeenCalled();
   });
 
   it('drops keys the catalog does not send', async () => {
@@ -350,6 +372,7 @@ describe('createPuppyAction', () => {
       '/[locale]/admin/puppys',
       'page'
     );
+    expect(revalidateTagMock.mock.calls).toEqual([['puppies']]);
   });
 
   it('skips the media insert when nothing was uploaded', async () => {
@@ -371,6 +394,7 @@ describe('createPuppyAction', () => {
 
     expect(result).toEqual({ ok: false, code: 'create_puppy_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
+    expect(revalidateTagMock).not.toHaveBeenCalled();
   });
 });
 
@@ -437,6 +461,7 @@ describe('updatePuppyAction', () => {
       ['/[locale]/admin/puppys/7', 'page'],
       ['/[locale]/admin/puppys/7/edit', 'page'],
     ]);
+    expect(revalidateTagMock.mock.calls).toEqual([['puppies']]);
   });
 
   it('keeps the stored media when the update does not send media', async () => {
@@ -458,6 +483,7 @@ describe('updatePuppyAction', () => {
 
     expect(result).toEqual({ ok: false, code: 'update_puppy_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
+    expect(revalidateTagMock).not.toHaveBeenCalled();
   });
 });
 
@@ -496,6 +522,7 @@ describe('deletePuppyAction', () => {
       '/[locale]/admin/puppys',
       'page'
     );
+    expect(revalidateTagMock.mock.calls).toEqual([['puppies']]);
   });
 
   it('returns an error code when the delete fails', async () => {
@@ -505,6 +532,7 @@ describe('deletePuppyAction', () => {
 
     expect(result).toEqual({ ok: false, code: 'delete_puppy_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
+    expect(revalidateTagMock).not.toHaveBeenCalled();
   });
 });
 

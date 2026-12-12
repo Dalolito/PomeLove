@@ -115,6 +115,13 @@ Use-case classes and repository interfaces are **not** recreated in the new stru
 
 Server actions return `ActionResult<Data, Code>` from `shared/utils/action-result.ts`: `{ ok: true, data }` (`data: null` when there is nothing to return) or `{ ok: false, code }`. A new error code goes in `ACTION_ERROR_CODES` and in `errors.<code>` of both dictionaries; a test checks they match.
 
+### Data cache
+
+- The public pages read through cached queries (`listCachedPuppies`, `getCachedPuppyDetail`, `listCachedCategories`), using `unstable_cache` with the tags in `shared/config/cache-tags.ts`.
+- Only `revalidateTag` in the admin actions invalidates them. A puppy write revalidates `puppies`; a category edit or delete revalidates `categories` and `puppies`.
+- A change made straight in the database (`db:seed`, SQL, phpMyAdmin) does not show until the next admin change or the next deploy. Locally, after `db:seed`, run `rm -rf .next/cache`.
+- Public actions (`filterPuppiesAction`) read the database directly. Any caller can send new filters, and a cached read would add a cache entry for each one.
+
 ## Rules that must never be broken
 
 1. **Every mutating server action calls `requireAdmin()` first.** Server actions are public HTTP endpoints. Page middleware does not protect them.

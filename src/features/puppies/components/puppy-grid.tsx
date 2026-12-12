@@ -5,6 +5,16 @@ import { PuppyCardData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import PuppyCard from '@/features/puppies/components/puppy-card';
 import PuppyCardSkeleton from '@/features/puppies/components/puppy-card-skeleton';
+import type { ImageLoadPriority } from '@/features/puppies/components/puppy-card-image';
+
+// cards in the first row on the widest grid (4 columns)
+const FIRST_ROW_CARDS = 4;
+
+// the first photo is the LCP; the rest of the first row loads normally
+function getImageLoadPriority(index: number): ImageLoadPriority {
+  if (index === 0) return 'high';
+  return index < FIRST_ROW_CARDS ? 'auto' : 'lazy';
+}
 
 interface PuppyGridProps {
   puppies: PuppyCardData[];
@@ -85,7 +95,7 @@ function PuppyGrid({
               puppy={puppy}
               dict={dict}
               locale={locale}
-              priority={index < 4}
+              imageLoadPriority={getImageLoadPriority(index)}
             />
           );
         } catch (error) {

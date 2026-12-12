@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import Link from 'next/link';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
 import { PuppyCardData } from '@/features/puppies/types';
@@ -10,7 +10,9 @@ import {
   openWhatsAppContact,
   getLocalizedDescription,
 } from '@/features/puppies/utils';
-import PuppyCardImage from '@/features/puppies/components/puppy-card-image';
+import PuppyCardImage, {
+  type ImageLoadPriority,
+} from '@/features/puppies/components/puppy-card-image';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 
@@ -18,7 +20,7 @@ interface PuppyCardProps {
   puppy: PuppyCardData;
   dict: Dictionary;
   locale: string;
-  priority?: boolean;
+  imageLoadPriority?: ImageLoadPriority;
   className?: string;
 }
 
@@ -26,11 +28,9 @@ export default function PuppyCard({
   puppy,
   dict,
   locale,
-  priority = false,
+  imageLoadPriority = 'lazy',
   className = '',
 }: PuppyCardProps) {
-  const [imageLoaded, setImageLoaded] = useState(false);
-
   const mainImage = puppy.mainImageUrl ?? PLACEHOLDER_IMAGE;
 
   const formatPrice = useCallback(
@@ -73,10 +73,6 @@ export default function PuppyCard({
     [puppy, dict, locale]
   );
 
-  const handleImageLoad = useCallback(() => {
-    setImageLoaded(true);
-  }, []);
-
   if (!puppy || !puppy.id || !puppy.name) {
     return null;
   }
@@ -90,8 +86,7 @@ export default function PuppyCard({
         <PuppyCardImage
           src={mainImage}
           alt={`${puppy.name} - ${puppy.category?.name || dict.utils.fallbacks.pet}`}
-          priority={priority}
-          onLoad={handleImageLoad}
+          loadPriority={imageLoadPriority}
         />
 
         {puppy.available ? (

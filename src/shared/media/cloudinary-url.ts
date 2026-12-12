@@ -42,6 +42,38 @@ export function parseCloudinaryUrl(
   return { resourceType, publicId };
 }
 
+// for display only: stored urls stay untransformed. Any cloud is accepted
+// because the puppy schema only lets our own cloud into the database
+export function buildCloudinaryImageUrl(url: string, width: number): string {
+  const segments = readPathSegments(url);
+  if (!segments) return url;
+
+  const [cloud, resourceType, deliveryType, ...rest] = segments;
+  if (resourceType !== 'image' || deliveryType !== DELIVERY_TYPE) return url;
+  if (rest.length === 0 || TRANSFORMATION_SEGMENT.test(rest[0])) return url;
+
+  const transformation = `f_auto,q_auto,c_limit,w_${width}`;
+  return [
+    `https://${CLOUDINARY_HOST}`,
+    cloud,
+    resourceType,
+    deliveryType,
+    transformation,
+    ...rest,
+  ].join('/');
+}
+
+// undefined when the url is not a Cloudinary image, so no fake srcset is rendered
+export function buildCloudinarySrcSet(
+  url: string,
+  widths: readonly number[]
+): string | undefined {
+  if (buildCloudinaryImageUrl(url, widths[0]) === url) return undefined;
+  return widths
+    .map(width => `${buildCloudinaryImageUrl(url, width)} ${width}w`)
+    .join(', ');
+}
+
 // only plain https urls on the Cloudinary host; a url the parser would have to
 // normalize (dot segments, upper case host) is not one we stored
 function readPathSegments(url: string): string[] | null {

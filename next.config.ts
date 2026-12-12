@@ -1,5 +1,17 @@
 import type { NextConfig } from 'next';
 
+// public/ files have no hash in their name: a week of cache, then revalidate
+const PUBLIC_FILE_CACHE_CONTROL =
+  'public, max-age=604800, stale-while-revalidate=86400';
+const PUBLIC_FILE_PATHS = [
+  '/icons/:path*',
+  '/media/:path*',
+  '/favicon.ico',
+  '/logo.png',
+  '/logo-2.png',
+  '/placeholder-puppy.svg',
+];
+
 const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
@@ -7,26 +19,18 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-      {
-        protocol: 'http',
-        hostname: 'localhost',
-      },
-      {
-        protocol: 'http',
-        hostname: '127.0.0.1',
-      },
-    ],
+    // next/image only serves local files today; add the exact host when a remote image needs it
+    remotePatterns: [],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60,
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  },
+  async headers() {
+    return PUBLIC_FILE_PATHS.map(source => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: PUBLIC_FILE_CACHE_CONTROL }],
+    }));
   },
 };
 

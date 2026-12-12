@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import AvailablePuppies from '@/features/puppies/components/available-puppies';
 import PuppyCardSkeleton from '@/features/puppies/components/puppy-card-skeleton';
 import PrimaryButton from '@/shared/components/ui/primary-button';

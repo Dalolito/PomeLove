@@ -1,9 +1,10 @@
 'use server';
 
 import 'server-only';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
+import { CACHE_TAGS } from '@/shared/config/cache-tags';
 import { deleteMediaByUrls } from '@/shared/media/cloudinary';
 import type {
   ActionErrorCode,
@@ -115,6 +116,7 @@ export async function createCategoryAction(
     const categoryId = await insertCategory(parsed.data);
 
     revalidatePath(ADMIN_CATEGORIES_PATH, 'page');
+    revalidateTag(CACHE_TAGS.categories);
 
     return { ok: true, data: { id: categoryId } };
   } catch (error) {
@@ -149,6 +151,7 @@ export async function updateCategoryAction(
 
     revalidatePath(ADMIN_CATEGORIES_PATH, 'page');
     revalidatePath(`${ADMIN_CATEGORIES_PATH}/${parsedId.data}/edit`, 'page');
+    revalidateCategoryAndPuppyReads();
 
     return { ok: true, data: { id: parsedId.data } };
   } catch (error) {
@@ -177,6 +180,7 @@ export async function deleteCategoryAction(
     await deleteMediaByUrls(mediaUrls);
 
     revalidatePath(ADMIN_CATEGORIES_PATH, 'page');
+    revalidateCategoryAndPuppyReads();
 
     return { ok: true, data: null };
   } catch (error) {
@@ -230,4 +234,11 @@ async function removeCategory(id: number): Promise<string[]> {
       ])
       .filter((url): url is string => url !== null);
   });
+}
+
+// puppy cards and details show the category name and price, and deleting a
+// category deletes its puppies
+function revalidateCategoryAndPuppyReads(): void {
+  revalidateTag(CACHE_TAGS.categories);
+  revalidateTag(CACHE_TAGS.puppies);
 }

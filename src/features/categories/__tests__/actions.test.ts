@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
 import { deleteMediaByUrls } from '@/shared/media/cloudinary';
@@ -28,7 +28,10 @@ vi.mock('@/shared/auth/session', async importOriginal => ({
 
 vi.mock('@/shared/media/cloudinary', () => ({ deleteMediaByUrls: vi.fn() }));
 
-vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
+vi.mock('next/cache', () => ({
+  revalidatePath: vi.fn(),
+  revalidateTag: vi.fn(),
+}));
 
 // the transaction runs its callback with the same mocked client
 vi.mock('@/shared/db/client', () => {
@@ -45,6 +48,7 @@ vi.mock('@/shared/db/client', () => {
 
 const requireAdminMock = vi.mocked(requireAdmin);
 const revalidatePathMock = vi.mocked(revalidatePath);
+const revalidateTagMock = vi.mocked(revalidateTag);
 const deleteMediaByUrlsMock = vi.mocked(deleteMediaByUrls);
 const listAdminCategoriesMock = vi.mocked(listAdminCategories);
 const countCategoryPuppiesMock = vi.mocked(countCategoryPuppies);
@@ -85,6 +89,7 @@ function expectNoWrites() {
   expect(findPuppies).not.toHaveBeenCalled();
   expect(deleteMediaByUrlsMock).not.toHaveBeenCalled();
   expect(revalidatePathMock).not.toHaveBeenCalled();
+  expect(revalidateTagMock).not.toHaveBeenCalled();
 }
 
 describe('filterAdminCategoriesAction', () => {
@@ -219,6 +224,7 @@ describe('createCategoryAction', () => {
       '/[locale]/admin/categories',
       'page'
     );
+    expect(revalidateTagMock.mock.calls).toEqual([['categories']]);
   });
 
   it('returns an error code when the write fails', async () => {
@@ -228,6 +234,7 @@ describe('createCategoryAction', () => {
 
     expect(result).toEqual({ ok: false, code: 'create_category_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
+    expect(revalidateTagMock).not.toHaveBeenCalled();
   });
 });
 
@@ -265,6 +272,7 @@ describe('updateCategoryAction', () => {
       ['/[locale]/admin/categories', 'page'],
       ['/[locale]/admin/categories/3/edit', 'page'],
     ]);
+    expect(revalidateTagMock.mock.calls).toEqual([['categories'], ['puppies']]);
   });
 
   it('returns an error code when the write fails', async () => {
@@ -274,6 +282,7 @@ describe('updateCategoryAction', () => {
 
     expect(result).toEqual({ ok: false, code: 'update_category_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
+    expect(revalidateTagMock).not.toHaveBeenCalled();
   });
 });
 
@@ -312,6 +321,7 @@ describe('deleteCategoryAction', () => {
       '/[locale]/admin/categories',
       'page'
     );
+    expect(revalidateTagMock.mock.calls).toEqual([['categories'], ['puppies']]);
   });
 
   it('reads the urls and deletes in the same transaction', async () => {

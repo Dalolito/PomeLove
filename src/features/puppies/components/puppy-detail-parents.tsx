@@ -4,6 +4,10 @@ import { useState, useEffect } from 'react';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
 import { validateImageUrl } from '@/features/puppies/utils';
+import {
+  GALLERY_MODAL_WIDTHS,
+  PARENT_IMAGE_WIDTHS,
+} from '@/features/puppies/constants';
 
 interface PuppyDetailParentsProps {
   fatherImage: string | null;
@@ -70,6 +74,7 @@ export default function PuppyDetailParents({
               <MediaCarouselImage
                 src={validatedFatherImage}
                 alt="Padre"
+                widths={PARENT_IMAGE_WIDTHS}
                 className="cursor-pointer object-cover"
                 onClick={() => handleImageClick(validatedFatherImage, 'Padre')}
               />
@@ -86,6 +91,7 @@ export default function PuppyDetailParents({
               <MediaCarouselImage
                 src={validatedMotherImage}
                 alt="Madre"
+                widths={PARENT_IMAGE_WIDTHS}
                 className="cursor-pointer object-cover"
                 onClick={() => handleImageClick(validatedMotherImage, 'Madre')}
               />
@@ -123,6 +129,7 @@ export default function PuppyDetailParents({
             <MediaCarouselImage
               src={modalImage.src}
               alt={modalImage.alt}
+              widths={GALLERY_MODAL_WIDTHS}
               className="h-full w-full object-contain"
             />
           </div>

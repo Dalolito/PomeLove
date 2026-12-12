@@ -1,10 +1,11 @@
 'use server';
 
 import 'server-only';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import type { Prisma } from '@prisma/client';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
+import { CACHE_TAGS } from '@/shared/config/cache-tags';
 import {
   deleteMediaByUrls,
   getCloudinaryCloudName,
@@ -123,6 +124,7 @@ export async function createPuppyAction(
     const puppyId = await insertPuppy(parsed.data);
 
     revalidatePath(ADMIN_PUPPIES_PATH, 'page');
+    revalidateTag(CACHE_TAGS.puppies);
 
     return { ok: true, data: { id: String(puppyId) } };
   } catch (error) {
@@ -165,6 +167,7 @@ export async function updatePuppyAction(
     revalidatePath(ADMIN_PUPPIES_PATH, 'page');
     revalidatePath(`${ADMIN_PUPPIES_PATH}/${puppyId}`, 'page');
     revalidatePath(`${ADMIN_PUPPIES_PATH}/${puppyId}/edit`, 'page');
+    revalidateTag(CACHE_TAGS.puppies);
 
     return { ok: true, data: { id: puppyId } };
   } catch (error) {
@@ -193,6 +196,7 @@ export async function deletePuppyAction(
     await deleteMediaByUrls(mediaUrls);
 
     revalidatePath(ADMIN_PUPPIES_PATH, 'page');
+    revalidateTag(CACHE_TAGS.puppies);
 
     return { ok: true, data: null };
   } catch (error) {
