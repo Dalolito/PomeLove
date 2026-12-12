@@ -5,6 +5,9 @@ import { useImageFallback } from '@/shared/media/use-image-fallback';
 type MediaCarouselImageProps = {
   src: string | null | undefined;
   alt: string;
+  // Cloudinary widths, ascending; none keeps the stored url
+  widths?: readonly number[];
+  sizes?: string;
   priority?: boolean;
   onLoad?: () => void;
   onClick?: () => void;
@@ -15,18 +18,25 @@ type MediaCarouselImageProps = {
 export default function MediaCarouselImage({
   src,
   alt,
+  widths,
+  sizes,
   priority = false,
   onLoad,
   onClick,
   className = '',
   isMobile = false,
 }: MediaCarouselImageProps) {
-  const { imageRef, imageSrc, handleError } = useImageFallback(src, onLoad);
+  const { imageRef, imageSrc, imageSrcSet, handleError } = useImageFallback(
+    src,
+    { widths, onLoad }
+  );
 
   return (
     <div className={`relative h-full w-full ${className}`}>
       <img
         ref={imageRef}
+        srcSet={imageSrcSet}
+        sizes={imageSrcSet && sizes}
         src={imageSrc}
         alt={alt}
         className="h-full w-full object-contain"

@@ -5,6 +5,9 @@ import { useImageFallback } from '@/shared/media/use-image-fallback';
 type MediaImageProps = {
   src: string | null | undefined;
   alt: string;
+  // Cloudinary widths, ascending; none keeps the stored url
+  widths?: readonly number[];
+  sizes?: string;
   className?: string;
   priority?: boolean;
   title?: string;
@@ -13,16 +16,23 @@ type MediaImageProps = {
 export default function MediaImage({
   src,
   alt,
+  widths,
+  sizes,
   className = '',
   priority = false,
   title,
 }: MediaImageProps) {
-  const { imageRef, imageSrc, handleError } = useImageFallback(src);
+  const { imageRef, imageSrc, imageSrcSet, handleError } = useImageFallback(
+    src,
+    { widths }
+  );
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <img
         ref={imageRef}
+        srcSet={imageSrcSet}
+        sizes={imageSrcSet && sizes}
         src={imageSrc}
         alt={alt}
         title={title || alt}

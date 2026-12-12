@@ -3,11 +3,13 @@ import type { Metadata } from 'next';
 import PuppyDetail from '@/features/puppies/components/puppy-detail';
 import { getPuppyDetail } from '@/features/puppies/queries';
 import type { PuppyDetailData } from '@/features/puppies/types';
+import { OG_IMAGE_WIDTH } from '@/features/puppies/constants';
 import { getLocalizedDescription } from '@/features/puppies/utils';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { buildCloudinaryImageUrl } from '@/shared/media/cloudinary-url';
 
 interface PuppyDetailPageProps {
   params: Promise<{
@@ -50,7 +52,7 @@ export async function generateMetadata({
       category,
     }),
     image: mainPhoto && {
-      url: mainPhoto.url,
+      url: buildCloudinaryImageUrl(mainPhoto.url, OG_IMAGE_WIDTH),
       alt: `${puppy.name} - ${category}`,
     },
   });
