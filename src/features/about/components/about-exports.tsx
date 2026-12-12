@@ -2,11 +2,11 @@
 
 import { Dictionary } from '@/shared/i18n/dictionary';
 
-interface AboutUsExportsProps {
+interface AboutExportsProps {
   dict: Dictionary;
 }
 
-export default function AboutUsExportsComponent({ dict }: AboutUsExportsProps) {
+export default function AboutExports({ dict }: AboutExportsProps) {
   const exportProcess = [
     {
       step: '01',

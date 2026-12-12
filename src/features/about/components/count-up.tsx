@@ -10,7 +10,7 @@ interface CountUpProps {
   className?: string;
 }
 
-export default function CountUpComponent({
+export default function CountUp({
   end,
   duration = 2000,
   suffix = '',

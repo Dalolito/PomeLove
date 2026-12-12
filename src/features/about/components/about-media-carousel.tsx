@@ -9,7 +9,7 @@ interface MediaItem {
   type: 'image' | 'video';
 }
 
-interface AboutUsMediaCarouselProps {
+interface AboutMediaCarouselProps {
   media: MediaItem[];
   autoPlay?: boolean;
   showCaptions?: boolean;
@@ -17,13 +17,13 @@ interface AboutUsMediaCarouselProps {
   className?: string;
 }
 
-export default function AboutUsMediaCarouselComponent({
+export default function AboutMediaCarousel({
   media,
   autoPlay = true,
   showCaptions = false,
   variant = 'clients',
   className = '',
-}: AboutUsMediaCarouselProps) {
+}: AboutMediaCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(autoPlay);
   const [touchStart, setTouchStart] = useState<number | null>(null);

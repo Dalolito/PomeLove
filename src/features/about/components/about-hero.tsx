@@ -5,15 +5,12 @@ import { Dictionary } from '@/shared/i18n/dictionary';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import MediaImage from '@/shared/media/components/media-image';
 
-interface AboutUsHeroProps {
+interface AboutHeroProps {
   dict: Dictionary;
   locale: string;
 }
 
-export default function AboutUsHeroSectionComponent({
-  dict,
-  locale,
-}: AboutUsHeroProps) {
+export default function AboutHero({ dict, locale }: AboutHeroProps) {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
   return (
