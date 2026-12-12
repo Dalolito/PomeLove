@@ -21,3 +21,5 @@ export const UPLOAD_TYPES = ['puppies', 'parents'] as const;
 export function getMaxUploadSizeMb(mimeType: string): number {
   return mimeType.startsWith('image/') ? MAX_IMAGE_SIZE_MB : MAX_VIDEO_SIZE_MB;
 }
+
+export const PLACEHOLDER_IMAGE_SRC = '/placeholder-puppy.svg';

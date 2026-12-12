@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import Link from 'next/link';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
 import { PuppyCardData } from '@/features/puppies/types';
@@ -29,8 +29,6 @@ export default function PuppyCard({
   priority = false,
   className = '',
 }: PuppyCardProps) {
-  const [imageLoaded, setImageLoaded] = useState(false);
-
   const mainImage = puppy.mainImageUrl ?? PLACEHOLDER_IMAGE;
 
   const formatPrice = useCallback(
@@ -73,10 +71,6 @@ export default function PuppyCard({
     [puppy, dict, locale]
   );
 
-  const handleImageLoad = useCallback(() => {
-    setImageLoaded(true);
-  }, []);
-
   if (!puppy || !puppy.id || !puppy.name) {
     return null;
   }
@@ -91,7 +85,6 @@ export default function PuppyCard({
           src={mainImage}
           alt={`${puppy.name} - ${puppy.category?.name || dict.utils.fallbacks.pet}`}
           priority={priority}
-          onLoad={handleImageLoad}
         />
 
         {puppy.available ? (
