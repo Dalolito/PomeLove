@@ -1,14 +1,26 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
-import { getPuppyDetail, listPuppies } from '@/features/puppies/queries';
+import {
+  getPuppyDetail,
+  getPuppyFormValues,
+  listAdminPuppies,
+  listPuppies,
+} from '@/features/puppies/queries';
 
 vi.mock('@/shared/db/client', () => ({
   prisma: { puppy: { findMany: vi.fn(), findUnique: vi.fn() } },
 }));
 
+vi.mock('@/shared/auth/session', async importOriginal => ({
+  ...(await importOriginal<typeof import('@/shared/auth/session')>()),
+  requireAdmin: vi.fn(),
+}));
+
 const findMany = vi.mocked(prisma.puppy.findMany);
 const findUnique = vi.mocked(prisma.puppy.findUnique);
+const requireAdminMock = vi.mocked(requireAdmin);
 
 const CATEGORY = { name: 'Pomerania', minPriceCOP: 5000000, minPriceUSD: 1200 };
 
@@ -189,6 +201,174 @@ describe('getPuppyDetail', () => {
       ],
       fatherImage: 'https://cdn.test/father.jpg',
       motherImage: null,
+    });
+  });
+});
+
+describe('public queries', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('do not ask for an admin session', async () => {
+    mockRows([]);
+    findUnique.mockResolvedValue(null);
+
+    await listPuppies();
+    await getPuppyDetail('7');
+
+    expect(requireAdminMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('listAdminPuppies', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    requireAdminMock.mockResolvedValue(undefined);
+  });
+
+  it('throws without a session and does not query', async () => {
+    requireAdminMock.mockRejectedValue(new UnauthorizedError());
+
+    await expect(listAdminPuppies({})).rejects.toBeInstanceOf(
+      UnauthorizedError
+    );
+    expect(findMany).not.toHaveBeenCalled();
+  });
+
+  it('maps each row to an admin row DTO with no extra fields', async () => {
+    mockRows([
+      buildRow({
+        category: { name: 'Pomerania' },
+        media: [
+          { mediaUrl: 'https://cdn.test/luna.mp4', mediaType: 'video' },
+          { mediaUrl: 'https://cdn.test/luna.jpg', mediaType: 'image' },
+        ],
+      }),
+    ]);
+
+    const puppies = await listAdminPuppies({});
+
+    expect(puppies).toEqual([
+      {
+        id: '7',
+        name: 'Luna',
+        gender: 'female',
+        ageYears: 0,
+        ageMonths: 3,
+        available: true,
+        description_es: 'Cachorra juguetona',
+        description_en: 'Playful puppy',
+        category: { name: 'Pomerania' },
+        mainImageUrl: 'https://cdn.test/luna.jpg',
+      },
+    ]);
+  });
+
+  it('filters by search and the other admin filters, newest first', async () => {
+    mockRows([]);
+
+    await listAdminPuppies({
+      categoryId: '3',
+      gender: 'male',
+      available: false,
+      search: 'Lu',
+    });
+
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          categoryId: 3,
+          gender: 'male',
+          available: false,
+          name: { contains: 'Lu' },
+        },
+        orderBy: { createdAt: 'desc' },
+      })
+    );
+  });
+});
+
+describe('getPuppyFormValues', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    requireAdminMock.mockResolvedValue(undefined);
+  });
+
+  it('throws without a session and does not query', async () => {
+    requireAdminMock.mockRejectedValue(new UnauthorizedError());
+
+    await expect(getPuppyFormValues('7')).rejects.toBeInstanceOf(
+      UnauthorizedError
+    );
+    expect(findUnique).not.toHaveBeenCalled();
+  });
+
+  it('returns null for a non numeric id without querying', async () => {
+    expect(await getPuppyFormValues('abc')).toBeNull();
+    expect(findUnique).not.toHaveBeenCalled();
+  });
+
+  it('returns null when the puppy does not exist', async () => {
+    findUnique.mockResolvedValue(null);
+
+    expect(await getPuppyFormValues('7')).toBeNull();
+  });
+
+  it('maps the row to form values with media as uploaded files', async () => {
+    findUnique.mockResolvedValue({
+      id: 7,
+      name: 'Luna',
+      description_es: 'Cachorra juguetona',
+      description_en: 'Playful puppy',
+      ageYears: 0,
+      ageMonths: 3,
+      gender: 'female',
+      categoryId: 2,
+      fatherImage: 'https://cdn.test/father.jpg',
+      motherImage: null,
+      available: false,
+      media: [
+        { id: 11, mediaUrl: 'https://cdn.test/a/luna.jpg', mediaType: 'image' },
+        { id: 12, mediaUrl: 'https://cdn.test/a/luna.mp4', mediaType: 'video' },
+      ],
+    } as never);
+
+    const values = await getPuppyFormValues('7');
+
+    expect(findUnique).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: 7 } })
+    );
+    expect(values).toEqual({
+      id: '7',
+      name: 'Luna',
+      description_es: 'Cachorra juguetona',
+      description_en: 'Playful puppy',
+      ageYears: 0,
+      ageMonths: 3,
+      gender: 'female',
+      categoryId: 2,
+      media: [
+        {
+          id: '11',
+          url: 'https://cdn.test/a/luna.jpg',
+          type: 'image',
+          name: 'luna.jpg',
+          size: 0,
+          isUploaded: true,
+        },
+        {
+          id: '12',
+          url: 'https://cdn.test/a/luna.mp4',
+          type: 'video',
+          name: 'luna.mp4',
+          size: 0,
+          isUploaded: true,
+        },
+      ],
+      fatherImage: 'https://cdn.test/father.jpg',
+      motherImage: null,
+      available: false,
     });
   });
 });
