@@ -5,8 +5,7 @@ import {
   openWhatsAppChat,
   openWhatsAppMessage,
 } from '@/shared/contact/whatsapp';
-
-const PLACEHOLDER_IMAGE = '/placeholder-puppy.svg';
+import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
 
 export function formatAge(
   ageYears: number,
