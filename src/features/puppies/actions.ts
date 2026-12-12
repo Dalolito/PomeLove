@@ -5,7 +5,10 @@ import { revalidatePath } from 'next/cache';
 import type { Prisma } from '@prisma/client';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
-import { getCloudinaryCloudName } from '@/shared/media/cloudinary';
+import {
+  deleteMediaByUrls,
+  getCloudinaryCloudName,
+} from '@/shared/media/cloudinary';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
 import { listAdminPuppies, listPuppies } from '@/features/puppies/queries';
 import {
@@ -23,6 +26,15 @@ import type {
 } from '@/features/puppies/types';
 
 const ADMIN_PUPPIES_PATH = '/[locale]/admin/puppys';
+
+// every Cloudinary url a puppy stores
+const storedMediaSelect = {
+  fatherImage: true,
+  motherImage: true,
+  media: { select: { mediaUrl: true } },
+} satisfies Prisma.PuppySelect;
+
+type StoredMedia = Prisma.PuppyGetPayload<{ select: typeof storedMediaSelect }>;
 
 type FilterPuppiesResult =
   | { success: true; puppies: PuppyCardData[] }
@@ -149,7 +161,9 @@ export async function updatePuppyAction(
       return { success: false, error: 'validation_failed' };
     }
 
-    await savePuppyChanges(parsedId.data, parsed.data);
+    const removedUrls = await savePuppyChanges(parsedId.data, parsed.data);
+    // only after the commit: a failed save never touches Cloudinary
+    await deleteMediaByUrls(removedUrls);
 
     const puppyId = String(parsedId.data);
     revalidatePath(ADMIN_PUPPIES_PATH, 'page');
@@ -178,7 +192,9 @@ export async function deletePuppyAction(
       return { success: false, error: 'validation_failed' };
     }
 
-    await removePuppy(parsedId.data);
+    const mediaUrls = await removePuppy(parsedId.data);
+    // only after the commit: a failed delete never touches Cloudinary
+    await deleteMediaByUrls(mediaUrls);
 
     revalidatePath(ADMIN_PUPPIES_PATH, 'page');
 
@@ -214,29 +230,77 @@ async function insertPuppy(data: CreatePuppyData): Promise<number> {
   });
 }
 
-// media, when present, replaces every stored file of the puppy
+// media, when present, replaces every stored file of the puppy; returns the
+// urls the puppy no longer uses
 async function savePuppyChanges(
   id: number,
   data: UpdatePuppyData
-): Promise<void> {
+): Promise<string[]> {
   const { media, ...columns } = data;
 
-  await prisma.$transaction(async tx => {
+  return prisma.$transaction(async tx => {
+    const stored = await tx.puppy.findUnique({
+      where: { id },
+      select: storedMediaSelect,
+    });
     await tx.puppy.update({
       where: { id },
       data: columns,
       select: { id: true },
     });
-    if (media === undefined) return;
-
-    await tx.puppyMedia.deleteMany({ where: { puppyId: id } });
-    await insertMedia(tx, id, media);
+    if (media !== undefined) {
+      await tx.puppyMedia.deleteMany({ where: { puppyId: id } });
+      await insertMedia(tx, id, media);
+    }
+    return stored ? findRemovedMediaUrls(stored, data) : [];
   });
 }
 
-// puppy_media rows go with it (onDelete: Cascade)
-async function removePuppy(id: number): Promise<void> {
-  await prisma.puppy.delete({ where: { id } });
+// puppy_media rows go with it (onDelete: Cascade); returns the urls it used
+async function removePuppy(id: number): Promise<string[]> {
+  return prisma.$transaction(async tx => {
+    const stored = await tx.puppy.findUnique({
+      where: { id },
+      select: storedMediaSelect,
+    });
+    await tx.puppy.delete({ where: { id } });
+    return stored ? listMediaUrls(stored) : [];
+  });
+}
+
+function listMediaUrls(stored: StoredMedia): string[] {
+  return [
+    ...stored.media.map(file => file.mediaUrl),
+    stored.fatherImage,
+    stored.motherImage,
+  ].filter((url): url is string => url !== null);
+}
+
+// a field missing from the update was not touched, so its url stays
+function findRemovedMediaUrls(
+  stored: StoredMedia,
+  data: UpdatePuppyData
+): string[] {
+  const removedUrls: string[] = [];
+
+  if (data.media !== undefined) {
+    const keptUrls = new Set(data.media.map(file => file.url));
+    removedUrls.push(
+      ...stored.media
+        .map(file => file.mediaUrl)
+        .filter(url => !keptUrls.has(url))
+    );
+  }
+
+  for (const field of ['fatherImage', 'motherImage'] as const) {
+    const storedUrl = stored[field];
+    const newUrl = data[field];
+    if (storedUrl && newUrl !== undefined && newUrl !== storedUrl) {
+      removedUrls.push(storedUrl);
+    }
+  }
+
+  return removedUrls;
 }
 
 async function insertMedia(
