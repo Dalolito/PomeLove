@@ -6,6 +6,7 @@ import { uploadMediaAction } from '@/shared/media/actions';
 import { replaceText } from '@/shared/i18n/replace-text';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { getActionErrorMessage } from '@/shared/utils/action-result';
 import { BYTES_PER_MB, getMaxUploadSizeMb } from '@/shared/media/constants';
 
 interface UseFileUploadProps {
@@ -94,25 +95,22 @@ export function useFileUpload({
 
         const result = await uploadMediaAction(formData);
 
-        if (result.success && result.url) {
+        if (result.ok) {
           updateFile(fileId, {
-            url: result.url,
+            url: result.data.url,
             isUploaded: true,
             file: undefined,
           });
         } else {
           removeFile(fileId);
-          const errorMessage = showActionError(
-            result.error,
-            uploadErrors.uploadFailed
-          );
+          const errorMessage = showActionError(result.code);
           setErrors(prev => [...prev, `${file.name}: ${errorMessage}`]);
         }
       } catch {
         removeFile(fileId);
         setErrors(prev => [
           ...prev,
-          `${file.name}: ${uploadErrors.uploadFailed}`,
+          `${file.name}: ${getActionErrorMessage('upload_failed', dict)}`,
         ]);
       } finally {
         setUploadingFiles(prev => {
@@ -122,7 +120,7 @@ export function useFileUpload({
         });
       }
     },
-    [updateFile, removeFile, showActionError, uploadErrors.uploadFailed]
+    [updateFile, removeFile, showActionError, dict]
   );
 
   const handleFiles = useCallback(

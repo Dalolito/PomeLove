@@ -2,14 +2,14 @@
 
 import { getCloudinary } from '@/shared/media/cloudinary';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
+import type { ActionResult } from '@/shared/utils/action-result';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
 import { uploadSchema } from '@/shared/media/schemas';
 
-interface UploadResult {
-  success: boolean;
-  url?: string;
-  error?: string;
-}
+type UploadResult = ActionResult<
+  { url: string },
+  'unauthorized' | 'validation_failed' | 'upload_failed'
+>;
 
 export async function uploadMediaAction(
   formData: FormData
@@ -23,7 +23,7 @@ export async function uploadMediaAction(
     });
     if (!parsed.success) {
       logValidationIssues('uploadMediaAction', parsed.error);
-      return { success: false, error: 'validation_failed' };
+      return { ok: false, code: 'validation_failed' };
     }
 
     const { file, type } = parsed.data;
@@ -41,13 +41,13 @@ export async function uploadMediaAction(
       }
     );
 
-    return { success: true, url: uploadResult.secure_url };
+    return { ok: true, data: { url: uploadResult.secure_url } };
   } catch (error) {
     if (error instanceof UnauthorizedError) {
-      return { success: false, error: 'unauthorized' };
+      return { ok: false, code: 'unauthorized' };
     }
     console.error('Error uploading media:', error);
-    return { success: false, error: 'UPLOAD_FAILED' };
+    return { ok: false, code: 'upload_failed' };
   }
 }
 
@@ -57,7 +57,7 @@ export async function uploadImageAction(
   try {
     await requireAdmin();
   } catch {
-    return { success: false, error: 'unauthorized' };
+    return { ok: false, code: 'unauthorized' };
   }
   return uploadMediaAction(formData);
 }

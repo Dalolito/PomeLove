@@ -32,10 +32,6 @@ export type ActionResult<
   Code extends ActionErrorCode = ActionErrorCode,
 > = { ok: true; data: Data } | ActionFailure<Code>;
 
-export function isActionErrorCode(value: unknown): value is ActionErrorCode {
-  return ACTION_ERROR_CODES.some(code => code === value);
-}
-
 export function getActionErrorMessage(
   code: ActionErrorCode,
   dict: Dictionary

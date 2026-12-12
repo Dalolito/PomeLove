@@ -210,8 +210,7 @@
         "errors": {
           "fileSize": "File size must be less than {size}MB",
           "fileType": "File type not supported",
-          "maxFiles": "Maximum {count} files allowed",
-          "uploadFailed": "Upload failed"
+          "maxFiles": "Maximum {count} files allowed"
         }
       }
     },

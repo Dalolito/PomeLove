@@ -210,8 +210,7 @@
         "errors": {
           "fileSize": "El archivo debe ser menor a {size}MB",
           "fileType": "Tipo de archivo no soportado",
-          "maxFiles": "Máximo {count} archivos permitidos",
-          "uploadFailed": "Error al subir el archivo"
+          "maxFiles": "Máximo {count} archivos permitidos"
         }
       }
     },

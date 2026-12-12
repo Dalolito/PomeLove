@@ -6,7 +6,6 @@ import type { Dictionary } from '@/shared/i18n/dictionary';
 import {
   ACTION_ERROR_CODES,
   getActionErrorMessage,
-  isActionErrorCode,
 } from '@/shared/utils/action-result';
 
 const dictionaries = { es: es as Dictionary, en: en as Dictionary };
@@ -47,17 +46,4 @@ describe('getActionErrorMessage', () => {
   ] as const)('returns the %s text of %s', (locale, code, expected) => {
     expect(getActionErrorMessage(code, dictionaries[locale])).toBe(expected);
   });
-});
-
-describe('isActionErrorCode', () => {
-  it('accepts a known code', () => {
-    expect(isActionErrorCode('validation_failed')).toBe(true);
-  });
-
-  it.each([['CREATE_PUPPY_FAILED'], ['unknown'], [undefined]])(
-    'rejects %s',
-    value => {
-      expect(isActionErrorCode(value)).toBe(false);
-    }
-  );
 });
