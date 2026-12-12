@@ -3,10 +3,10 @@
 import { memo, useMemo, useCallback } from 'react';
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import PuppyCardComponent from '@/components/puppy/PuppyCardComponent';
-import PuppyCardSkeletonComponent from '@/components/puppy/PuppyCardSkeletonComponent';
+import PuppyCard from '@/features/puppies/components/puppy-card';
+import PuppyCardSkeleton from '@/features/puppies/components/puppy-card-skeleton';
 
-interface PuppyGridComponentProps {
+interface PuppyGridProps {
   puppies: Puppy[];
   dict: Dictionary;
   locale: string;
@@ -15,14 +15,14 @@ interface PuppyGridComponentProps {
   isPublic?: boolean;
 }
 
-function PuppyGridComponent({
+function PuppyGrid({
   puppies,
   dict,
   locale,
   loading = false,
   className = '',
   isPublic = false,
-}: PuppyGridComponentProps) {
+}: PuppyGridProps) {
   const validPuppies = useMemo(() => {
     if (!puppies || !Array.isArray(puppies)) {
       return [];
@@ -49,7 +49,7 @@ function PuppyGridComponent({
         className={`grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${className}`}
       >
         {Array.from({ length: 8 }).map((_, index) => (
-          <PuppyCardSkeletonComponent key={`skeleton-${index}`} />
+          <PuppyCardSkeleton key={`skeleton-${index}`} />
         ))}
       </div>
     );
@@ -80,7 +80,7 @@ function PuppyGridComponent({
       {validPuppies.map((puppy, index) => {
         try {
           return (
-            <PuppyCardComponent
+            <PuppyCard
               key={`puppy-${puppy.id}-${index}`}
               puppy={puppy}
               dict={dict}
@@ -97,4 +97,4 @@ function PuppyGridComponent({
   );
 }
 
-export default memo(PuppyGridComponent);
+export default memo(PuppyGrid);

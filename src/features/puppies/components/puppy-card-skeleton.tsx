@@ -1,10 +1,10 @@
-interface PuppyCardSkeletonComponentProps {
+interface PuppyCardSkeletonProps {
   className?: string;
 }
 
-export default function PuppyCardSkeletonComponent({
+export default function PuppyCardSkeleton({
   className = '',
-}: PuppyCardSkeletonComponentProps) {
+}: PuppyCardSkeletonProps) {
   return (
     <div
       className={`overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}

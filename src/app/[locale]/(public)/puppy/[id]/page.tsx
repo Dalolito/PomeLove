@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPuppyDetailAction } from '@/actions/puppyActions';
-import PuppyDetailComponent from '@/components/puppy/PuppyDetailComponent';
-import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
+import PuppyDetail from '@/features/puppies/components/puppy-detail';
+import { getLocalizedDescription } from '@/features/puppies/utils';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { NO_INDEX, buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
@@ -69,11 +69,7 @@ export default async function PuppyDetailPage({
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <PuppyDetailComponent
-        puppy={puppyResult.puppy}
-        dict={dict}
-        locale={locale}
-      />
+      <PuppyDetail puppy={puppyResult.puppy} dict={dict} locale={locale} />
     </div>
   );
 }

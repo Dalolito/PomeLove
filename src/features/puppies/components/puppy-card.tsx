@@ -4,14 +4,16 @@ import { useState, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { formatAge } from '@/lib/utils/formatAgeUtil';
-import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
-import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
-import PuppyCardImageComponent from '@/components/ui/PuppyCardImageComponent';
+import {
+  formatAge,
+  openWhatsAppContact,
+  getLocalizedDescription,
+} from '@/features/puppies/utils';
+import PuppyCardImage from '@/features/puppies/components/puppy-card-image';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 
-interface PuppyCardComponentProps {
+interface PuppyCardProps {
   puppy: Puppy;
   dict: Dictionary;
   locale: string;
@@ -19,13 +21,13 @@ interface PuppyCardComponentProps {
   className?: string;
 }
 
-export default function PuppyCardComponent({
+export default function PuppyCard({
   puppy,
   dict,
   locale,
   priority = false,
   className = '',
-}: PuppyCardComponentProps) {
+}: PuppyCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
 
   const mainImage = useMemo((): string => {
@@ -112,7 +114,7 @@ export default function PuppyCardComponent({
       className={`group block overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:border-blue-300 hover:shadow-xl ${className}`}
     >
       <div className="relative aspect-square">
-        <PuppyCardImageComponent
+        <PuppyCardImage
           src={mainImage}
           alt={`${puppy.name} - ${puppy.category?.name || dict.utils.fallbacks.pet}`}
           priority={priority}

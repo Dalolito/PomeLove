@@ -10,7 +10,7 @@ import {
   getPuppyDetailUseCase,
 } from '@/infrastructure/config/dependencies';
 import { CreatePuppyData, UpdatePuppyData } from '@/domain/entities/Puppy';
-import { PuppyFilters } from '@/lib/types/filters';
+import { PuppyFilters } from '@/features/puppies/types';
 import { revalidatePath } from 'next/cache';
 import { getCloudinaryCloudName } from '@/shared/media/cloudinary';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';

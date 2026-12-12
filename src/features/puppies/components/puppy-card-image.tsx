@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 
-interface PuppyCardImageComponentProps {
+interface PuppyCardImageProps {
   src: string | null | undefined;
   alt: string;
   priority?: boolean;
@@ -34,12 +34,12 @@ function isPlaceholder(url: string): boolean {
   return url === PLACEHOLDER_SRC;
 }
 
-export default function PuppyCardImageComponent({
+export default function PuppyCardImage({
   src,
   alt,
   priority = false,
   onLoad,
-}: PuppyCardImageComponentProps) {
+}: PuppyCardImageProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);

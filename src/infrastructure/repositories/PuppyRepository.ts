@@ -7,7 +7,7 @@ import {
 } from '@/domain/entities/Puppy';
 import { Category } from '@/domain/entities/Category';
 import { deleteMultipleFilesFromServer } from '@/lib/utils/fileUtils';
-import { PuppyFilters } from '@/lib/types/filters';
+import { PuppyFilters } from '@/features/puppies/types';
 
 export class PuppyRepository implements IPuppyRepository {
   async create(data: CreatePuppyData): Promise<Puppy> {

@@ -4,17 +4,17 @@ import { useState, useEffect, useRef } from 'react';
 import { MediaFile } from '@/shared/media/types';
 import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
 
-interface SimpleCarouselComponentProps {
+interface PuppyGalleryCarouselProps {
   media: MediaFile[];
   imageAlt: string;
   className?: string;
 }
 
-export default function SimpleCarouselComponent({
+export default function PuppyGalleryCarousel({
   media,
   imageAlt,
   className = '',
-}: SimpleCarouselComponentProps) {
+}: PuppyGalleryCarouselProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);

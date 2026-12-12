@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
-import { CatalogFilters, CatalogFilterState } from '@/lib/types/filters';
+import { CatalogFilters, CatalogFilterState } from '@/features/puppies/types';
 import { Puppy } from '@/domain/entities/Puppy';
 import { Category } from '@/domain/entities/Category';
 import { getFilteredPuppiesAction } from '@/actions/puppyActions';

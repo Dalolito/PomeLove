@@ -1,6 +1,6 @@
 import { PuppyRepository } from '@/domain/repositories/PuppyRepository';
 import { Puppy } from '@/domain/entities/Puppy';
-import { PuppyFilters } from '@/lib/types/filters';
+import { PuppyFilters } from '@/features/puppies/types';
 
 export interface GetFilteredPuppiesResult {
   success: boolean;

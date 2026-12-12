@@ -3,21 +3,21 @@
 import { useState, useEffect } from 'react';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
-import { validateImageUrl } from '@/lib/utils/imageUtils';
+import { validateImageUrl } from '@/features/puppies/utils';
 
-interface PuppyDetailParentsComponentProps {
+interface PuppyDetailParentsProps {
   fatherImage: string | null;
   motherImage: string | null;
   dict: Dictionary;
   className?: string;
 }
 
-export default function PuppyDetailParentsComponent({
+export default function PuppyDetailParents({
   fatherImage,
   motherImage,
   dict,
   className = '',
-}: PuppyDetailParentsComponentProps) {
+}: PuppyDetailParentsProps) {
   const [showModal, setShowModal] = useState(false);
   const [modalImage, setModalImage] = useState<{
     src: string;

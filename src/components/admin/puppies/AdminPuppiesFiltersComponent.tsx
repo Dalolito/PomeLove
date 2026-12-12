@@ -1,7 +1,7 @@
 'use client';
 
 import { Category } from '@/domain/entities/Category';
-import { PuppyFilters } from '@/lib/types/filters';
+import { PuppyFilters } from '@/features/puppies/types';
 import FilterSelect from '@/shared/components/ui/filter-select';
 import FilterSearch from '@/shared/components/ui/filter-search';
 import SecondaryButton from '@/shared/components/ui/secondary-button';

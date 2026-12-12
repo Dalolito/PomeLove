@@ -4,13 +4,13 @@ import { useMemo, useEffect, useState } from 'react';
 import { Puppy } from '@/domain/entities/Puppy';
 import { Category } from '@/domain/entities/Category';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { useCatalogFilters } from '@/hooks/useCatalogFilters';
+import { useCatalogFilters } from '@/features/puppies/hooks/use-catalog-filters';
 import { trackCatalogView } from '@/shared/analytics/tracking';
-import CatalogHeaderComponent from '@/components/catalog/CatalogHeaderComponent';
-import CatalogFiltersComponent from '@/components/catalog/CatalogFiltersComponent';
-import PuppyGridComponent from '@/components/puppy/PuppyGridComponent';
+import CatalogHeader from '@/features/puppies/components/catalog-header';
+import CatalogFilters from '@/features/puppies/components/catalog-filters';
+import PuppyGrid from '@/features/puppies/components/puppy-grid';
 
-interface CatalogContentComponentProps {
+interface CatalogContentProps {
   initialPuppies: Puppy[];
   categories: Category[];
   dict: Dictionary;
@@ -18,13 +18,13 @@ interface CatalogContentComponentProps {
   className?: string;
 }
 
-export default function CatalogContentComponent({
+export default function CatalogContent({
   initialPuppies,
   categories,
   dict,
   locale,
   className = '',
-}: CatalogContentComponentProps) {
+}: CatalogContentProps) {
   const [forceUpdate, setForceUpdate] = useState(0);
 
   const cleanedPuppies = useMemo(() => {
@@ -62,7 +62,7 @@ export default function CatalogContentComponent({
 
   return (
     <div className={`container mx-auto px-4 py-8 ${className}`}>
-      <CatalogHeaderComponent
+      <CatalogHeader
         selectedCategory={selectedCategory}
         totalPuppies={filteredPuppies?.length || 0}
         availablePuppies={
@@ -74,7 +74,7 @@ export default function CatalogContentComponent({
         className="mb-8"
       />
 
-      <CatalogFiltersComponent
+      <CatalogFilters
         categories={categories}
         filters={filters}
         onFilterChange={updateFilter}
@@ -84,7 +84,7 @@ export default function CatalogContentComponent({
         className="mb-8"
       />
 
-      <PuppyGridComponent
+      <PuppyGrid
         key={`puppy-grid-${forceUpdate}`}
         puppies={filteredPuppies || []}
         dict={dict}
