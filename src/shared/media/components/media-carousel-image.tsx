@@ -12,7 +12,6 @@ type MediaCarouselImageProps = {
   onLoad?: () => void;
   onClick?: () => void;
   className?: string;
-  isMobile?: boolean;
 };
 
 export default function MediaCarouselImage({
@@ -24,7 +23,6 @@ export default function MediaCarouselImage({
   onLoad,
   onClick,
   className = '',
-  isMobile = false,
 }: MediaCarouselImageProps) {
   const { imageRef, imageSrc, imageSrcSet, handleError } = useImageFallback(
     src,
@@ -43,7 +41,9 @@ export default function MediaCarouselImage({
         onLoad={onLoad}
         onError={handleError}
         onClick={onClick}
-        loading={isMobile || priority ? 'eager' : 'lazy'}
+        // decided on the server: isMobile only exists after hydration
+        fetchPriority={priority ? 'high' : undefined}
+        loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         referrerPolicy="no-referrer-when-downgrade"
       />

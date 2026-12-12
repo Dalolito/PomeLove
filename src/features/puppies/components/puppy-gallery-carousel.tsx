@@ -83,7 +83,11 @@ export default function PuppyGalleryCarousel({
         className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}
       >
         <div className="flex aspect-square items-center justify-center bg-gray-100">
-          <MediaCarouselImage src="/placeholder-puppy.svg" alt={imageAlt} />
+          <MediaCarouselImage
+            src="/placeholder-puppy.svg"
+            alt={imageAlt}
+            priority
+          />
         </div>
       </div>
     );
@@ -193,7 +197,11 @@ export default function PuppyGalleryCarousel({
         className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}
       >
         <div className="flex aspect-square items-center justify-center bg-gray-100">
-          <MediaCarouselImage src="/placeholder-puppy.svg" alt={imageAlt} />
+          <MediaCarouselImage
+            src="/placeholder-puppy.svg"
+            alt={imageAlt}
+            priority
+          />
         </div>
       </div>
     );
@@ -258,6 +266,8 @@ export default function PuppyGalleryCarousel({
               alt={`${imageAlt} ${selectedIndex + 1}`}
               widths={GALLERY_IMAGE_WIDTHS}
               sizes={GALLERY_IMAGE_SIZES}
+              // the first media is the LCP image in the server html
+              priority={selectedIndex === 0}
               className="cursor-pointer transition-transform duration-200 hover:scale-105"
               onClick={() => setShowModal(true)}
             />

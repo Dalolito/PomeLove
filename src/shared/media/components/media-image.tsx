@@ -38,6 +38,7 @@ export default function MediaImage({
         title={title || alt}
         className={`h-full w-full ${className}`}
         onError={handleError}
+        fetchPriority={priority ? 'high' : undefined}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         referrerPolicy="no-referrer-when-downgrade"

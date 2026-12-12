@@ -432,9 +432,7 @@ export default function AboutMediaCarousel({
                 className={`transition-opacity duration-300 ${
                   imageLoaded ? 'opacity-100' : 'opacity-0'
                 }`}
-                priority={true}
                 onLoad={handleImageLoad}
-                isMobile={isMobile}
               />
             </>
           )}
