@@ -41,13 +41,14 @@ Local database: `docker compose up -d mysql`. Then set `DATABASE_URL` in `.env.l
 
 ## Structure
 
-### Today: migrating from layers to features
+### Today: migration from layers to features done
 
-Done:
+Every feature has moved:
 
 ```
 src/
   features/
+    about/       the about page (components, use-scroll-animation hook) and data.ts (about media list)
     admin-auth/
     seo/
     puppies/     catalog, detail, home list and the puppies admin (components, components/admin,
@@ -73,7 +74,7 @@ src/
     validation/
 ```
 
-Still layer based, only for about: `components/about/`, `components/ui/CountUpComponent.tsx`, `hooks/useScrollAnimation.ts` and `lib/data/aboutMedia.ts`.
+No layer based folders remain (`actions/`, `application/`, `domain/`, `infrastructure/`, `components/`, `hooks/`, `lib/`). Do not recreate them.
 
 ### Target: feature based
 

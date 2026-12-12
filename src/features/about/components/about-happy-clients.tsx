@@ -1,17 +1,15 @@
 'use client';
 
 import { Dictionary } from '@/shared/i18n/dictionary';
-import AboutUsMediaCarouselComponent from '@/components/about/AboutUsMediaCarouselComponent';
-import CountUpComponent from '@/components/ui/CountUpComponent';
-import { aboutMedia } from '@/lib/data/aboutMedia';
+import AboutMediaCarousel from '@/features/about/components/about-media-carousel';
+import CountUp from '@/features/about/components/count-up';
+import { aboutMedia } from '@/features/about/data';
 
-interface AboutUsHappyClientsProps {
+interface AboutHappyClientsProps {
   dict: Dictionary;
 }
 
-export default function AboutUsHappyClientsComponent({
-  dict,
-}: AboutUsHappyClientsProps) {
+export default function AboutHappyClients({ dict }: AboutHappyClientsProps) {
   const clientsStats = [
     {
       number: 100,
@@ -72,7 +70,7 @@ export default function AboutUsHappyClientsComponent({
               style={{ animationDelay: `${index * 150}ms` }}
             >
               <div className="mb-3 text-4xl">{stat.icon}</div>
-              <CountUpComponent
+              <CountUp
                 end={stat.number}
                 suffix={stat.suffix}
                 className="mb-2 text-3xl font-bold text-red-500 md:text-4xl"
@@ -89,7 +87,7 @@ export default function AboutUsHappyClientsComponent({
                 'Clientes felices con sus cachorros'}
             </h3>
           </div>
-          <AboutUsMediaCarouselComponent
+          <AboutMediaCarousel
             media={aboutMedia.clients}
             variant="clients"
             showCaptions={false}

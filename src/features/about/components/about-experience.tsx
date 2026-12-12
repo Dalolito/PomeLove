@@ -1,16 +1,14 @@
 'use client';
 
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { aboutMedia } from '@/lib/data/aboutMedia';
-import AboutUsMediaCarouselComponent from '@/components/about/AboutUsMediaCarouselComponent';
+import { aboutMedia } from '@/features/about/data';
+import AboutMediaCarousel from '@/features/about/components/about-media-carousel';
 
-interface AboutUsExperienceProps {
+interface AboutExperienceProps {
   dict: Dictionary;
 }
 
-export default function AboutUsExperienceComponent({
-  dict,
-}: AboutUsExperienceProps) {
+export default function AboutExperience({ dict }: AboutExperienceProps) {
   const timelineItems = [
     {
       year: '2014',
@@ -106,7 +104,7 @@ export default function AboutUsExperienceComponent({
           </div>
 
           <div>
-            <AboutUsMediaCarouselComponent
+            <AboutMediaCarousel
               media={aboutMedia.breeding}
               variant="puppies"
               showCaptions={false}

@@ -2,13 +2,13 @@
 
 import { Dictionary } from '@/shared/i18n/dictionary';
 
-interface AboutUsCertificationsProps {
+interface AboutCertificationsProps {
   dict: Dictionary;
 }
 
-export default function AboutUsCertificationsComponent({
+export default function AboutCertifications({
   dict,
-}: AboutUsCertificationsProps) {
+}: AboutCertificationsProps) {
   const certifications = [
     {
       name: 'FCI',
