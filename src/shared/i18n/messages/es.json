@@ -402,7 +402,17 @@
     "too_many_attempts": "Demasiados intentos fallidos. Espera 15 minutos e inténtalo de nuevo.",
     "validation_failed": "Algunos datos no son válidos. Revisa los campos e inténtalo de nuevo.",
     "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
-    "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo."
+    "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo.",
+    "filter_puppies_failed": "No se pudieron cargar las mascotas. Inténtalo de nuevo.",
+    "create_puppy_failed": "Error al crear la mascota",
+    "update_puppy_failed": "Error al actualizar la mascota",
+    "delete_puppy_failed": "No se pudo eliminar la mascota. Inténtalo de nuevo.",
+    "filter_categories_failed": "No se pudieron cargar las categorías. Inténtalo de nuevo.",
+    "count_category_puppies_failed": "No se pudo consultar cuántas mascotas tiene la categoría. Inténtalo de nuevo.",
+    "create_category_failed": "Error al crear la categoría",
+    "update_category_failed": "Error al actualizar la categoría",
+    "delete_category_failed": "No se pudo eliminar la categoría. Inténtalo de nuevo.",
+    "upload_failed": "Error al subir el archivo"
   },
   "notFound": {
     "title": "Página no encontrada",
