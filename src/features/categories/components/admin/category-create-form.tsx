@@ -1,26 +1,23 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import FormInput from '@/shared/components/ui/form-input';
-import { updateCategoryAction } from '@/actions/categoryActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
-import { Category } from '@/domain/entities/Category';
+import { createCategoryAction } from '@/features/categories/actions';
 
-interface AdminEditCategoryFormComponentProps {
-  category: Category;
+interface CategoryCreateFormProps {
   dict: any;
   locale: string;
   className?: string;
 }
 
-export default function AdminEditCategoryFormComponent({
-  category,
+export default function CategoryCreateForm({
   dict,
   locale,
   className = '',
-}: AdminEditCategoryFormComponentProps) {
+}: CategoryCreateFormProps) {
   const router = useRouter();
   const showActionError = useAdminActionError(dict);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -30,16 +27,6 @@ export default function AdminEditCategoryFormComponent({
     minPriceCOP: '',
     minPriceUSD: '',
   });
-
-  useEffect(() => {
-    if (category) {
-      setFormData({
-        name: category.name,
-        minPriceCOP: category.minPriceCOP.toString(),
-        minPriceUSD: category.minPriceUSD.toString(),
-      });
-    }
-  }, [category]);
 
   const handleFieldChange = (
     field: 'name' | 'minPriceCOP' | 'minPriceUSD',
@@ -57,7 +44,7 @@ export default function AdminEditCategoryFormComponent({
     setError('');
 
     try {
-      const result = await updateCategoryAction(category.id, {
+      const result = await createCategoryAction({
         name: formData.name,
         minPriceCOP: parseFloat(formData.minPriceCOP),
         minPriceUSD: parseFloat(formData.minPriceUSD),
@@ -69,12 +56,12 @@ export default function AdminEditCategoryFormComponent({
         setError(
           showActionError(
             result.error,
-            dict.admin.categories.errors.updateFailed
+            dict.admin.categories.errors.createFailed
           )
         );
       }
     } catch {
-      setError(dict.admin.categories.errors.updateFailed);
+      setError(dict.admin.categories.errors.createFailed);
     } finally {
       setIsSubmitting(false);
     }

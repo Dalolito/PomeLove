@@ -6,9 +6,9 @@ import { Dictionary } from '@/shared/i18n/dictionary';
 import { useRedirectOnUnauthorized } from '@/shared/hooks/use-admin-action-error';
 import DeleteConfirmationModal from '@/shared/components/ui/delete-confirmation-modal';
 import {
+  countCategoryPuppiesAction,
   deleteCategoryAction,
-  getCategoryWithPuppiesAction,
-} from '@/actions/categoryActions';
+} from '@/features/categories/actions';
 
 interface AdminCategoriesTableButtonsProps {
   categoryId: number;
@@ -18,7 +18,7 @@ interface AdminCategoriesTableButtonsProps {
   className?: string;
 }
 
-export default function AdminCategoriesTableButtonsComponent({
+export default function AdminCategoriesTableButtons({
   categoryId,
   categoryName,
   dict,
@@ -37,11 +37,11 @@ export default function AdminCategoriesTableButtonsComponent({
 
   const handleDeleteClick = async () => {
     try {
-      const result = await getCategoryWithPuppiesAction(categoryId);
-      if (result.success && result.puppiesCount !== undefined) {
+      const result = await countCategoryPuppiesAction(categoryId);
+      if (result.success) {
         setPuppiesCount(result.puppiesCount);
         setShowDeleteModal(true);
-      } else {
+      } else if (!redirectOnUnauthorized(result.error)) {
         console.error('Error getting category information:', result.error);
       }
     } catch (error) {

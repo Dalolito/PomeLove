@@ -1,11 +1,11 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { getAllCategoriesAction } from '@/actions/categoryActions';
+import { toLocale } from '@/shared/i18n/locales';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { listCategories } from '@/features/categories/queries';
 import CatalogContent from '@/features/puppies/components/catalog-content';
 import { listPuppies } from '@/features/puppies/queries';
 import { buildPageMetadata } from '@/features/seo/metadata';
-import { toLocale } from '@/shared/i18n/locales';
-import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface CatalogPageProps {
   params: Promise<{ locale: string }>;
@@ -33,12 +33,15 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
-  const [puppies, categoriesResult] = await Promise.all([
+  const [puppies, categories] = await Promise.all([
     listPuppies().catch(error => {
       console.error('Error getting all puppies:', error);
       return [];
     }),
-    getAllCategoriesAction(),
+    listCategories().catch(error => {
+      console.error('Error getting categories:', error);
+      return [];
+    }),
   ]);
 
   return (
@@ -55,7 +58,7 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
       >
         <CatalogContent
           initialPuppies={puppies}
-          categories={categoriesResult.data || []}
+          categories={categories}
           dict={dict}
           locale={locale}
         />

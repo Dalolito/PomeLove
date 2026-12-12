@@ -1,5 +1,5 @@
-import { getAllCategoriesAction } from '@/actions/categoryActions';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { listCategories } from '@/features/categories/queries';
 import PuppyCreateForm from '@/features/puppies/components/admin/puppy-create-form';
 import { toCategoryOptions } from '@/features/puppies/utils';
 
@@ -13,8 +13,10 @@ export default async function CreatePuppyPage({
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
-  const categoriesResult = await getAllCategoriesAction();
-  const categories = toCategoryOptions(categoriesResult.data || []);
+  const categories = await listCategories().catch(error => {
+    console.error('Error getting categories:', error);
+    return [];
+  });
 
   return (
     <div className="w-full">
@@ -29,7 +31,11 @@ export default async function CreatePuppyPage({
       </div>
 
       {/* Form Section */}
-      <PuppyCreateForm dict={dict} categories={categories} locale={locale} />
+      <PuppyCreateForm
+        dict={dict}
+        categories={toCategoryOptions(categories)}
+        locale={locale}
+      />
     </div>
   );
 }

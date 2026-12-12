@@ -1,7 +1,9 @@
-import AdminEditCategoryFormComponent from '@/components/admin/forms/AdminEditCategoryFormComponent';
-import { getCategoryByIdAction } from '@/actions/categoryActions';
 import { notFound } from 'next/navigation';
+import { redirectIfUnauthorized } from '@/shared/auth/session';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import CategoryEditForm from '@/features/categories/components/admin/category-edit-form';
+import { getCategoryFormValues } from '@/features/categories/queries';
+import type { CategoryItem } from '@/features/categories/types';
 
 interface EditCategoryPageProps {
   params: Promise<{
@@ -16,13 +18,11 @@ export default async function EditCategoryPage({
   const { locale, id } = await params;
   const dict = await getDictionary(locale);
 
-  const categoryResult = await getCategoryByIdAction(parseInt(id));
+  const category = await findCategoryFormValues(id, locale);
 
-  if (!categoryResult.success || !categoryResult.category) {
+  if (!category) {
     notFound();
   }
-
-  const category = categoryResult.category;
 
   return (
     <div className="w-full">
@@ -36,11 +36,19 @@ export default async function EditCategoryPage({
         </p>
       </div>
 
-      <AdminEditCategoryFormComponent
-        category={category}
-        dict={dict}
-        locale={locale}
-      />
+      <CategoryEditForm category={category} dict={dict} locale={locale} />
     </div>
   );
+}
+
+// without a session go to the login; a read error shows the 404 as before
+async function findCategoryFormValues(
+  id: string,
+  locale: string
+): Promise<CategoryItem | null> {
+  return getCategoryFormValues(id).catch(error => {
+    redirectIfUnauthorized(error, locale);
+    console.error('Error loading category form values:', error);
+    return null;
+  });
 }

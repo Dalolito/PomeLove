@@ -54,10 +54,14 @@ src/
                  use-catalog-filters and use-admin-puppy-filters hooks), queries.ts (DTOs; admin reads call
                  requireAdmin), actions.ts (filterPuppiesAction is the only public action; admin writes and
                  filterAdminPuppiesAction), schemas, types, utils
-    categories/  schemas.ts
+    categories/  the categories admin (components/admin, use-admin-category-filters hook), queries.ts
+                 (CategoryItem DTO; listCategories is public, admin reads call requireAdmin), actions.ts
+                 (admin writes, filterAdminCategoriesAction and countCategoryPuppiesAction), schemas, types.
+                 app/ composes it with puppies (catalog and puppy admin pages)
   shared/
     analytics/   tracking module, scripts and page view tracker
-    auth/        session (server-only), session token (edge-safe) and constants (admin login path)
+    auth/        session (server-only; requireAdmin, redirectIfUnauthorized), session token (edge-safe) and
+                 constants (admin login path)
     config/      site.ts (public constants) and env.ts (server-only, the only reader of process.env)
     db/          Prisma client (server-only)
     i18n/        locales, getDictionary (the only loader), Dictionary type, messages/es.json and en.json
@@ -69,8 +73,7 @@ src/
     validation/
 ```
 
-Still layer based, removed feature by feature: `actions/`, `application/useCases/`, `domain/`, `infrastructure/`, `components/`, `hooks/`, `lib/`.
-Only categories (admin and public reads) and about still use them; puppies no longer does.
+Still layer based, only for about: `components/about/`, `components/ui/CountUpComponent.tsx`, `hooks/useScrollAnimation.ts` and `lib/data/aboutMedia.ts`.
 
 ### Target: feature based
 

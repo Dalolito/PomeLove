@@ -1,24 +1,24 @@
-import AdminCategoriesTableRowComponent from '@/components/admin/table/AdminCategoriesTableRowComponent';
+import AdminCategoriesTableRow from '@/features/categories/components/admin/admin-categories-table-row';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { Category } from '@/domain/entities/Category';
 import { replaceText } from '@/shared/i18n/replace-text';
+import type { CategoryItem } from '@/features/categories/types';
 
-interface AdminCategoriesTableComponentProps {
-  categories: Category[];
+interface AdminCategoriesTableProps {
+  categories: CategoryItem[];
   dict: Dictionary;
   locale: string;
   loading?: boolean;
   className?: string;
 }
 
-export default function AdminCategoriesTableComponent({
+export default function AdminCategoriesTable({
   categories,
   dict,
   locale,
   loading = false,
   className = '',
-}: AdminCategoriesTableComponentProps) {
+}: AdminCategoriesTableProps) {
   if (loading) {
     return (
       <div
@@ -105,7 +105,7 @@ export default function AdminCategoriesTableComponent({
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {categories.map(category => (
-              <AdminCategoriesTableRowComponent
+              <AdminCategoriesTableRow
                 key={category.id}
                 category={category}
                 dict={dict}

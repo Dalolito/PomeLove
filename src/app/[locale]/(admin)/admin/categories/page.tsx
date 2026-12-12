@@ -1,7 +1,9 @@
 import { Suspense } from 'react';
-import { getAllCategoriesAction } from '@/actions/categoryActions';
-import AdminCategoriesContent from '@/components/admin/categories/AdminCategoriesContent';
+import { redirectIfUnauthorized } from '@/shared/auth/session';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import AdminCategoriesContent from '@/features/categories/components/admin/admin-categories-content';
+import { listAdminCategories } from '@/features/categories/queries';
+import type { CategoryItem } from '@/features/categories/types';
 
 interface AdminCategoriesPageProps {
   params: Promise<{ locale: string }>;
@@ -13,7 +15,7 @@ export default async function AdminCategoriesPage({
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
-  const result = await getAllCategoriesAction();
+  const categories = await findAdminCategories(locale);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -30,11 +32,20 @@ export default async function AdminCategoriesPage({
         }
       >
         <AdminCategoriesContent
-          initialCategories={result.data || []}
+          initialCategories={categories}
           dict={dict}
           locale={locale}
         />
       </Suspense>
     </div>
   );
+}
+
+// without a session go to the login; on a read error keep the empty table
+async function findAdminCategories(locale: string): Promise<CategoryItem[]> {
+  return listAdminCategories({}).catch(error => {
+    redirectIfUnauthorized(error, locale);
+    console.error('Error loading admin categories:', error);
+    return [];
+  });
 }
