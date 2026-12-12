@@ -64,3 +64,7 @@ export const catalogFiltersSchema = z.object({
   gender: z.enum(['male', 'female']).optional(),
   available: z.boolean().optional(),
 });
+
+export const adminPuppyFiltersSchema = catalogFiltersSchema.extend({
+  search: z.string().max(MAX_NAME_LENGTH).optional(),
+});
