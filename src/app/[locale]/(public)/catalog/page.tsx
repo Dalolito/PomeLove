@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getAllPuppiesAction } from '@/actions/puppyActions';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
-import CatalogContentComponent from '@/components/catalog/CatalogContentComponent';
+import CatalogContent from '@/features/puppies/components/catalog-content';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
@@ -50,7 +50,7 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
           </div>
         }
       >
-        <CatalogContentComponent
+        <CatalogContent
           initialPuppies={puppiesResult.puppies || []}
           categories={categoriesResult.data || []}
           dict={dict}

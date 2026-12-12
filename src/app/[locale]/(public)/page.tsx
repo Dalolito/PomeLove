@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import PuppyAvailableListComponent from '@/components/puppy/PuppyAvailableListComponent';
-import PuppyCardSkeletonComponent from '@/components/puppy/PuppyCardSkeletonComponent';
+import AvailablePuppies from '@/features/puppies/components/available-puppies';
+import PuppyCardSkeleton from '@/features/puppies/components/puppy-card-skeleton';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
 import HomeWhatsAppButton from '@/shared/contact/components/home-whatsapp-button';
@@ -43,7 +43,7 @@ export default function HomePage({
   const LoadingSkeleton = () => (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {Array.from({ length: 8 }).map((_, index) => (
-        <PuppyCardSkeletonComponent key={index} />
+        <PuppyCardSkeleton key={index} />
       ))}
     </div>
   );
@@ -122,7 +122,7 @@ export default function HomePage({
           </div>
 
           <Suspense fallback={<LoadingSkeleton />}>
-            <PuppyAvailableListComponent
+            <AvailablePuppies
               dict={dict}
               locale={locale}
               maxPuppies={8}

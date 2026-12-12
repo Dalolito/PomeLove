@@ -1,12 +1,12 @@
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { getFilteredPuppiesAction } from '@/actions/puppyActions';
-import PuppyGridComponent from '@/components/puppy/PuppyGridComponent';
+import PuppyGrid from '@/features/puppies/components/puppy-grid';
 import ImagePreloader from '@/shared/components/ui/image-preloader';
 
 const PRELOADED_IMAGES = 6;
 
-interface PuppyAvailableListComponentProps {
+interface AvailablePuppiesProps {
   dict: Dictionary;
   locale: string;
   maxPuppies?: number;
@@ -19,12 +19,12 @@ function getFirstImageUrl(puppy: Puppy): string | null {
   return url ? url : null;
 }
 
-export default async function PuppyAvailableListComponent({
+export default async function AvailablePuppies({
   dict,
   locale,
   maxPuppies = 8,
   className = '',
-}: PuppyAvailableListComponentProps) {
+}: AvailablePuppiesProps) {
   // data
   const result = await getFilteredPuppiesAction({ available: true });
 
@@ -52,7 +52,7 @@ export default async function PuppyAvailableListComponent({
   return (
     <>
       <ImagePreloader images={priorityImages} />
-      <PuppyGridComponent
+      <PuppyGrid
         puppies={puppies}
         dict={dict}
         locale={locale}

@@ -2,19 +2,19 @@ import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 
-interface PuppyDetailHeaderComponentProps {
+interface PuppyDetailHeaderProps {
   puppy: Puppy;
   dict: Dictionary;
   locale: string;
   className?: string;
 }
 
-export default function PuppyDetailHeaderComponent({
+export default function PuppyDetailHeader({
   puppy,
   dict,
   locale,
   className = '',
-}: PuppyDetailHeaderComponentProps) {
+}: PuppyDetailHeaderProps) {
   const formatPrice = (price: number, currency: 'COP' | 'USD'): string => {
     if (currency === 'COP') {
       return (

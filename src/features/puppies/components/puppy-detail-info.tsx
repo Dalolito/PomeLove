@@ -2,19 +2,19 @@ import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { formatAge, getLocalizedDescription } from '@/features/puppies/utils';
 
-interface PuppyDetailInfoComponentProps {
+interface PuppyDetailInfoProps {
   puppy: Puppy;
   dict: Dictionary;
   locale: string;
   className?: string;
 }
 
-export default function PuppyDetailInfoComponent({
+export default function PuppyDetailInfo({
   puppy,
   dict,
   locale,
   className = '',
-}: PuppyDetailInfoComponentProps) {
+}: PuppyDetailInfoProps) {
   const formatDate = (date: Date): string => {
     return new Date(date).toLocaleDateString(
       locale === 'es' ? 'es-ES' : 'en-US',

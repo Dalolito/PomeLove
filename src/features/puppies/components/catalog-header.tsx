@@ -2,7 +2,7 @@ import { Category } from '@/domain/entities/Category';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 
-interface CatalogHeaderComponentProps {
+interface CatalogHeaderProps {
   selectedCategory: Category | null;
   totalPuppies: number;
   availablePuppies: number;
@@ -12,7 +12,7 @@ interface CatalogHeaderComponentProps {
   className?: string;
 }
 
-export default function CatalogHeaderComponent({
+export default function CatalogHeader({
   selectedCategory,
   totalPuppies,
   availablePuppies,
@@ -20,7 +20,7 @@ export default function CatalogHeaderComponent({
   dict,
   locale,
   className = '',
-}: CatalogHeaderComponentProps) {
+}: CatalogHeaderProps) {
   const formatPrice = (price: number, currency: 'COP' | 'USD'): string => {
     if (currency === 'COP') {
       return (

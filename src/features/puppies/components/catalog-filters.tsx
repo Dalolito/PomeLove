@@ -1,22 +1,22 @@
 'use client';
 
 import { Category } from '@/domain/entities/Category';
-import { CatalogFilters } from '@/features/puppies/types';
+import { CatalogFilters as CatalogFilterValues } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import FilterSelect from '@/shared/components/ui/filter-select';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
 
-interface CatalogFiltersComponentProps {
+interface CatalogFiltersProps {
   categories: Category[];
-  filters: CatalogFilters;
-  onFilterChange: (key: keyof CatalogFilters, value: any) => void;
+  filters: CatalogFilterValues;
+  onFilterChange: (key: keyof CatalogFilterValues, value: any) => void;
   onClearFilters: () => void;
   hasActiveFilters: boolean;
   dict: Dictionary;
   className?: string;
 }
 
-export default function CatalogFiltersComponent({
+export default function CatalogFilters({
   categories,
   filters,
   onFilterChange,
@@ -24,7 +24,7 @@ export default function CatalogFiltersComponent({
   hasActiveFilters,
   dict,
   className = '',
-}: CatalogFiltersComponentProps) {
+}: CatalogFiltersProps) {
   const categoryOptions = [
     {
       value: '',

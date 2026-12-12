@@ -7,19 +7,19 @@ import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
 
-interface PuppyDetailContactComponentProps {
+interface PuppyDetailContactProps {
   puppy: Puppy;
   dict: Dictionary;
   locale?: string;
   className?: string;
 }
 
-export default function PuppyDetailContactComponent({
+export default function PuppyDetailContact({
   puppy,
   dict,
   locale = 'es',
   className = '',
-}: PuppyDetailContactComponentProps) {
+}: PuppyDetailContactProps) {
   const handleWhatsAppContact = () => {
     trackLead(puppy.name);
     openWhatsAppContact(puppy, dict, locale);
