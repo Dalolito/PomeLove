@@ -1,15 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '@/app/globals.css';
 import { getGoogleVerificationCode } from '@/shared/config/env';
 import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/shared/config/site';
 import { isLocale } from '@/shared/i18n/locales';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,10 +56,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${inter.variable} font-sans antialiased`}
-        suppressHydrationWarning
-      >
+      <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>
