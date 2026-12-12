@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildCloudinaryImageUrl,
+  buildCloudinarySrcSet,
   isOwnCloudinaryUrl,
   parseCloudinaryUrl,
 } from '@/shared/media/cloudinary-url';
@@ -126,5 +128,58 @@ describe('isOwnCloudinaryUrl', () => {
     expect(
       isOwnCloudinaryUrl('https://images.unsplash.com/photo-1.jpg', CLOUD)
     ).toBe(false);
+  });
+});
+
+describe('buildCloudinaryImageUrl', () => {
+  const photo = `${BASE}/image/upload/v1756313792/pomelove/puppies/pomelove/puppies/1756313792397_icq4qywcot.jpg`;
+
+  it('adds the size transformation to a Cloudinary image', () => {
+    expect(buildCloudinaryImageUrl(photo, 800)).toBe(
+      `${BASE}/image/upload/f_auto,q_auto,c_limit,w_800/v1756313792/pomelove/puppies/pomelove/puppies/1756313792397_icq4qywcot.jpg`
+    );
+  });
+
+  it('transforms an image without a version segment', () => {
+    expect(buildCloudinaryImageUrl(`${BASE}/image/upload/a/b.jpg`, 400)).toBe(
+      `${BASE}/image/upload/f_auto,q_auto,c_limit,w_400/a/b.jpg`
+    );
+  });
+
+  it.each([
+    [
+      'a Cloudinary video',
+      `${BASE}/video/upload/v1756313800/pomelove/puppies/1756313799951_bebvy05awao.mp4`,
+    ],
+    [
+      'an already transformed image',
+      `${BASE}/image/upload/c_fill,w_300/v1/a/b.jpg`,
+    ],
+    [
+      'an Unsplash photo',
+      'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&h=300&fit=crop',
+    ],
+    ['the placeholder', '/placeholder-puppy.svg'],
+    ['a local file', '/media/carousel-1/img-1.jpeg'],
+    ['an empty string', ''],
+  ])('returns %s unchanged', (_label, url) => {
+    expect(buildCloudinaryImageUrl(url, 800)).toBe(url);
+  });
+});
+
+describe('buildCloudinarySrcSet', () => {
+  it('lists one transformed url per width', () => {
+    expect(
+      buildCloudinarySrcSet(`${BASE}/image/upload/v1/a.jpg`, [400, 800])
+    ).toBe(
+      `${BASE}/image/upload/f_auto,q_auto,c_limit,w_400/v1/a.jpg 400w, ` +
+        `${BASE}/image/upload/f_auto,q_auto,c_limit,w_800/v1/a.jpg 800w`
+    );
+  });
+
+  it('returns undefined for a url that is not a Cloudinary image', () => {
+    expect(buildCloudinarySrcSet('/placeholder-puppy.svg', [400, 800])).toBe(
+      undefined
+    );
   });
 });
