@@ -458,6 +458,12 @@
     }
   },
   "seo": {
-    "llmsSummary": "POMELOVE KOREA es un criadero de Pomerania en Medellín, Colombia, con línea coreana y línea rusa. Los cachorros disponibles se ven en el catálogo del sitio y el contacto es por WhatsApp."
+    "llms": {
+      "summary": "POMELOVE KOREA es un criadero de Pomerania en Medellín, Colombia, con línea coreana y línea rusa. Los cachorros disponibles se ven en el catálogo del sitio y el contacto es por WhatsApp.",
+      "pagesTitle": "Páginas",
+      "contactTitle": "Contacto",
+      "faqTitle": "Preguntas frecuentes",
+      "locationLabel": "Ubicación"
+    }
   }
 }

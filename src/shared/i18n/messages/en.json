@@ -457,6 +457,12 @@
     }
   },
   "seo": {
-    "llmsSummary": "POMELOVE KOREA is a Pomeranian breeder in Medellín, Colombia, with a Korean line and a Russian line. The available puppies are shown in the site catalog and contact is through WhatsApp."
+    "llms": {
+      "summary": "POMELOVE KOREA is a Pomeranian breeder in Medellín, Colombia, with a Korean line and a Russian line. The available puppies are shown in the site catalog and contact is through WhatsApp.",
+      "pagesTitle": "Pages",
+      "contactTitle": "Contact",
+      "faqTitle": "Frequently asked questions",
+      "locationLabel": "Location"
+    }
   }
 }
