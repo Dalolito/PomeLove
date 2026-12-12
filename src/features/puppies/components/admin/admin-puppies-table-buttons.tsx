@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { useRedirectOnUnauthorized } from '@/shared/hooks/use-admin-action-error';
 import DeleteConfirmationModal from '@/shared/components/ui/delete-confirmation-modal';
-import { deletePuppyAction } from '@/actions/puppyActions';
+import { deletePuppyAction } from '@/features/puppies/actions';
 
 interface AdminPuppiesTableButtonsProps {
   puppyId: string;

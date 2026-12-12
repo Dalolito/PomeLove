@@ -1,6 +1,7 @@
-import PuppyCreateForm from '@/features/puppies/components/admin/puppy-create-form';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import PuppyCreateForm from '@/features/puppies/components/admin/puppy-create-form';
+import { toCategoryOptions } from '@/features/puppies/utils';
 
 interface CreatePuppyPageProps {
   params: Promise<{ locale: string }>;
@@ -13,7 +14,7 @@ export default async function CreatePuppyPage({
   const dict = await getDictionary(locale);
 
   const categoriesResult = await getAllCategoriesAction();
-  const categories = categoriesResult.success ? categoriesResult.data : [];
+  const categories = toCategoryOptions(categoriesResult.data || []);
 
   return (
     <div className="w-full">
@@ -28,11 +29,7 @@ export default async function CreatePuppyPage({
       </div>
 
       {/* Form Section */}
-      <PuppyCreateForm
-        dict={dict}
-        categories={categories || []}
-        locale={locale}
-      />
+      <PuppyCreateForm dict={dict} categories={categories} locale={locale} />
     </div>
   );
 }

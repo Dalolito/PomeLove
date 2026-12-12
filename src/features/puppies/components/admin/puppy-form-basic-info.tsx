@@ -4,6 +4,7 @@ import { Dictionary } from '@/shared/i18n/dictionary';
 import FormInput from '@/shared/components/ui/form-input';
 import FormSelect from '@/shared/components/ui/form-select';
 import FormTextarea from '@/shared/components/ui/form-textarea';
+import type { CategoryOption } from '@/features/puppies/types';
 
 interface FormData {
   name: string;
@@ -17,7 +18,7 @@ interface FormData {
 
 interface PuppyFormBasicInfoProps {
   data: FormData;
-  categories: { id: number; name: string }[];
+  categories: CategoryOption[];
   dict: Dictionary;
   onChange: (field: keyof FormData, value: string | number) => void;
   className?: string;

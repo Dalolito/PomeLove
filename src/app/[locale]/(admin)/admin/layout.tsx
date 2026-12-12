@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { buildAdminLoginPath } from '@/shared/auth/constants';
 import { hasValidSession } from '@/shared/auth/session';
 import AdminHeader from '@/shared/components/admin/admin-header';
 import LogoutButton from '@/features/admin-auth/components/logout-button';
@@ -39,7 +40,7 @@ export default async function AdminLayout({
 
   // required: the middleware lets server action POSTs through, so pages must check the session here
   if (!(await hasValidSession())) {
-    redirect(`/${locale}/admin-login`);
+    redirect(buildAdminLoginPath(locale));
   }
 
   const dict = await getDictionary(locale);

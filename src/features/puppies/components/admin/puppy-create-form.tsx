@@ -7,12 +7,13 @@ import PuppyFormBasicInfo from '@/features/puppies/components/admin/puppy-form-b
 import PuppyFormParents from '@/features/puppies/components/admin/puppy-form-parents';
 import MediaUpload from '@/shared/media/components/media-upload';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
-import { createPuppyAction } from '@/actions/puppyActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { createPuppyAction } from '@/features/puppies/actions';
+import type { CategoryOption } from '@/features/puppies/types';
 
 interface PuppyCreateFormProps {
   dict: any;
-  categories: { id: number; name: string }[];
+  categories: CategoryOption[];
   locale: string;
   className?: string;
 }

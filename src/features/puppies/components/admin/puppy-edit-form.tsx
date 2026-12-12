@@ -3,18 +3,18 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { MediaFile } from '@/shared/media/types';
-import { Puppy } from '@/domain/entities/Puppy';
 import PuppyFormBasicInfo from '@/features/puppies/components/admin/puppy-form-basic-info';
 import PuppyFormParents from '@/features/puppies/components/admin/puppy-form-parents';
 import MediaUpload from '@/shared/media/components/media-upload';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
-import { updatePuppyAction } from '@/actions/puppyActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { updatePuppyAction } from '@/features/puppies/actions';
+import type { CategoryOption, PuppyFormValues } from '@/features/puppies/types';
 
 interface PuppyEditFormProps {
-  puppy: Puppy;
+  puppy: PuppyFormValues;
   dict: any;
-  categories: { id: number; name: string }[];
+  categories: CategoryOption[];
   locale: string;
   className?: string;
 }
@@ -89,7 +89,7 @@ export default function PuppyEditForm({
         ageYears: puppy.ageYears,
         ageMonths: puppy.ageMonths,
         gender: puppy.gender,
-        categoryId: puppy.category.id,
+        categoryId: puppy.categoryId,
         media: puppy.media || [],
         fatherImage: fatherImageFile,
         motherImage: motherImageFile,
@@ -140,7 +140,7 @@ export default function PuppyEditForm({
     setError('');
 
     try {
-      const result = await updatePuppyAction(puppy.id!, {
+      const result = await updatePuppyAction(puppy.id, {
         name: formData.name,
         description_es: formData.description_es,
         description_en: formData.description_en,

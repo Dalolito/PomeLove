@@ -5,7 +5,7 @@ import {
   openWhatsAppMessage,
 } from '@/shared/contact/whatsapp';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
-import type { PuppySummary } from '@/features/puppies/types';
+import type { CategoryOption, PuppySummary } from '@/features/puppies/types';
 
 export function formatAge(
   ageYears: number,
@@ -63,6 +63,13 @@ export function getLocalizedDescription(
 
   // Default to Spanish if locale is not recognized
   return puppy.description_es;
+}
+
+// keeps only what the admin selects show, so prices do not reach the client
+export function toCategoryOptions(
+  categories: CategoryOption[]
+): CategoryOption[] {
+  return categories.map(({ id, name }) => ({ id, name }));
 }
 
 export function validateImageUrl(url: string | null | undefined): string {

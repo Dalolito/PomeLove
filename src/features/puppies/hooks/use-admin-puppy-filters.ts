@@ -1,14 +1,18 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
-import { FilterState } from '@/lib/types/filters';
-import { PuppyFilters } from '@/features/puppies/types';
-import { Puppy } from '@/domain/entities/Puppy';
-import { getFilteredPuppiesAction } from '@/actions/puppyActions';
+import { filterAdminPuppiesAction } from '@/features/puppies/actions';
+import type { AdminPuppyRow, PuppyFilters } from '@/features/puppies/types';
+
+type FilterState = {
+  filters: PuppyFilters;
+  isLoading: boolean;
+  hasActiveFilters: boolean;
+};
 
 interface UseAdminPuppyFiltersProps {
-  initialPuppies: Puppy[];
-  onFilteredResults?: (puppies: Puppy[]) => void;
+  initialPuppies: AdminPuppyRow[];
+  onFilteredResults?: (puppies: AdminPuppyRow[]) => void;
 }
 
 export function useAdminPuppyFilters({
@@ -23,7 +27,7 @@ export function useAdminPuppyFilters({
   });
 
   const [filteredPuppies, setFilteredPuppies] =
-    useState<Puppy[]>(initialPuppies);
+    useState<AdminPuppyRow[]>(initialPuppies);
 
   // Refs for debouncing and preventing duplicate calls
   const debounceTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
@@ -62,9 +66,15 @@ export function useAdminPuppyFilters({
           onFilteredResults?.(initialPuppies);
         } else {
           // Apply server-side filtering
-          const result = await getFilteredPuppiesAction(filters);
+          // the action takes no "all" values: a missing filter means all
+          const result = await filterAdminPuppiesAction({
+            ...filters,
+            gender: filters.gender === 'all' ? undefined : filters.gender,
+            available:
+              filters.available === 'all' ? undefined : filters.available,
+          });
 
-          if (result.success && result.puppies) {
+          if (result.success) {
             setFilteredPuppies(result.puppies);
             onFilteredResults?.(result.puppies);
           }

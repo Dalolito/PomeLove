@@ -1,11 +1,11 @@
 import AdminPuppiesTableRow from '@/features/puppies/components/admin/admin-puppies-table-row';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { Puppy } from '@/domain/entities/Puppy';
 import { replaceText } from '@/shared/i18n/replace-text';
+import type { AdminPuppyRow } from '@/features/puppies/types';
 
 interface AdminPuppiesTableProps {
-  puppies: Puppy[];
+  puppies: AdminPuppyRow[];
   dict: Dictionary;
   locale: string;
   loading?: boolean;

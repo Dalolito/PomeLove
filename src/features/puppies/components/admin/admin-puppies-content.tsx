@@ -1,14 +1,13 @@
 'use client';
 
-import { Puppy } from '@/domain/entities/Puppy';
-import { Category } from '@/domain/entities/Category';
+import type { AdminPuppyRow, CategoryOption } from '@/features/puppies/types';
 import { useAdminPuppyFilters } from '@/features/puppies/hooks/use-admin-puppy-filters';
 import AdminPuppiesFilters from '@/features/puppies/components/admin/admin-puppies-filters';
 import AdminPuppiesTable from '@/features/puppies/components/admin/admin-puppies-table';
 
 interface AdminPuppiesContentProps {
-  initialPuppies: Puppy[];
-  categories: Category[];
+  initialPuppies: AdminPuppyRow[];
+  categories: CategoryOption[];
   dict: any;
   locale: string;
 }

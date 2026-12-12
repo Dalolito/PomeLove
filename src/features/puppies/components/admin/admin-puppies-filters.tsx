@@ -1,14 +1,13 @@
 'use client';
 
-import { Category } from '@/domain/entities/Category';
-import { PuppyFilters } from '@/features/puppies/types';
 import FilterSelect from '@/shared/components/ui/filter-select';
 import FilterSearch from '@/shared/components/ui/filter-search';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
+import type { CategoryOption, PuppyFilters } from '@/features/puppies/types';
 
 interface AdminPuppiesFiltersProps {
-  categories: Category[];
+  categories: CategoryOption[];
   filters: PuppyFilters;
   onFilterChange: (key: keyof PuppyFilters, value: any) => void;
   onSearchChange: (value: string) => void;
