@@ -4,7 +4,7 @@ import {
   SESSION_DURATION_SECONDS,
   signSessionToken,
   verifySession,
-} from '@/shared/auth/sessionToken';
+} from '@/shared/auth/session-token';
 
 const TEST_SECRET = 'test-secret-with-at-least-32-characters!';
 

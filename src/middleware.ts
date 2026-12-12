@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { SESSION_COOKIE_NAME, verifySession } from '@/shared/auth/sessionToken';
+import {
+  SESSION_COOKIE_NAME,
+  verifySession,
+} from '@/shared/auth/session-token';
 import { DEFAULT_LOCALE, toLocale } from '@/shared/i18n/locales';
 import { isCanonicalRedirectDisabled, isProduction } from '@/shared/config/env';
 import { CANONICAL_HOST, SITE_URL } from '@/shared/config/site';

@@ -5,7 +5,7 @@ import { middleware } from '@/middleware';
 import {
   SESSION_COOKIE_NAME,
   signSessionToken,
-} from '@/shared/auth/sessionToken';
+} from '@/shared/auth/session-token';
 
 const BASE_URL = 'http://localhost:3000';
 const ACTION_ID = '60abc';
