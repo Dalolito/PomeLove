@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { MediaFile } from '@/shared/media/types';
+import { PuppyMedia } from '@/features/puppies/types';
 import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
 
 interface PuppyGalleryCarouselProps {
-  media: MediaFile[];
+  media: PuppyMedia[];
   imageAlt: string;
   className?: string;
 }

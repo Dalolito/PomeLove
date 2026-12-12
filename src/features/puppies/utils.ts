@@ -1,4 +1,3 @@
-import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 import {
@@ -6,6 +5,7 @@ import {
   openWhatsAppMessage,
 } from '@/shared/contact/whatsapp';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
+import type { PuppySummary } from '@/features/puppies/types';
 
 export function formatAge(
   ageYears: number,
@@ -88,7 +88,7 @@ export function validateImageUrl(url: string | null | undefined): string {
 }
 
 export function openWhatsAppContact(
-  puppy: Puppy,
+  puppy: PuppySummary,
   dict: Dictionary,
   locale: string = 'es'
 ): void {
@@ -102,7 +102,7 @@ export function openWhatsAppContact(
 }
 
 function generateWhatsAppMessage(
-  puppy: Puppy,
+  puppy: PuppySummary,
   dict: Dictionary,
   locale: string
 ): string {

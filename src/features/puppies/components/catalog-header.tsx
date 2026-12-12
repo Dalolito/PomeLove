@@ -1,9 +1,9 @@
-import { Category } from '@/domain/entities/Category';
+import { CatalogCategory } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 
 interface CatalogHeaderProps {
-  selectedCategory: Category | null;
+  selectedCategory: CatalogCategory | null;
   totalPuppies: number;
   availablePuppies: number;
   hasActiveFilters: boolean;

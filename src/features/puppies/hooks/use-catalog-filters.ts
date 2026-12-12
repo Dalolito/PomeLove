@@ -1,18 +1,21 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
-import { CatalogFilters, CatalogFilterState } from '@/features/puppies/types';
-import { Puppy } from '@/domain/entities/Puppy';
-import { Category } from '@/domain/entities/Category';
-import { getFilteredPuppiesAction } from '@/actions/puppyActions';
+import {
+  CatalogCategory,
+  CatalogFilters,
+  CatalogFilterState,
+  PuppyCardData,
+} from '@/features/puppies/types';
+import { filterPuppiesAction } from '@/features/puppies/actions';
 
 interface UseCatalogFiltersProps {
-  initialPuppies: Puppy[];
-  categories: Category[];
-  onFilteredResults?: (puppies: Puppy[]) => void;
+  initialPuppies: PuppyCardData[];
+  categories: CatalogCategory[];
+  onFilteredResults?: (puppies: PuppyCardData[]) => void;
 }
 
-const cleanPuppyData = (puppy: Puppy): Puppy => {
+const cleanPuppyData = (puppy: PuppyCardData): PuppyCardData => {
   return puppy;
 };
 
@@ -29,7 +32,7 @@ export function useCatalogFilters({
   });
 
   const [filteredPuppies, setFilteredPuppies] =
-    useState<Puppy[]>(initialPuppies);
+    useState<PuppyCardData[]>(initialPuppies);
   const debounceTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const lastAppliedFiltersRef = useRef<string>('');
 
@@ -45,7 +48,7 @@ export function useCatalogFilters({
   );
 
   const findSelectedCategory = useCallback(
-    (categoryId: string | undefined): Category | null => {
+    (categoryId: string | undefined): CatalogCategory | null => {
       if (!categoryId) return null;
       return categories.find(cat => cat.id === parseInt(categoryId)) || null;
     },
@@ -79,7 +82,7 @@ export function useCatalogFilters({
               filters.available === 'all' ? undefined : filters.available,
           };
 
-          const result = await getFilteredPuppiesAction(apiFilters);
+          const result = await filterPuppiesAction(apiFilters);
 
           if (result.success && result.puppies) {
             const cleanedPuppies = result.puppies.map(cleanPuppyData);

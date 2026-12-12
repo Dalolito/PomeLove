@@ -1,6 +1,6 @@
 'use client';
 
-import { Puppy } from '@/domain/entities/Puppy';
+import { PuppyDetailData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { openWhatsAppContact } from '@/features/puppies/utils';
 import PrimaryButton from '@/shared/components/ui/primary-button';
@@ -8,7 +8,7 @@ import { trackLead } from '@/shared/analytics/tracking';
 import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
 
 interface PuppyDetailContactProps {
-  puppy: Puppy;
+  puppy: PuppyDetailData;
   dict: Dictionary;
   locale?: string;
   className?: string;

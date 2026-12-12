@@ -1,5 +1,3 @@
-import { Category } from '@/domain/entities/Category';
-
 export type Gender = 'male' | 'female';
 
 export type PuppyFilters = {
@@ -17,7 +15,7 @@ export type CatalogFilters = {
 
 export type CatalogFilterState = {
   filters: CatalogFilters;
-  selectedCategory: Category | null;
+  selectedCategory: CatalogCategory | null;
   isLoading: boolean;
   hasActiveFilters: boolean;
 };

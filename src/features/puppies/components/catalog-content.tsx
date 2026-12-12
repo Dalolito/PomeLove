@@ -1,8 +1,7 @@
 'use client';
 
 import { useMemo, useEffect, useState } from 'react';
-import { Puppy } from '@/domain/entities/Puppy';
-import { Category } from '@/domain/entities/Category';
+import { CatalogCategory, PuppyCardData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { useCatalogFilters } from '@/features/puppies/hooks/use-catalog-filters';
 import { trackCatalogView } from '@/shared/analytics/tracking';
@@ -11,8 +10,8 @@ import CatalogFilters from '@/features/puppies/components/catalog-filters';
 import PuppyGrid from '@/features/puppies/components/puppy-grid';
 
 interface CatalogContentProps {
-  initialPuppies: Puppy[];
-  categories: Category[];
+  initialPuppies: PuppyCardData[];
+  categories: CatalogCategory[];
   dict: Dictionary;
   locale: string;
   className?: string;

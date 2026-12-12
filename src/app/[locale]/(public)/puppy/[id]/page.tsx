@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getPuppyDetailAction } from '@/actions/puppyActions';
 import PuppyDetail from '@/features/puppies/components/puppy-detail';
+import { getPuppyDetail } from '@/features/puppies/queries';
+import type { PuppyDetailData } from '@/features/puppies/types';
 import { getLocalizedDescription } from '@/features/puppies/utils';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { NO_INDEX, buildPageMetadata } from '@/features/seo/metadata';
@@ -20,13 +21,12 @@ export async function generateMetadata({
 }: PuppyDetailPageProps): Promise<Metadata> {
   const { locale, id } = await params;
   const dict = await getDictionary(locale);
-  const puppyResult = await getPuppyDetailAction(id);
+  const puppy = await findPuppy(id);
 
-  if (!puppyResult.success || !puppyResult.puppy) {
+  if (!puppy) {
     return { title: dict.notFound.title, robots: NO_INDEX };
   }
 
-  const puppy = puppyResult.puppy;
   const puppyMetadata = dict.metadata.puppy;
   const category = puppy.category?.name || dict.utils.fallbacks.noCategory;
   const summary =
@@ -61,15 +61,23 @@ export default async function PuppyDetailPage({
   const { locale, id } = await params;
   const dict = await getDictionary(locale);
 
-  const puppyResult = await getPuppyDetailAction(id);
+  const puppy = await findPuppy(id);
 
-  if (!puppyResult.success || !puppyResult.puppy) {
+  if (!puppy) {
     notFound();
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <PuppyDetail puppy={puppyResult.puppy} dict={dict} locale={locale} />
+      <PuppyDetail puppy={puppy} dict={dict} locale={locale} />
     </div>
   );
+}
+
+// a failed read renders the 404, as it did before
+function findPuppy(id: string): Promise<PuppyDetailData | null> {
+  return getPuppyDetail(id).catch(error => {
+    console.error('Error getting puppy detail:', error);
+    return null;
+  });
 }
