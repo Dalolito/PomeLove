@@ -24,6 +24,8 @@
 - Booleans read as questions: `isAvailable`, `hasMedia`, `canEdit`.
 - Functions start with a verb: `formatPrice`, `buildWhatsAppUrl`.
 - Use the domain vocabulary: puppy, category, media, parent (father/mother), available.
+- File names are kebab-case: `rate-limit.ts`, `puppy-card.tsx`.
+- Tests live in a `__tests__` folder next to the code they test, named `<module>.test.ts`.
 
 ## Language
 

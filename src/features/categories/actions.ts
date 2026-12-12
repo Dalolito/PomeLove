@@ -9,7 +9,7 @@ import type {
   ActionErrorCode,
   ActionResult,
 } from '@/shared/utils/action-result';
-import { logValidationIssues } from '@/shared/validation/logValidationIssues';
+import { logValidationIssues } from '@/shared/validation/log-validation-issues';
 import {
   countCategoryPuppies,
   listAdminCategories,

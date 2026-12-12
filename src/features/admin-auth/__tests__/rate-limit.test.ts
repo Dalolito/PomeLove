@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // a fresh module per test, so the in-memory counters never leak between tests
 async function loadRateLimit() {
   vi.resetModules();
-  return import('@/features/admin-auth/rateLimit');
+  return import('@/features/admin-auth/rate-limit');
 }
 
 const IP = '203.0.113.7';

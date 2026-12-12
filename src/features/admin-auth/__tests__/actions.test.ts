@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation';
 import { createSession } from '@/shared/auth/session';
 import { getAdminCredentials } from '@/shared/config/env';
 import { loginAction } from '@/features/admin-auth/actions';
-import { MAX_FAILED_ATTEMPTS } from '@/features/admin-auth/rateLimit';
+import { MAX_FAILED_ATTEMPTS } from '@/features/admin-auth/rate-limit';
 
 vi.mock('next/headers', () => ({ headers: vi.fn() }));
 

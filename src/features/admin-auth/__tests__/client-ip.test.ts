@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getClientIp } from '@/features/admin-auth/clientIp';
+import { getClientIp } from '@/features/admin-auth/client-ip';
 
 describe('getClientIp', () => {
   it('uses the last x-forwarded-for value, added by the proxy', () => {

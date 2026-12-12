@@ -8,7 +8,7 @@ import {
   SESSION_DURATION_SECONDS,
   signSessionToken,
   verifySession,
-} from '@/shared/auth/sessionToken';
+} from '@/shared/auth/session-token';
 import { isProduction } from '@/shared/config/env';
 
 export class UnauthorizedError extends Error {

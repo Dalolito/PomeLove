@@ -8,8 +8,8 @@ import { createSession, deleteSession } from '@/shared/auth/session';
 import { getAdminCredentials } from '@/shared/config/env';
 import { toLocale } from '@/shared/i18n/locales';
 import type { ActionFailure } from '@/shared/utils/action-result';
-import { logValidationIssues } from '@/shared/validation/logValidationIssues';
-import { getClientIp } from '@/features/admin-auth/clientIp';
+import { logValidationIssues } from '@/shared/validation/log-validation-issues';
+import { getClientIp } from '@/features/admin-auth/client-ip';
 import {
   DUMMY_PASSWORD_HASH,
   type LoginErrorCode,
@@ -18,7 +18,7 @@ import {
   clearFailures,
   isBlocked,
   registerFailure,
-} from '@/features/admin-auth/rateLimit';
+} from '@/features/admin-auth/rate-limit';
 import { loginSchema } from '@/features/admin-auth/schemas';
 
 // on success the action redirects, so it only returns a failure

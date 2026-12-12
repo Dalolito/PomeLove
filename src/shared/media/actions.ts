@@ -3,7 +3,7 @@
 import { getCloudinary } from '@/shared/media/cloudinary';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import type { ActionResult } from '@/shared/utils/action-result';
-import { logValidationIssues } from '@/shared/validation/logValidationIssues';
+import { logValidationIssues } from '@/shared/validation/log-validation-issues';
 import { uploadSchema } from '@/shared/media/schemas';
 
 type UploadResult = ActionResult<
