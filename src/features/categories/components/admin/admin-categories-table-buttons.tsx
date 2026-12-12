@@ -38,11 +38,11 @@ export default function AdminCategoriesTableButtons({
   const handleDeleteClick = async () => {
     try {
       const result = await countCategoryPuppiesAction(categoryId);
-      if (result.success) {
-        setPuppiesCount(result.puppiesCount);
+      if (result.ok) {
+        setPuppiesCount(result.data);
         setShowDeleteModal(true);
-      } else if (!redirectOnUnauthorized(result.error)) {
-        console.error('Error getting category information:', result.error);
+      } else if (!redirectOnUnauthorized(result.code)) {
+        console.error('Error getting category information:', result.code);
       }
     } catch (error) {
       console.error('Error getting category information:', error);
@@ -53,10 +53,10 @@ export default function AdminCategoriesTableButtons({
     setIsDeleting(true);
     try {
       const result = await deleteCategoryAction(categoryId);
-      if (result.success) {
+      if (result.ok) {
         setShowDeleteModal(false);
-      } else if (!redirectOnUnauthorized(result.error)) {
-        console.error('Error deleting category:', result.error);
+      } else if (!redirectOnUnauthorized(result.code)) {
+        console.error('Error deleting category:', result.code);
       }
     } catch (error) {
       console.error('Error deleting category:', error);

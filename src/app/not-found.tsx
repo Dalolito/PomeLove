@@ -2,12 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/app/globals.css';
 import dict from '@/shared/i18n/messages/es.json';
-import { NO_INDEX } from '@/features/seo/metadata';
 import { DEFAULT_LOCALE } from '@/shared/i18n/locales';
 
+// Next adds <meta name="robots" content="noindex"> to every 404 response
 export const metadata: Metadata = {
   title: dict.notFound.title,
-  robots: NO_INDEX,
 };
 
 // unknown locales and routes have no locale layout, so this page renders its own <html>

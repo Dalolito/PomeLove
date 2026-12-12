@@ -9,6 +9,10 @@ import {
   deleteMediaByUrls,
   getCloudinaryCloudName,
 } from '@/shared/media/cloudinary';
+import type {
+  ActionErrorCode,
+  ActionResult,
+} from '@/shared/utils/action-result';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
 import { listAdminPuppies, listPuppies } from '@/features/puppies/queries';
 import {
@@ -36,35 +40,27 @@ const storedMediaSelect = {
 
 type StoredMedia = Prisma.PuppyGetPayload<{ select: typeof storedMediaSelect }>;
 
-type FilterPuppiesResult =
-  | { success: true; puppies: PuppyCardData[] }
-  | {
-      success: false;
-      error: 'validation_failed' | 'GET_FILTERED_PUPPIES_FAILED';
-    };
+type FilterPuppiesResult = ActionResult<
+  PuppyCardData[],
+  'validation_failed' | 'filter_puppies_failed'
+>;
 
-type FilterAdminPuppiesResult =
-  | { success: true; puppies: AdminPuppyRow[] }
-  | {
-      success: false;
-      error:
-        | 'unauthorized'
-        | 'validation_failed'
-        | 'GET_FILTERED_PUPPIES_FAILED';
-    };
+type FilterAdminPuppiesResult = ActionResult<
+  AdminPuppyRow[],
+  'unauthorized' | 'validation_failed' | 'filter_puppies_failed'
+>;
 
 type WriteError = 'unauthorized' | 'server_misconfigured' | 'validation_failed';
 
-type SavePuppyResult<FailureCode extends string> =
-  | { success: true; data: { id: string } }
-  | { success: false; error: WriteError | FailureCode };
+type SavePuppyResult<FailureCode extends ActionErrorCode> = ActionResult<
+  { id: string },
+  WriteError | FailureCode
+>;
 
-type DeletePuppyResult =
-  | { success: true }
-  | {
-      success: false;
-      error: 'unauthorized' | 'validation_failed' | 'DELETE_PUPPY_FAILED';
-    };
+type DeletePuppyResult = ActionResult<
+  null,
+  'unauthorized' | 'validation_failed' | 'delete_puppy_failed'
+>;
 
 // public read of catalog data: the only action that skips requireAdmin()
 export async function filterPuppiesAction(
@@ -73,15 +69,15 @@ export async function filterPuppiesAction(
   const parsed = catalogFiltersSchema.safeParse(filters);
   if (!parsed.success) {
     logValidationIssues('filterPuppiesAction', parsed.error);
-    return { success: false, error: 'validation_failed' };
+    return { ok: false, code: 'validation_failed' };
   }
 
   try {
     const puppies = await listPuppies(parsed.data);
-    return { success: true, puppies };
+    return { ok: true, data: puppies };
   } catch (error) {
     console.error('Error getting filtered puppies:', error);
-    return { success: false, error: 'GET_FILTERED_PUPPIES_FAILED' };
+    return { ok: false, code: 'filter_puppies_failed' };
   }
 }
 
@@ -94,71 +90,71 @@ export async function filterAdminPuppiesAction(
     const parsed = adminPuppyFiltersSchema.safeParse(filters);
     if (!parsed.success) {
       logValidationIssues('filterAdminPuppiesAction', parsed.error);
-      return { success: false, error: 'validation_failed' };
+      return { ok: false, code: 'validation_failed' };
     }
 
     const puppies = await listAdminPuppies(parsed.data);
-    return { success: true, puppies };
+    return { ok: true, data: puppies };
   } catch (error) {
     if (error instanceof UnauthorizedError) {
-      return { success: false, error: 'unauthorized' };
+      return { ok: false, code: 'unauthorized' };
     }
     console.error('Error getting filtered admin puppies:', error);
-    return { success: false, error: 'GET_FILTERED_PUPPIES_FAILED' };
+    return { ok: false, code: 'filter_puppies_failed' };
   }
 }
 
 export async function createPuppyAction(
   input: PuppyFormSubmission
-): Promise<SavePuppyResult<'CREATE_PUPPY_FAILED'>> {
+): Promise<SavePuppyResult<'create_puppy_failed'>> {
   try {
     await requireAdmin();
 
     const cloudName = getCloudinaryCloudName();
-    if (!cloudName) return { success: false, error: 'server_misconfigured' };
+    if (!cloudName) return { ok: false, code: 'server_misconfigured' };
 
     const { createPuppySchema } = buildPuppySchemas(cloudName);
     const parsed = createPuppySchema.safeParse(keepUploadedMedia(input));
     if (!parsed.success) {
       logValidationIssues('createPuppyAction', parsed.error);
-      return { success: false, error: 'validation_failed' };
+      return { ok: false, code: 'validation_failed' };
     }
 
     const puppyId = await insertPuppy(parsed.data);
 
     revalidatePath(ADMIN_PUPPIES_PATH, 'page');
 
-    return { success: true, data: { id: String(puppyId) } };
+    return { ok: true, data: { id: String(puppyId) } };
   } catch (error) {
     if (error instanceof UnauthorizedError) {
-      return { success: false, error: 'unauthorized' };
+      return { ok: false, code: 'unauthorized' };
     }
     console.error('Error creating puppy:', error);
-    return { success: false, error: 'CREATE_PUPPY_FAILED' };
+    return { ok: false, code: 'create_puppy_failed' };
   }
 }
 
 export async function updatePuppyAction(
   id: string,
   input: Partial<PuppyFormSubmission>
-): Promise<SavePuppyResult<'UPDATE_PUPPY_FAILED'>> {
+): Promise<SavePuppyResult<'update_puppy_failed'>> {
   try {
     await requireAdmin();
 
     const cloudName = getCloudinaryCloudName();
-    if (!cloudName) return { success: false, error: 'server_misconfigured' };
+    if (!cloudName) return { ok: false, code: 'server_misconfigured' };
 
     const parsedId = puppyIdSchema.safeParse(id);
     if (!parsedId.success) {
       logValidationIssues('updatePuppyAction', parsedId.error);
-      return { success: false, error: 'validation_failed' };
+      return { ok: false, code: 'validation_failed' };
     }
 
     const { updatePuppySchema } = buildPuppySchemas(cloudName);
     const parsed = updatePuppySchema.safeParse(keepUploadedMedia(input));
     if (!parsed.success) {
       logValidationIssues('updatePuppyAction', parsed.error);
-      return { success: false, error: 'validation_failed' };
+      return { ok: false, code: 'validation_failed' };
     }
 
     const removedUrls = await savePuppyChanges(parsedId.data, parsed.data);
@@ -170,13 +166,13 @@ export async function updatePuppyAction(
     revalidatePath(`${ADMIN_PUPPIES_PATH}/${puppyId}`, 'page');
     revalidatePath(`${ADMIN_PUPPIES_PATH}/${puppyId}/edit`, 'page');
 
-    return { success: true, data: { id: puppyId } };
+    return { ok: true, data: { id: puppyId } };
   } catch (error) {
     if (error instanceof UnauthorizedError) {
-      return { success: false, error: 'unauthorized' };
+      return { ok: false, code: 'unauthorized' };
     }
     console.error('Error updating puppy:', error);
-    return { success: false, error: 'UPDATE_PUPPY_FAILED' };
+    return { ok: false, code: 'update_puppy_failed' };
   }
 }
 
@@ -189,7 +185,7 @@ export async function deletePuppyAction(
     const parsedId = puppyIdSchema.safeParse(id);
     if (!parsedId.success) {
       logValidationIssues('deletePuppyAction', parsedId.error);
-      return { success: false, error: 'validation_failed' };
+      return { ok: false, code: 'validation_failed' };
     }
 
     const mediaUrls = await removePuppy(parsedId.data);
@@ -198,13 +194,13 @@ export async function deletePuppyAction(
 
     revalidatePath(ADMIN_PUPPIES_PATH, 'page');
 
-    return { success: true };
+    return { ok: true, data: null };
   } catch (error) {
     if (error instanceof UnauthorizedError) {
-      return { success: false, error: 'unauthorized' };
+      return { ok: false, code: 'unauthorized' };
     }
     console.error('Error deleting puppy:', error);
-    return { success: false, error: 'DELETE_PUPPY_FAILED' };
+    return { ok: false, code: 'delete_puppy_failed' };
   }
 }
 

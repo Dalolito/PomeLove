@@ -6,6 +6,7 @@ import { uploadImageAction } from '@/shared/media/actions';
 import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { getActionErrorMessage } from '@/shared/utils/action-result';
 
 interface SingleImageUploadProps {
   label: string;
@@ -44,10 +45,10 @@ export default function SingleImageUpload({
 
       const result = await uploadImageAction(formData);
 
-      if (result.success && result.url) {
+      if (result.ok) {
         const mediaFile: MediaFile = {
           id: Math.random().toString(36).substr(2, 9),
-          url: result.url,
+          url: result.data.url,
           type: 'image',
           name: file.name,
           size: file.size,
@@ -56,15 +57,10 @@ export default function SingleImageUpload({
 
         onChange(mediaFile);
       } else {
-        setError(
-          showActionError(
-            result.error,
-            dict.admin.media.upload.errors.uploadFailed
-          )
-        );
+        setError(showActionError(result.code));
       }
     } catch {
-      setError(dict.admin.media.upload.errors.uploadFailed);
+      setError(getActionErrorMessage('upload_failed', dict));
     } finally {
       setIsUploading(false);
     }

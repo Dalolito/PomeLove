@@ -3,7 +3,10 @@
 import { useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import type { Dictionary } from '@/shared/i18n/dictionary';
-import { getActionErrorMessage } from '@/shared/utils/action-error';
+import {
+  getActionErrorMessage,
+  type ActionErrorCode,
+} from '@/shared/utils/action-result';
 import { toLocale } from '@/shared/i18n/locales';
 import { SESSION_EXPIRED_REASON } from '@/shared/auth/constants';
 
@@ -14,7 +17,7 @@ export function useRedirectOnUnauthorized() {
   const locale = toLocale(params?.locale);
 
   return useCallback(
-    (code: string | undefined): boolean => {
+    (code: ActionErrorCode): boolean => {
       if (code !== 'unauthorized') return false;
 
       router.replace(`/${locale}/admin-login?reason=${SESSION_EXPIRED_REASON}`);
@@ -30,9 +33,9 @@ export function useAdminActionError(dict: Dictionary) {
   const redirectOnUnauthorized = useRedirectOnUnauthorized();
 
   return useCallback(
-    (code: string | undefined, fallback: string): string => {
+    (code: ActionErrorCode): string => {
       redirectOnUnauthorized(code);
-      return getActionErrorMessage(code, dict, fallback);
+      return getActionErrorMessage(code, dict);
     },
     [dict, redirectOnUnauthorized]
   );

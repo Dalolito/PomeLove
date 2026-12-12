@@ -169,7 +169,7 @@ describe('filterPuppiesAction', () => {
   ])('rejects %s without reading the database', async (_, filters) => {
     const result = await filterPuppiesAction(filters);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expect(listPuppiesMock).not.toHaveBeenCalled();
   });
 
@@ -178,7 +178,7 @@ describe('filterPuppiesAction', () => {
 
     const result = await filterPuppiesAction({ categoryId: '2147483647' });
 
-    expect(result).toEqual({ success: true, puppies: [] });
+    expect(result).toEqual({ ok: true, data: [] });
   });
 
   it('returns only the card DTOs for valid filters', async () => {
@@ -190,7 +190,7 @@ describe('filterPuppiesAction', () => {
       available: true,
     });
 
-    expect(result).toEqual({ success: true, puppies: [PUPPY] });
+    expect(result).toEqual({ ok: true, data: [PUPPY] });
     expect(listPuppiesMock).toHaveBeenCalledWith({
       categoryId: '3',
       gender: 'female',
@@ -212,8 +212,8 @@ describe('filterPuppiesAction', () => {
     const result = await filterPuppiesAction({});
 
     expect(result).toEqual({
-      success: false,
-      error: 'GET_FILTERED_PUPPIES_FAILED',
+      ok: false,
+      code: 'filter_puppies_failed',
     });
   });
 });
@@ -243,7 +243,7 @@ describe('filterAdminPuppiesAction', () => {
 
     const result = await filterAdminPuppiesAction({ search: 'Lu' });
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expect(listAdminPuppiesMock).not.toHaveBeenCalled();
   });
 
@@ -256,7 +256,7 @@ describe('filterAdminPuppiesAction', () => {
   ])('rejects %s without reading', async (_, filters) => {
     const result = await filterAdminPuppiesAction(filters);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expect(listAdminPuppiesMock).not.toHaveBeenCalled();
   });
 
@@ -271,7 +271,7 @@ describe('filterAdminPuppiesAction', () => {
       extra: 'dropped',
     });
 
-    expect(result).toEqual({ success: true, puppies: [ROW] });
+    expect(result).toEqual({ ok: true, data: [ROW] });
     expect(listAdminPuppiesMock).toHaveBeenCalledWith({
       categoryId: '3',
       gender: 'female',
@@ -286,8 +286,8 @@ describe('filterAdminPuppiesAction', () => {
     const result = await filterAdminPuppiesAction({});
 
     expect(result).toEqual({
-      success: false,
-      error: 'GET_FILTERED_PUPPIES_FAILED',
+      ok: false,
+      code: 'filter_puppies_failed',
     });
   });
 });
@@ -304,7 +304,7 @@ describe('createPuppyAction', () => {
 
     const result = await createPuppyAction(buildSubmission());
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expectNoWrites();
   });
 
@@ -313,7 +313,7 @@ describe('createPuppyAction', () => {
 
     const result = await createPuppyAction(buildSubmission());
 
-    expect(result).toEqual({ success: false, error: 'server_misconfigured' });
+    expect(result).toEqual({ ok: false, code: 'server_misconfigured' });
     expectNoWrites();
   });
 
@@ -327,7 +327,7 @@ describe('createPuppyAction', () => {
   ])('rejects %s without writing', async (_, submission) => {
     const result = await createPuppyAction(submission);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expectNoWrites();
   });
 
@@ -336,7 +336,7 @@ describe('createPuppyAction', () => {
 
     const result = await createPuppyAction(buildSubmission());
 
-    expect(result).toEqual({ success: true, data: { id: '41' } });
+    expect(result).toEqual({ ok: true, data: { id: '41' } });
     expect(createPuppy).toHaveBeenCalledWith({
       data: { ...SAVED_COLUMNS, available: true },
       select: { id: true },
@@ -369,7 +369,7 @@ describe('createPuppyAction', () => {
 
     const result = await createPuppyAction(buildSubmission());
 
-    expect(result).toEqual({ success: false, error: 'CREATE_PUPPY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'create_puppy_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 });
@@ -386,7 +386,7 @@ describe('updatePuppyAction', () => {
 
     const result = await updatePuppyAction('7', buildSubmission());
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expectNoWrites();
   });
 
@@ -412,7 +412,7 @@ describe('updatePuppyAction', () => {
   ])('rejects %s without writing', async (_, id, submission) => {
     const result = await updatePuppyAction(id, submission);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expectNoWrites();
   });
 
@@ -422,7 +422,7 @@ describe('updatePuppyAction', () => {
       buildSubmission({ available: false })
     );
 
-    expect(result).toEqual({ success: true, data: { id: '7' } });
+    expect(result).toEqual({ ok: true, data: { id: '7' } });
     expect(updatePuppy).toHaveBeenCalledWith({
       where: { id: 7 },
       data: { ...SAVED_COLUMNS, available: false },
@@ -456,7 +456,7 @@ describe('updatePuppyAction', () => {
 
     const result = await updatePuppyAction('7', buildSubmission());
 
-    expect(result).toEqual({ success: false, error: 'UPDATE_PUPPY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'update_puppy_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 });
@@ -473,7 +473,7 @@ describe('deletePuppyAction', () => {
 
     const result = await deletePuppyAction('7');
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expectNoWrites();
   });
 
@@ -482,7 +482,7 @@ describe('deletePuppyAction', () => {
     async id => {
       const result = await deletePuppyAction(id);
 
-      expect(result).toEqual({ success: false, error: 'validation_failed' });
+      expect(result).toEqual({ ok: false, code: 'validation_failed' });
       expectNoWrites();
     }
   );
@@ -490,7 +490,7 @@ describe('deletePuppyAction', () => {
   it('deletes the puppy', async () => {
     const result = await deletePuppyAction('7');
 
-    expect(result).toEqual({ success: true });
+    expect(result).toEqual({ ok: true, data: null });
     expect(deletePuppy).toHaveBeenCalledWith({ where: { id: 7 } });
     expect(revalidatePathMock).toHaveBeenCalledWith(
       '/[locale]/admin/puppys',
@@ -503,7 +503,7 @@ describe('deletePuppyAction', () => {
 
     const result = await deletePuppyAction('7');
 
-    expect(result).toEqual({ success: false, error: 'DELETE_PUPPY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'delete_puppy_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 });
@@ -554,7 +554,7 @@ describe('Cloudinary cleanup', () => {
 
     const result = await deletePuppyAction('7');
 
-    expect(result).toEqual({ success: false, error: 'DELETE_PUPPY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'delete_puppy_failed' });
     expect(deleteMediaByUrlsMock).not.toHaveBeenCalled();
   });
 
@@ -599,7 +599,7 @@ describe('Cloudinary cleanup', () => {
 
     const result = await updatePuppyAction('7', buildSubmission());
 
-    expect(result).toEqual({ success: false, error: 'UPDATE_PUPPY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'update_puppy_failed' });
     expect(deleteMediaByUrlsMock).not.toHaveBeenCalled();
   });
 

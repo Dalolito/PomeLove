@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation';
 import { createSession, deleteSession } from '@/shared/auth/session';
 import { getAdminCredentials } from '@/shared/config/env';
 import { toLocale } from '@/shared/i18n/locales';
+import type { ActionFailure } from '@/shared/utils/action-result';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
 import { getClientIp } from '@/features/admin-auth/clientIp';
 import {
@@ -20,7 +21,8 @@ import {
 } from '@/features/admin-auth/rateLimit';
 import { loginSchema } from '@/features/admin-auth/schemas';
 
-type LoginResult = { error: LoginErrorCode };
+// on success the action redirects, so it only returns a failure
+type LoginResult = ActionFailure<LoginErrorCode>;
 
 function isSameUsername(input: string, expected: string): boolean {
   // hashing first gives both buffers the same length, as timingSafeEqual requires
@@ -54,7 +56,7 @@ export async function loginAction(
   formData: FormData
 ): Promise<LoginResult> {
   const ip = getClientIp(await headers());
-  if (isBlocked(ip)) return { error: 'too_many_attempts' };
+  if (isBlocked(ip)) return { ok: false, code: 'too_many_attempts' };
 
   const parsed = loginSchema.safeParse(
     formData instanceof FormData ? Object.fromEntries(formData) : null
@@ -62,20 +64,20 @@ export async function loginAction(
   if (!parsed.success) {
     registerFailure(ip);
     logValidationIssues('loginAction', parsed.error);
-    return { error: 'validation_failed' };
+    return { ok: false, code: 'validation_failed' };
   }
 
   try {
     const { username, password } = parsed.data;
     const errorCode = await checkCredentials(username, password);
     if (errorCode === 'invalid_credentials') registerFailure(ip);
-    if (errorCode) return { error: errorCode };
+    if (errorCode) return { ok: false, code: errorCode };
 
     clearFailures(ip);
     await createSession();
   } catch (error) {
     console.error('Login failed:', error);
-    return { error: 'unexpected' };
+    return { ok: false, code: 'unexpected' };
   }
 
   // outside the try: redirect() throws NEXT_REDIRECT, which the catch would swallow

@@ -5,7 +5,7 @@ import { getPuppyDetail } from '@/features/puppies/queries';
 import type { PuppyDetailData } from '@/features/puppies/types';
 import { getLocalizedDescription } from '@/features/puppies/utils';
 import { replaceText } from '@/shared/i18n/replace-text';
-import { NO_INDEX, buildPageMetadata } from '@/features/seo/metadata';
+import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
@@ -24,7 +24,8 @@ export async function generateMetadata({
   const puppy = await findPuppy(id);
 
   if (!puppy) {
-    return { title: dict.notFound.title, robots: NO_INDEX };
+    // Next adds the noindex robots meta to the 404 response
+    return { title: dict.notFound.title };
   }
 
   const puppyMetadata = dict.metadata.puppy;

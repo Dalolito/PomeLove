@@ -13,7 +13,7 @@ The goals right now:
 ## Stack
 
 - Next.js 15 (App Router) + React 19 + TypeScript (`strict`)
-- Tailwind CSS v4
+- Tailwind CSS v4 (no JavaScript config: theme values go in `globals.css` with `@theme`)
 - Prisma 6 + MySQL
 - Cloudinary for puppy media
 - i18n: `es` (default) and `en`, using JSON dictionaries in `src/shared/i18n/messages/`
@@ -69,12 +69,12 @@ src/
     components/  ui (buttons, form fields, filters, modal), layout (header, footer, menus), admin (header, form buttons), not-found-content
     contact/     WhatsApp and phone links and buttons
     media/       upload action, Cloudinary (server-only), upload schemas, upload hook and media components
-    hooks/       use-admin-action-error
-    utils/       action-error
+    hooks/       use-admin-action-error (redirects on unauthorized, translates the action error code)
+    utils/       action-result (ActionResult type, ACTION_ERROR_CODES, getActionErrorMessage)
     validation/
 ```
 
-No layer based folders remain (`actions/`, `application/`, `domain/`, `infrastructure/`, `components/`, `hooks/`, `lib/`). Do not recreate them.
+No layer based folders remain (`actions/`, `application/`, `domain/`, `infrastructure/`, `components/`, `hooks/`, `lib/`). ESLint rejects imports from them.
 
 ### Target: feature based
 
@@ -109,6 +109,8 @@ features/puppies/
 ```
 
 Use-case classes and repository interfaces are **not** recreated in the new structure. Plain functions in `queries.ts` and `actions.ts` replace them (KISS).
+
+Server actions return `ActionResult<Data, Code>` from `shared/utils/action-result.ts`: `{ ok: true, data }` (`data: null` when there is nothing to return) or `{ ok: false, code }`. A new error code goes in `ACTION_ERROR_CODES` and in `errors.<code>` of both dictionaries; a test checks they match.
 
 ## Rules that must never be broken
 

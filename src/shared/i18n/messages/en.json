@@ -137,10 +137,6 @@
       "sections": {
         "parents": "Parent Lineage",
         "parentsDescription": "Upload a photo of the puppy's father and mother (optional)"
-      },
-      "errors": {
-        "createFailed": "Error creating pet",
-        "updateFailed": "Error updating pet"
       }
     },
     "categories": {
@@ -175,10 +171,6 @@
         "newCategory": "New Category",
         "edit": "Edit",
         "delete": "Delete"
-      },
-      "errors": {
-        "createFailed": "Error creating category",
-        "updateFailed": "Error updating category"
       },
       "deleteConfirmation": {
         "title": "Confirm Category Deletion",
@@ -218,8 +210,7 @@
         "errors": {
           "fileSize": "File size must be less than {size}MB",
           "fileType": "File type not supported",
-          "maxFiles": "Maximum {count} files allowed",
-          "uploadFailed": "Upload failed"
+          "maxFiles": "Maximum {count} files allowed"
         }
       }
     },
@@ -401,7 +392,17 @@
     "too_many_attempts": "Too many failed attempts. Wait 15 minutes and try again.",
     "validation_failed": "Some fields are not valid. Check them and try again.",
     "unauthorized": "Your session expired. Please sign in again.",
-    "unexpected": "An unexpected error occurred. Please try again."
+    "unexpected": "An unexpected error occurred. Please try again.",
+    "filter_puppies_failed": "Could not load the pets. Please try again.",
+    "create_puppy_failed": "Error creating pet",
+    "update_puppy_failed": "Error updating pet",
+    "delete_puppy_failed": "Could not delete the pet. Please try again.",
+    "filter_categories_failed": "Could not load the categories. Please try again.",
+    "count_category_puppies_failed": "Could not check how many pets the category has. Please try again.",
+    "create_category_failed": "Error creating category",
+    "update_category_failed": "Error updating category",
+    "delete_category_failed": "Could not delete the category. Please try again.",
+    "upload_failed": "Upload failed"
   },
   "notFound": {
     "title": "Page not found",

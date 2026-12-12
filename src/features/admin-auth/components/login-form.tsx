@@ -38,7 +38,7 @@ export default function LoginForm({
         locale,
         new FormData(event.currentTarget)
       );
-      setErrorCode(result.error);
+      setErrorCode(result.code);
     } catch {
       setErrorCode('unexpected');
     } finally {

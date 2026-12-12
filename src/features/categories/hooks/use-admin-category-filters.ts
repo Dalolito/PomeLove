@@ -62,9 +62,9 @@ export function useAdminCategoryFilters({
         } else {
           const result = await filterAdminCategoriesAction(filters);
 
-          if (result.success) {
-            setFilteredCategories(result.categories);
-            onFilteredResults?.(result.categories);
+          if (result.ok) {
+            setFilteredCategories(result.data);
+            onFilteredResults?.(result.data);
           }
         }
       } catch (error) {

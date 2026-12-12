@@ -84,8 +84,8 @@ export function useCatalogFilters({
 
           const result = await filterPuppiesAction(apiFilters);
 
-          if (result.success && result.puppies) {
-            const cleanedPuppies = result.puppies.map(cleanPuppyData);
+          if (result.ok) {
+            const cleanedPuppies = result.data.map(cleanPuppyData);
             setFilteredPuppies(cleanedPuppies);
             onFilteredResults?.(cleanedPuppies);
           }
