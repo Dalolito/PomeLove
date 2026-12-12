@@ -24,6 +24,11 @@
       "titleTemplate": "{name} - Pomerania {category} Medellín",
       "descriptionTemplate": "Hermoso cachorro de Pomerania {category} en Medellín. {description} Pomerania Medellín, Pomerania Colombia.",
       "keywordsTemplate": "{name} pomerania medellin, pomerania {category} medellin, pomerania venta medellin, pomerania medellin, pomerania colombia, cachorro pomerania medellin, pomerania antioquia"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes sobre nuestros Pomerania",
+      "description": "Envíos, vacunas, pedigrí, garantía de salud, reservas y la línea coreana de los cachorros Pomerania de POMELOVE KOREA en Medellín.",
+      "keywords": "preguntas frecuentes pomerania, pomerania coreano, envío de cachorros, pedigrí pomerania, pomerania medellin"
     }
   },
   "navigation": {
@@ -34,7 +39,8 @@
     "contact": "Contacto",
     "menu": "Menú",
     "spanish": "Español",
-    "english": "Inglés"
+    "english": "Inglés",
+    "faq": "Preguntas frecuentes"
   },
   "buttons": {
     "search_puppy": "Buscar un peludo",
@@ -410,5 +416,54 @@
     "description": "La página que buscas no existe o fue movida.",
     "backHome": "Volver al inicio",
     "browseCatalog": "Ver cachorros disponibles"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "description": "Respuestas a lo que más nos preguntan sobre nuestros cachorros.",
+    "contactTitle": "¿Tienes otra pregunta?",
+    "contactDescription": "Escríbenos por WhatsApp y te respondemos.",
+    "items": {
+      "shipping": {
+        "question": "¿Hacen envíos a otras ciudades y países?",
+        "answer": "Sí, hacemos envíos a toda Colombia y a más de 14 países por vía aérea. Trabajamos con mensajeros internacionales especializados en mascotas (en cabina con acompañante o transporte especializado), cumpliendo todos los requerimientos de cada país."
+      },
+      "vaccines": {
+        "question": "¿Con qué vacunas se entregan los cachorros?",
+        "answer": "Todos los cachorros se entregan con mínimo 2 vacunas y desparasitación al día. Si tienen más edad, se entregan con las vacunas y desparasitantes correspondientes. Además, se puede entregar con certificado médico veterinario."
+      },
+      "pedigree": {
+        "question": "¿Los cachorros tienen pedigrí?",
+        "answer": "Sí, disponemos de cachorros con pedigrí FCI o AKC (estamos registrados en el Club Canino Colombiano ante la ACCC) y también opciones sin registro."
+      },
+      "healthGuarantee": {
+        "question": "¿Ofrecen garantía de salud?",
+        "answer": "Sí, ofrecemos garantía contra enfermedades virales durante los primeros 7 días y la opción de entregar certificado médico veterinario."
+      },
+      "reservation": {
+        "question": "¿Cómo puedo reservar un cachorro?",
+        "answer": "En caso de que el cachorro no esté de entrega inmediata, se reserva con un anticipo del 30% del valor del cachorro."
+      },
+      "deliveryAge": {
+        "question": "¿A qué edad se entregan los cachorros?",
+        "answer": "A partir del mes y medio de edad (una vez tenga mínimo 2 vacunas)."
+      },
+      "koreanPomeranian": {
+        "question": "¿Qué diferencia hay entre un Pomerania coreano y uno común?",
+        "answer": "La línea coreana se caracteriza por rasgos más marcados tipo \"osito\" (hocico más corto y ancho, orejas pequeñas y redondeadas, cuerpo más compacto), además de tener más capas de pelo y un manto mucho más desarrollado y abundante que el común. También manejamos línea rusa, siempre con padres importados en colores merle, chocolate y todas sus derivaciones."
+      },
+      "lifestyle": {
+        "question": "¿Cómo crecen los cachorros? ¿Puedo conocerlos?",
+        "answer": "Nuestros cachorros crecen libres en un espacio amplio con patio y un parque de juegos de grama artificial donde conviven y socializan. Además, siempre puedes verlos por videollamada o venir en persona para conocerlos."
+      }
+    }
+  },
+  "seo": {
+    "llms": {
+      "summary": "POMELOVE KOREA es un criadero de Pomerania en Medellín, Colombia, con línea coreana y línea rusa. Los cachorros disponibles se ven en el catálogo del sitio y el contacto es por WhatsApp.",
+      "pagesTitle": "Páginas",
+      "contactTitle": "Contacto",
+      "faqTitle": "Preguntas frecuentes",
+      "locationLabel": "Ubicación"
+    }
   }
 }

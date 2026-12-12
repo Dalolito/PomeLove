@@ -27,3 +27,46 @@ export function buildWebSiteSchema() {
     inLanguage: ['es-CO', 'en-US'],
   };
 }
+
+type FaqPageEntry = {
+  question: string;
+  answer: string;
+};
+
+export function buildFaqPageSchema(items: FaqPageEntry[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+type BreadcrumbEntry = {
+  name: string;
+  url: string;
+};
+
+export function buildBreadcrumbSchema(items: BreadcrumbEntry[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+// escapes "<" so a value can never close the script tag
+export function serializeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

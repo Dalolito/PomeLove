@@ -1,7 +1,7 @@
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { WHATSAPP_PHONE } from '@/shared/config/site';
 
-const WHATSAPP_CHAT_URL = `https://wa.me/${WHATSAPP_PHONE}`;
+export const WHATSAPP_CHAT_URL = `https://wa.me/${WHATSAPP_PHONE}`;
 
 export function openWhatsAppMessage(message: string): void {
   openInNewTab(buildWhatsAppUrl(message));

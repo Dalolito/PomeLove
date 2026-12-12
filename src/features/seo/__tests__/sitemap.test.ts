@@ -14,6 +14,8 @@ const STATIC_URLS = [
   'https://pomeloves.com/en/catalog',
   'https://pomeloves.com/es/about',
   'https://pomeloves.com/en/about',
+  'https://pomeloves.com/es/faq',
+  'https://pomeloves.com/en/faq',
 ];
 
 describe('buildSitemapEntries', () => {

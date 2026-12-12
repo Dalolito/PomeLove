@@ -6,7 +6,9 @@ import type { PuppyDetailData } from '@/features/puppies/types';
 import { OG_IMAGE_WIDTH } from '@/features/puppies/constants';
 import { getLocalizedDescription } from '@/features/puppies/utils';
 import { replaceText } from '@/shared/i18n/replace-text';
-import { buildPageMetadata } from '@/features/seo/metadata';
+import JsonLd from '@/features/seo/components/json-ld';
+import { buildPageMetadata, buildPageUrl } from '@/features/seo/metadata';
+import { buildBreadcrumbSchema } from '@/features/seo/structured-data';
 import { toLocale } from '@/shared/i18n/locales';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { buildCloudinaryImageUrl } from '@/shared/media/cloudinary-url';
@@ -70,8 +72,20 @@ export default async function PuppyDetailPage({
     notFound();
   }
 
+  // the same trail as the visible breadcrumb in PuppyDetailHeader
+  const pageLocale = toLocale(locale);
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: dict.navigation.home, url: buildPageUrl(pageLocale, '') },
+    {
+      name: dict.navigation.catalog,
+      url: buildPageUrl(pageLocale, '/catalog'),
+    },
+    { name: puppy.name, url: buildPageUrl(pageLocale, `/puppy/${id}`) },
+  ]);
+
   return (
     <div className="min-h-screen bg-gray-50">
+      <JsonLd data={breadcrumb} />
       <PuppyDetail puppy={puppy} dict={dict} locale={locale} />
     </div>
   );
