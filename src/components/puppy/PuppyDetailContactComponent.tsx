@@ -2,7 +2,7 @@
 
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
+import { openWhatsAppContact } from '@/features/puppies/utils';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';

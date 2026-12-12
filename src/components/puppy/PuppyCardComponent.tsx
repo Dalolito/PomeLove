@@ -4,9 +4,11 @@ import { useState, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { formatAge } from '@/lib/utils/formatAgeUtil';
-import { openWhatsAppContact } from '@/lib/utils/whatsappUtils';
-import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
+import {
+  formatAge,
+  openWhatsAppContact,
+  getLocalizedDescription,
+} from '@/features/puppies/utils';
 import PuppyCardImageComponent from '@/components/ui/PuppyCardImageComponent';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';

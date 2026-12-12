@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import MediaCarouselImage from '@/shared/media/components/media-carousel-image';
-import { validateImageUrl } from '@/lib/utils/imageUtils';
+import { validateImageUrl } from '@/features/puppies/utils';
 
 interface PuppyDetailParentsComponentProps {
   fatherImage: string | null;

@@ -1,9 +1,4 @@
-export interface PuppyFilters {
-  categoryId?: string;
-  gender?: 'male' | 'female' | 'all';
-  available?: boolean | 'all';
-  search?: string;
-}
+import { PuppyFilters } from '@/features/puppies/types';
 
 export interface CategoryFilters {
   search?: string;
@@ -23,22 +18,7 @@ export interface CategoryFilterState {
   hasActiveFilters: boolean;
 }
 
-import { Category } from '@/domain/entities/Category';
-
 export interface FilterOption {
   value: string;
   label: string;
-}
-
-export interface CatalogFilters {
-  categoryId?: string;
-  gender?: 'male' | 'female' | 'all';
-  available?: boolean | 'all';
-}
-
-export interface CatalogFilterState {
-  filters: CatalogFilters;
-  selectedCategory: Category | null;
-  isLoading: boolean;
-  hasActiveFilters: boolean;
 }

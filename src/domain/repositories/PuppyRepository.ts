@@ -3,7 +3,7 @@ import {
   CreatePuppyData,
   UpdatePuppyData,
 } from '@/domain/entities/Puppy';
-import { PuppyFilters } from '@/lib/types/filters';
+import { PuppyFilters } from '@/features/puppies/types';
 
 export interface PuppyRepository {
   create(data: CreatePuppyData): Promise<Puppy>;

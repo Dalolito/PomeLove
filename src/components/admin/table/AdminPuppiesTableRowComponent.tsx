@@ -4,8 +4,7 @@ import AdminPuppiesTableButtonsComponent from '@/components/admin/table/AdminPup
 import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { Puppy } from '@/domain/entities/Puppy';
-import { formatAge } from '@/lib/utils/formatAgeUtil';
-import { getLocalizedDescription } from '@/lib/utils/getLocalizedDescription';
+import { formatAge, getLocalizedDescription } from '@/features/puppies/utils';
 
 interface AdminPuppiesTableRowProps {
   puppy: Puppy;

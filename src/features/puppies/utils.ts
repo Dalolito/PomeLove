@@ -1,0 +1,126 @@
+import { Puppy } from '@/domain/entities/Puppy';
+import { Dictionary } from '@/shared/i18n/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
+import {
+  openWhatsAppChat,
+  openWhatsAppMessage,
+} from '@/shared/contact/whatsapp';
+
+const PLACEHOLDER_IMAGE = '/placeholder-puppy.svg';
+
+export function formatAge(
+  ageYears: number,
+  ageMonths: number,
+  dict: Dictionary
+): string {
+  if (ageYears === 0 && ageMonths === 0) {
+    return dict.admin.utils.age.lessThanMonth;
+  }
+
+  if (ageYears === 0) {
+    return ageMonths === 1
+      ? dict.admin.utils.age.month
+      : replaceText(dict.admin.utils.age.months, { count: ageMonths });
+  }
+
+  if (ageYears === 1) {
+    if (ageMonths === 0) {
+      return dict.admin.utils.age.year;
+    } else if (ageMonths === 1) {
+      return dict.admin.utils.age.yearAndMonth;
+    } else {
+      return replaceText(dict.admin.utils.age.yearAndMonths, {
+        count: ageMonths,
+      });
+    }
+  }
+
+  if (ageMonths === 0) {
+    return replaceText(dict.admin.utils.age.years, { count: ageYears });
+  } else if (ageMonths === 1) {
+    return replaceText(dict.admin.utils.age.yearsAndMonth, { years: ageYears });
+  } else {
+    return replaceText(dict.admin.utils.age.yearsAndMonths, {
+      years: ageYears,
+      months: ageMonths,
+    });
+  }
+}
+
+export function getLocalizedDescription(
+  puppy: {
+    description_es: string;
+    description_en: string;
+  },
+  locale: string
+): string {
+  if (locale === 'es') {
+    return puppy.description_es;
+  }
+
+  if (locale === 'en') {
+    return puppy.description_en;
+  }
+
+  // Default to Spanish if locale is not recognized
+  return puppy.description_es;
+}
+
+export function validateImageUrl(url: string | null | undefined): string {
+  if (
+    !url ||
+    typeof url !== 'string' ||
+    url.trim() === '' ||
+    url.includes('undefined') ||
+    url.includes('null') ||
+    url === 'null' ||
+    url === 'undefined'
+  ) {
+    return PLACEHOLDER_IMAGE;
+  }
+
+  const cleanUrl = url.trim();
+
+  if (cleanUrl === '' || cleanUrl === 'null' || cleanUrl === 'undefined') {
+    return PLACEHOLDER_IMAGE;
+  }
+
+  return cleanUrl;
+}
+
+export function openWhatsAppContact(
+  puppy: Puppy,
+  dict: Dictionary,
+  locale: string = 'es'
+): void {
+  try {
+    const message = generateWhatsAppMessage(puppy, dict, locale);
+    openWhatsAppMessage(message);
+  } catch (error) {
+    console.error('Error opening WhatsApp:', error);
+    openWhatsAppChat();
+  }
+}
+
+function generateWhatsAppMessage(
+  puppy: Puppy,
+  dict: Dictionary,
+  locale: string
+): string {
+  const messageTemplate = puppy.available
+    ? dict.whatsapp?.messageTemplate ||
+      dict.whatsapp?.basicMessage ||
+      dict.utils.errors.unexpected
+    : dict.whatsapp?.messageTemplateUnavailable ||
+      dict.whatsapp?.messageTemplate ||
+      dict.whatsapp?.basicMessage ||
+      dict.utils.errors.unexpected;
+
+  const genderText = dict.admin.forms.gender[puppy.gender] || puppy.gender;
+
+  return replaceText(messageTemplate, {
+    puppyName: puppy.name,
+    category: puppy.category.name,
+    gender: genderText,
+  });
+}

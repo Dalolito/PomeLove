@@ -1,7 +1,7 @@
 'use client';
 
 import { Category } from '@/domain/entities/Category';
-import { CatalogFilters } from '@/lib/types/filters';
+import { CatalogFilters } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import FilterSelect from '@/shared/components/ui/filter-select';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
