@@ -3,7 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
-import { getCloudinaryCloudName } from '@/shared/media/cloudinary';
+import {
+  deleteMediaByUrls,
+  getCloudinaryCloudName,
+} from '@/shared/media/cloudinary';
 import {
   createPuppyAction,
   deletePuppyAction,
@@ -30,6 +33,7 @@ vi.mock('@/shared/auth/session', async importOriginal => ({
 
 vi.mock('@/shared/media/cloudinary', () => ({
   getCloudinaryCloudName: vi.fn(),
+  deleteMediaByUrls: vi.fn(),
 }));
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
@@ -37,7 +41,12 @@ vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 // the transaction runs its callback with the same mocked client
 vi.mock('@/shared/db/client', () => {
   const client = {
-    puppy: { create: vi.fn(), update: vi.fn(), delete: vi.fn() },
+    puppy: {
+      create: vi.fn(),
+      update: vi.fn(),
+      delete: vi.fn(),
+      findUnique: vi.fn(),
+    },
     puppyMedia: { createMany: vi.fn(), deleteMany: vi.fn() },
     $transaction: vi.fn(),
   };
@@ -57,6 +66,8 @@ const updatePuppy = vi.mocked(prisma.puppy.update);
 const deletePuppy = vi.mocked(prisma.puppy.delete);
 const createMedia = vi.mocked(prisma.puppyMedia.createMany);
 const deleteMedia = vi.mocked(prisma.puppyMedia.deleteMany);
+const findStoredMedia = vi.mocked(prisma.puppy.findUnique);
+const deleteMediaByUrlsMock = vi.mocked(deleteMediaByUrls);
 
 const CLOUD = 'https://res.cloudinary.com/demo';
 
@@ -494,5 +505,109 @@ describe('deletePuppyAction', () => {
 
     expect(result).toEqual({ success: false, error: 'DELETE_PUPPY_FAILED' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('Cloudinary cleanup', () => {
+  const STORED = {
+    fatherImage: `${CLOUD}/father.jpg`,
+    motherImage: `${CLOUD}/mother.jpg`,
+    media: [
+      { mediaUrl: `${CLOUD}/luna.jpg` },
+      { mediaUrl: `${CLOUD}/old.jpg` },
+      { mediaUrl: `${CLOUD}/old.mp4` },
+    ],
+  };
+
+  beforeEach(() => {
+    setUpAdminSession();
+    // earlier tests leave these rejecting; clearAllMocks keeps implementations
+    updatePuppy.mockReset();
+    deletePuppy.mockReset();
+    findStoredMedia.mockResolvedValue(STORED as never);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('deletes every url of a deleted puppy after the delete', async () => {
+    await deletePuppyAction('7');
+
+    expect(findStoredMedia).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: 7 } })
+    );
+    expect(deleteMediaByUrlsMock).toHaveBeenCalledWith([
+      `${CLOUD}/luna.jpg`,
+      `${CLOUD}/old.jpg`,
+      `${CLOUD}/old.mp4`,
+      `${CLOUD}/father.jpg`,
+      `${CLOUD}/mother.jpg`,
+    ]);
+    expect(deletePuppy.mock.invocationCallOrder[0]).toBeLessThan(
+      deleteMediaByUrlsMock.mock.invocationCallOrder[0]
+    );
+  });
+
+  it('does not touch Cloudinary when the delete fails', async () => {
+    deletePuppy.mockRejectedValue(new Error('connection lost'));
+
+    const result = await deletePuppyAction('7');
+
+    expect(result).toEqual({ success: false, error: 'DELETE_PUPPY_FAILED' });
+    expect(deleteMediaByUrlsMock).not.toHaveBeenCalled();
+  });
+
+  it('deletes only the media removed by an update, after the save', async () => {
+    await updatePuppyAction(
+      '7',
+      buildSubmission({
+        fatherImage: STORED.fatherImage,
+        motherImage: STORED.motherImage,
+      })
+    );
+
+    expect(deleteMediaByUrlsMock).toHaveBeenCalledWith([
+      `${CLOUD}/old.jpg`,
+      `${CLOUD}/old.mp4`,
+    ]);
+    expect(createMedia.mock.invocationCallOrder[0]).toBeLessThan(
+      deleteMediaByUrlsMock.mock.invocationCallOrder[0]
+    );
+  });
+
+  it('keeps the stored media when the update does not send media', async () => {
+    await updatePuppyAction('7', { name: 'Luna' });
+
+    expect(deleteMediaByUrlsMock).toHaveBeenCalledWith([]);
+  });
+
+  it('deletes the old parent images when they change or are removed', async () => {
+    await updatePuppyAction('7', {
+      fatherImage: `${CLOUD}/new-father.jpg`,
+      motherImage: null,
+    });
+
+    expect(deleteMediaByUrlsMock).toHaveBeenCalledWith([
+      `${CLOUD}/father.jpg`,
+      `${CLOUD}/mother.jpg`,
+    ]);
+  });
+
+  it('does not touch Cloudinary when the update fails', async () => {
+    updatePuppy.mockRejectedValue(new Error('connection lost'));
+
+    const result = await updatePuppyAction('7', buildSubmission());
+
+    expect(result).toEqual({ success: false, error: 'UPDATE_PUPPY_FAILED' });
+    expect(deleteMediaByUrlsMock).not.toHaveBeenCalled();
+  });
+
+  it('does not touch Cloudinary for invalid input', async () => {
+    await updatePuppyAction('7', buildSubmission({ name: '' }));
+    await deletePuppyAction('abc');
+
+    expect(findStoredMedia).not.toHaveBeenCalled();
+    expect(deleteMediaByUrlsMock).not.toHaveBeenCalled();
   });
 });
