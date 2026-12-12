@@ -32,8 +32,36 @@ export default function AboutMediaCarousel({
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  // off screen the carousel neither advances nor plays: playing downloads the whole video
+  const shouldAutoAdvance = isPlaying && isInView;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsInView(entry.isIntersecting)
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!isInView) {
+      video.pause();
+    } else if (
+      !isMobile &&
+      video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
+    ) {
+      video.play().catch(() => {});
+    }
+  }, [isInView, isMobile]);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -70,7 +98,7 @@ export default function AboutMediaCarousel({
   }, []);
 
   useEffect(() => {
-    if (!isPlaying || media.length <= 1) {
+    if (!shouldAutoAdvance || media.length <= 1) {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
@@ -105,7 +133,14 @@ export default function AboutMediaCarousel({
         intervalRef.current = null;
       }
     };
-  }, [isPlaying, nextSlide, media.length, currentIndex, media, isMobile]);
+  }, [
+    shouldAutoAdvance,
+    nextSlide,
+    media.length,
+    currentIndex,
+    media,
+    isMobile,
+  ]);
 
   useEffect(() => {
     const currentVideo = videoRef.current;
@@ -116,7 +151,7 @@ export default function AboutMediaCarousel({
     const handleVideoCanPlay = () => {
       setVideoLoaded(true);
 
-      if (!isMobile) {
+      if (!isMobile && isInView) {
         currentVideo.play().catch(() => {
           console.log('Autoplay prevented by browser - desktop');
         });
@@ -130,7 +165,7 @@ export default function AboutMediaCarousel({
 
     const handleVideoEnded = () => {
       setIsVideoPlaying(false);
-      if (isPlaying) {
+      if (shouldAutoAdvance) {
         setTimeout(() => {
           nextSlide();
         }, 1000);
@@ -142,7 +177,7 @@ export default function AboutMediaCarousel({
     const handleVideoPause = () => {
       setIsVideoPlaying(false);
 
-      if (isPlaying && media.length > 1) {
+      if (shouldAutoAdvance && media.length > 1) {
         const currentMediaItem = media[currentIndex];
         let slideDelay = isMobile ? 3000 : 4000;
 
@@ -191,7 +226,7 @@ export default function AboutMediaCarousel({
       currentVideo.removeEventListener('pause', handleVideoPause);
       currentVideo.removeEventListener('play', handleVideoPlay);
     };
-  }, [currentIndex, media, isPlaying, nextSlide, isMobile]);
+  }, [currentIndex, media, shouldAutoAdvance, nextSlide, isMobile, isInView]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
@@ -260,7 +295,7 @@ export default function AboutMediaCarousel({
         video.pause();
         setIsVideoPlaying(false);
 
-        if (isPlaying && media.length > 1) {
+        if (shouldAutoAdvance && media.length > 1) {
           const currentMediaItem = media[currentIndex];
           let slideDelay = isMobile ? 3000 : 4000;
 
@@ -316,7 +351,7 @@ export default function AboutMediaCarousel({
   };
 
   return (
-    <div className={`group relative ${className}`}>
+    <div ref={containerRef} className={`group relative ${className}`}>
       <div
         className={`relative ${getAspectRatio()} overflow-hidden rounded-xl bg-gray-900 shadow-2xl`}
         onTouchStart={handleTouchStart}
