@@ -24,6 +24,11 @@
       "titleTemplate": "{name} - Pomeranian {category} Medellín",
       "descriptionTemplate": "Beautiful Pomeranian {category} puppy in Medellín. {description} Pomeranian Medellín, Pomeranian Colombia.",
       "keywordsTemplate": "{name} pomeranian medellin, pomeranian {category} medellin, pomeranian for sale medellin, pomeranian medellin, pomeranian colombia, pomeranian puppy medellin, pomeranian antioquia"
+    },
+    "faq": {
+      "title": "Frequently asked questions about our Pomeranians",
+      "description": "Shipping, vaccines, pedigree, health guarantee, reservations and the Korean line of the POMELOVE KOREA Pomeranian puppies in Medellín.",
+      "keywords": "pomeranian faq, korean pomeranian, puppy shipping, pomeranian pedigree, pomeranian medellin"
     }
   },
   "navigation": {
@@ -34,7 +39,8 @@
     "contact": "Contact",
     "menu": "Menu",
     "spanish": "Spanish",
-    "english": "English"
+    "english": "English",
+    "faq": "FAQ"
   },
   "buttons": {
     "search_puppy": "Find a puppy",
@@ -409,5 +415,48 @@
     "description": "The page you are looking for does not exist or was moved.",
     "backHome": "Back to home",
     "browseCatalog": "Browse available puppies"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "description": "Answers to what we are asked most about our puppies.",
+    "contactTitle": "Do you have another question?",
+    "contactDescription": "Write to us on WhatsApp and we will answer you.",
+    "items": {
+      "shipping": {
+        "question": "Do you ship to other cities and countries?",
+        "answer": "Yes, we ship throughout Colombia and to more than 14 countries by air. We work with international couriers specialized in pets (in the cabin with a companion or by specialized transport), meeting all the requirements of each country."
+      },
+      "vaccines": {
+        "question": "Which vaccines do the puppies have when they are delivered?",
+        "answer": "All puppies are delivered with at least 2 vaccines and up-to-date deworming. Older puppies are delivered with the corresponding vaccines and dewormers. A veterinary health certificate can also be provided."
+      },
+      "pedigree": {
+        "question": "Do the puppies have a pedigree?",
+        "answer": "Yes, we have puppies with FCI or AKC pedigree (we are registered with the Club Canino Colombiano, ACCC) and also options without registration."
+      },
+      "healthGuarantee": {
+        "question": "Do you offer a health guarantee?",
+        "answer": "Yes, we offer a guarantee against viral diseases during the first 7 days and the option of providing a veterinary health certificate."
+      },
+      "reservation": {
+        "question": "How can I reserve a puppy?",
+        "answer": "If the puppy is not available for immediate delivery, it is reserved with a deposit of 30% of the puppy's price."
+      },
+      "deliveryAge": {
+        "question": "At what age are the puppies delivered?",
+        "answer": "From one and a half months of age (once they have at least 2 vaccines)."
+      },
+      "koreanPomeranian": {
+        "question": "What is the difference between a Korean Pomeranian and a regular one?",
+        "answer": "The Korean line is known for more pronounced \"teddy bear\" features (a shorter and wider muzzle, small rounded ears, a more compact body), as well as more layers of fur and a much more developed and abundant coat than the regular one. We also have the Russian line, always with imported parents, in merle, chocolate and all their variations."
+      },
+      "lifestyle": {
+        "question": "How do the puppies grow up? Can I meet them?",
+        "answer": "Our puppies grow up free in a large space with a yard and an artificial grass playground where they live together and socialize. You can also always see them on a video call or come in person to meet them."
+      }
+    }
+  },
+  "seo": {
+    "llmsSummary": "POMELOVE KOREA is a Pomeranian breeder in Medellín, Colombia, with a Korean line and a Russian line. The available puppies are shown in the site catalog and contact is through WhatsApp."
   }
 }

@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import WhatsAppContactButton from '@/shared/contact/components/whatsapp-contact-button';
 import PhoneButton from '@/shared/contact/components/phone-button';
@@ -33,6 +34,10 @@ export default function Footer({ title, currentLocale, dict }: FooterProps) {
         {
           name: dict.navigation.about,
           href: `/${currentLocale}/about`,
+        },
+        {
+          name: dict.navigation.faq,
+          href: `/${currentLocale}/faq`,
         },
       ],
     },
@@ -131,12 +136,12 @@ export default function Footer({ title, currentLocale, dict }: FooterProps) {
               <ul className="space-y-2">
                 {section.links.map(link => (
                   <li key={link.name}>
-                    <a
+                    <Link
                       href={link.href}
                       className="text-sm text-slate-300 transition-colors hover:text-white"
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

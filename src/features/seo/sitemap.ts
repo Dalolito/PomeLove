@@ -7,7 +7,7 @@ export type SitemapPuppy = {
   updatedAt: string;
 };
 
-const STATIC_PATHS = ['', '/catalog', '/about'];
+const STATIC_PATHS = ['', '/catalog', '/about', '/faq'];
 
 function buildEntries(
   path: string,

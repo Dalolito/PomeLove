@@ -46,6 +46,11 @@ export default function HamburgerMenu({
       href: `/${currentLocale}/about`,
       icon: 'ℹ️',
     },
+    {
+      key: 'faq',
+      href: `/${currentLocale}/faq`,
+      icon: '❓',
+    },
   ];
 
   const handleClickOutside = (event: MouseEvent, close: () => void) => {
