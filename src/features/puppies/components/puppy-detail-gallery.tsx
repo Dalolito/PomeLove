@@ -1,11 +1,11 @@
 'use client';
 
-import { MediaFile } from '@/shared/media/types';
+import { PuppyMedia } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import PuppyGalleryCarousel from '@/features/puppies/components/puppy-gallery-carousel';
 
 interface PuppyDetailGalleryProps {
-  media: MediaFile[];
+  media: PuppyMedia[];
   imageAlt: string;
   dict: Dictionary;
   className?: string;

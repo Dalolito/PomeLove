@@ -1,6 +1,6 @@
-import { Puppy } from '@/domain/entities/Puppy';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { getFilteredPuppiesAction } from '@/actions/puppyActions';
+import { listPuppies } from '@/features/puppies/queries';
+import { PuppyCardData } from '@/features/puppies/types';
 import PuppyGrid from '@/features/puppies/components/puppy-grid';
 import ImagePreloader from '@/shared/components/ui/image-preloader';
 
@@ -13,12 +13,6 @@ interface AvailablePuppiesProps {
   className?: string;
 }
 
-function getFirstImageUrl(puppy: Puppy): string | null {
-  const firstImage = puppy.media?.find(media => media.type === 'image');
-  const url = firstImage?.url?.trim();
-  return url ? url : null;
-}
-
 export default async function AvailablePuppies({
   dict,
   locale,
@@ -26,10 +20,10 @@ export default async function AvailablePuppies({
   className = '',
 }: AvailablePuppiesProps) {
   // data
-  const result = await getFilteredPuppiesAction({ available: true });
+  const availablePuppies = await listAvailablePuppies();
 
   // render
-  if (!result.success || !result.puppies) {
+  if (!availablePuppies) {
     return (
       <div className={`py-12 text-center ${className}`}>
         <div className="mx-auto max-w-sm">
@@ -43,10 +37,10 @@ export default async function AvailablePuppies({
     );
   }
 
-  const puppies = result.puppies.slice(0, maxPuppies);
+  const puppies = availablePuppies.slice(0, maxPuppies);
   const priorityImages = puppies
     .slice(0, PRELOADED_IMAGES)
-    .map(getFirstImageUrl)
+    .map(puppy => puppy.mainImageUrl)
     .filter((url): url is string => url !== null);
 
   return (
@@ -60,4 +54,14 @@ export default async function AvailablePuppies({
       />
     </>
   );
+}
+
+// a failed read shows the error box instead of an empty list
+async function listAvailablePuppies(): Promise<PuppyCardData[] | null> {
+  try {
+    return await listPuppies({ available: true });
+  } catch (error) {
+    console.error('Error getting available puppies:', error);
+    return null;
+  }
 }

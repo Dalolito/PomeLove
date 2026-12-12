@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback } from 'react';
 import Link from 'next/link';
-import { Puppy } from '@/domain/entities/Puppy';
+import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
+import { PuppyCardData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import {
   formatAge,
@@ -14,7 +15,7 @@ import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 
 interface PuppyCardProps {
-  puppy: Puppy;
+  puppy: PuppyCardData;
   dict: Dictionary;
   locale: string;
   priority?: boolean;
@@ -30,35 +31,7 @@ export default function PuppyCard({
 }: PuppyCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  const mainImage = useMemo((): string => {
-    if (
-      !puppy.media ||
-      !Array.isArray(puppy.media) ||
-      puppy.media.length === 0
-    ) {
-      return '/placeholder-puppy.svg';
-    }
-
-    const validImages = puppy.media.filter(
-      media =>
-        media &&
-        media.type === 'image' &&
-        media.url &&
-        typeof media.url === 'string' &&
-        media.url.trim() !== '' &&
-        media.url !== 'null' &&
-        media.url !== 'undefined' &&
-        !media.url.includes('undefined') &&
-        !media.url.includes('null')
-    );
-
-    if (validImages.length === 0) {
-      return '/placeholder-puppy.svg';
-    }
-
-    const firstValidUrl = validImages[0].url.trim();
-    return firstValidUrl || '/placeholder-puppy.svg';
-  }, [puppy.media]);
+  const mainImage = puppy.mainImageUrl ?? PLACEHOLDER_IMAGE;
 
   const formatPrice = useCallback(
     (price: number): string => {

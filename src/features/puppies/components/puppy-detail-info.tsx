@@ -1,9 +1,9 @@
-import { Puppy } from '@/domain/entities/Puppy';
+import { PuppyDetailData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { formatAge, getLocalizedDescription } from '@/features/puppies/utils';
 
 interface PuppyDetailInfoProps {
-  puppy: Puppy;
+  puppy: PuppyDetailData;
   dict: Dictionary;
   locale: string;
   className?: string;

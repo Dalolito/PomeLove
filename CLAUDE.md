@@ -47,7 +47,12 @@ Done:
 
 ```
 src/
-  features/   admin-auth, seo, puppies/schemas.ts, categories/schemas.ts
+  features/
+    admin-auth/
+    seo/
+    puppies/     public side: catalog, detail and home list (components, use-catalog-filters hook),
+                 queries.ts (DTOs), filterPuppiesAction (the only public read action), schemas, types, utils
+    categories/  schemas.ts
   shared/
     analytics/   tracking module, scripts and page view tracker
     auth/        session (server-only), session token (edge-safe) and constants
@@ -63,6 +68,7 @@ src/
 ```
 
 Still layer based, removed feature by feature: `actions/`, `application/useCases/`, `domain/`, `infrastructure/`, `components/`, `hooks/`, `lib/`.
+The puppies admin (`components/admin/`, `usePuppyFilters`, the puppy actions, use cases and repository) still uses them until it moves to `features/puppies`.
 
 ### Target: feature based
 

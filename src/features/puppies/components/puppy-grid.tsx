@@ -1,13 +1,13 @@
 'use client';
 
 import { memo, useMemo, useCallback } from 'react';
-import { Puppy } from '@/domain/entities/Puppy';
+import { PuppyCardData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import PuppyCard from '@/features/puppies/components/puppy-card';
 import PuppyCardSkeleton from '@/features/puppies/components/puppy-card-skeleton';
 
 interface PuppyGridProps {
-  puppies: Puppy[];
+  puppies: PuppyCardData[];
   dict: Dictionary;
   locale: string;
   loading?: boolean;

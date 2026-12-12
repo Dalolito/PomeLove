@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Puppy } from '@/domain/entities/Puppy';
+import { PuppyDetailData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { trackViewItem } from '@/shared/analytics/tracking';
 import PuppyDetailHeader from '@/features/puppies/components/puppy-detail-header';
@@ -11,7 +11,7 @@ import PuppyDetailParents from '@/features/puppies/components/puppy-detail-paren
 import PuppyDetailContact from '@/features/puppies/components/puppy-detail-contact';
 
 interface PuppyDetailProps {
-  puppy: Puppy;
+  puppy: PuppyDetailData;
   dict: Dictionary;
   locale: string;
   className?: string;
