@@ -42,10 +42,10 @@ export default function AdminPuppiesTableButtons({
     setIsLocalDeleting(true);
     try {
       const result = await deletePuppyAction(puppyId);
-      if (result.success) {
+      if (result.ok) {
         setShowDeleteModal(false);
-      } else if (!redirectOnUnauthorized(result.error)) {
-        console.error('Error deleting puppy:', result.error);
+      } else if (!redirectOnUnauthorized(result.code)) {
+        console.error('Error deleting puppy:', result.code);
       }
     } catch (error) {
       console.error('Error deleting puppy:', error);

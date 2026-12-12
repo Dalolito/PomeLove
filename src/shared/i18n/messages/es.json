@@ -137,10 +137,6 @@
       "sections": {
         "parents": "Linaje de los Padres",
         "parentsDescription": "Sube una foto del padre y madre del cachorro (opcional)"
-      },
-      "errors": {
-        "createFailed": "Error al crear la mascota",
-        "updateFailed": "Error al actualizar la mascota"
       }
     },
     "categories": {

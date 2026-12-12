@@ -8,6 +8,7 @@ import PuppyFormParents from '@/features/puppies/components/admin/puppy-form-par
 import MediaUpload from '@/shared/media/components/media-upload';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { getActionErrorMessage } from '@/shared/utils/action-result';
 import { createPuppyAction } from '@/features/puppies/actions';
 import type { CategoryOption } from '@/features/puppies/types';
 
@@ -106,15 +107,13 @@ export default function PuppyCreateForm({
         motherImage: formData.motherImage?.url || null,
       });
 
-      if (result.success) {
+      if (result.ok) {
         router.push(`/${locale}/admin/puppys`);
       } else {
-        setError(
-          showActionError(result.error, dict.admin.forms.errors.createFailed)
-        );
+        setError(showActionError(result.code));
       }
     } catch {
-      setError(dict.admin.forms.errors.createFailed);
+      setError(getActionErrorMessage('create_puppy_failed', dict));
     } finally {
       setIsSubmitting(false);
     }

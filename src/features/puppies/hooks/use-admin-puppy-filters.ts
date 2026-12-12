@@ -74,9 +74,9 @@ export function useAdminPuppyFilters({
               filters.available === 'all' ? undefined : filters.available,
           });
 
-          if (result.success) {
-            setFilteredPuppies(result.puppies);
-            onFilteredResults?.(result.puppies);
+          if (result.ok) {
+            setFilteredPuppies(result.data);
+            onFilteredResults?.(result.data);
           }
         }
       } catch (error) {

@@ -137,10 +137,6 @@
       "sections": {
         "parents": "Parent Lineage",
         "parentsDescription": "Upload a photo of the puppy's father and mother (optional)"
-      },
-      "errors": {
-        "createFailed": "Error creating pet",
-        "updateFailed": "Error updating pet"
       }
     },
     "categories": {
