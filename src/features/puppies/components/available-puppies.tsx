@@ -1,5 +1,5 @@
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { listPuppies } from '@/features/puppies/queries';
+import { listCachedPuppies } from '@/features/puppies/queries';
 import { PuppyCardData } from '@/features/puppies/types';
 import PuppyGrid from '@/features/puppies/components/puppy-grid';
 
@@ -47,7 +47,7 @@ export default async function AvailablePuppies({
 // a failed read shows the error box instead of an empty list
 async function listAvailablePuppies(): Promise<PuppyCardData[] | null> {
   try {
-    return await listPuppies({ available: true });
+    return await listCachedPuppies({ available: true });
   } catch (error) {
     console.error('Error getting available puppies:', error);
     return null;

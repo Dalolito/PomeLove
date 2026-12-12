@@ -2,9 +2,9 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { toLocale } from '@/shared/i18n/locales';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
-import { listCategories } from '@/features/categories/queries';
+import { listCachedCategories } from '@/features/categories/queries';
 import CatalogContent from '@/features/puppies/components/catalog-content';
-import { listPuppies } from '@/features/puppies/queries';
+import { listCachedPuppies } from '@/features/puppies/queries';
 import { buildPageMetadata } from '@/features/seo/metadata';
 
 interface CatalogPageProps {
@@ -34,11 +34,11 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
   const dict = await getDictionary(locale);
 
   const [puppies, categories] = await Promise.all([
-    listPuppies().catch(error => {
+    listCachedPuppies().catch(error => {
       console.error('Error getting all puppies:', error);
       return [];
     }),
-    listCategories().catch(error => {
+    listCachedCategories().catch(error => {
       console.error('Error getting categories:', error);
       return [];
     }),

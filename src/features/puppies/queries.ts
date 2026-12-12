@@ -1,7 +1,10 @@
 import 'server-only';
+import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import type { Prisma } from '@prisma/client';
 import { requireAdmin } from '@/shared/auth/session';
 import { prisma } from '@/shared/db/client';
+import { CACHE_TAGS } from '@/shared/config/cache-tags';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
 import type {
   AdminPuppyRow,
@@ -88,6 +91,19 @@ export async function getPuppyDetail(
   });
   return puppy ? toPuppyDetailData(puppy) : null;
 }
+
+// for the public pages only: filterPuppiesAction reads the database directly,
+// so arbitrary filters cannot fill the data cache
+export const listCachedPuppies = unstable_cache(listPuppies, ['puppies-list'], {
+  tags: [CACHE_TAGS.puppies],
+});
+
+// React cache: generateMetadata and the page share one read per request
+export const getCachedPuppyDetail = cache(
+  unstable_cache(getPuppyDetail, ['puppy-detail'], {
+    tags: [CACHE_TAGS.puppies],
+  })
+);
 
 export async function listAdminPuppies(
   filters: PuppyFilters
