@@ -1,13 +1,21 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
-import { CategoryFilters, CategoryFilterState } from '@/lib/types/filters';
-import { Category } from '@/domain/entities/Category';
-import { getFilteredCategoriesAction } from '@/actions/categoryActions';
+import { filterAdminCategoriesAction } from '@/features/categories/actions';
+import type {
+  CategoryFilters,
+  CategoryItem,
+} from '@/features/categories/types';
+
+type CategoryFilterState = {
+  filters: CategoryFilters;
+  isLoading: boolean;
+  hasActiveFilters: boolean;
+};
 
 interface UseAdminCategoryFiltersProps {
-  initialCategories: Category[];
-  onFilteredResults?: (categories: Category[]) => void;
+  initialCategories: CategoryItem[];
+  onFilteredResults?: (categories: CategoryItem[]) => void;
 }
 
 export function useAdminCategoryFilters({
@@ -21,7 +29,7 @@ export function useAdminCategoryFilters({
   });
 
   const [filteredCategories, setFilteredCategories] =
-    useState<Category[]>(initialCategories);
+    useState<CategoryItem[]>(initialCategories);
   const debounceTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const lastAppliedFiltersRef = useRef<string>('');
 
@@ -52,9 +60,9 @@ export function useAdminCategoryFilters({
           setFilteredCategories(initialCategories);
           onFilteredResults?.(initialCategories);
         } else {
-          const result = await getFilteredCategoriesAction(filters);
+          const result = await filterAdminCategoriesAction(filters);
 
-          if (result.success && result.categories) {
+          if (result.success) {
             setFilteredCategories(result.categories);
             onFilteredResults?.(result.categories);
           }

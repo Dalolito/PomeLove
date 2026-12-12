@@ -1,11 +1,11 @@
 import AdminCategoriesTableRow from '@/features/categories/components/admin/admin-categories-table-row';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { Category } from '@/domain/entities/Category';
 import { replaceText } from '@/shared/i18n/replace-text';
+import type { CategoryItem } from '@/features/categories/types';
 
 interface AdminCategoriesTableProps {
-  categories: Category[];
+  categories: CategoryItem[];
   dict: Dictionary;
   locale: string;
   loading?: boolean;

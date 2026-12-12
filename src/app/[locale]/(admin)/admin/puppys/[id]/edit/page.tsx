@@ -1,8 +1,7 @@
-import { notFound, redirect } from 'next/navigation';
-import { getAllCategoriesAction } from '@/actions/categoryActions';
-import { buildAdminLoginPath } from '@/shared/auth/constants';
-import { UnauthorizedError } from '@/shared/auth/session';
+import { notFound } from 'next/navigation';
+import { redirectIfUnauthorized } from '@/shared/auth/session';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { listCategories } from '@/features/categories/queries';
 import PuppyEditForm from '@/features/puppies/components/admin/puppy-edit-form';
 import { getPuppyFormValues } from '@/features/puppies/queries';
 import type { PuppyFormValues } from '@/features/puppies/types';
@@ -19,16 +18,17 @@ export default async function EditPuppyPage({ params }: EditPuppyPageProps) {
   const { locale, id } = await params;
   const dict = await getDictionary(locale);
 
-  const [puppy, categoriesResult] = await Promise.all([
+  const [puppy, categories] = await Promise.all([
     findPuppyFormValues(id, locale),
-    getAllCategoriesAction(),
+    listCategories().catch(error => {
+      console.error('Error getting categories:', error);
+      return [];
+    }),
   ]);
 
   if (!puppy) {
     notFound();
   }
-
-  const categories = toCategoryOptions(categoriesResult.data || []);
 
   return (
     <div className="w-full">
@@ -45,7 +45,7 @@ export default async function EditPuppyPage({ params }: EditPuppyPageProps) {
       <PuppyEditForm
         puppy={puppy}
         dict={dict}
-        categories={categories}
+        categories={toCategoryOptions(categories)}
         locale={locale}
       />
     </div>
@@ -58,9 +58,7 @@ async function findPuppyFormValues(
   locale: string
 ): Promise<PuppyFormValues | null> {
   return getPuppyFormValues(id).catch(error => {
-    if (error instanceof UnauthorizedError) {
-      redirect(buildAdminLoginPath(locale));
-    }
+    redirectIfUnauthorized(error, locale);
     console.error('Error loading puppy form values:', error);
     return null;
   });

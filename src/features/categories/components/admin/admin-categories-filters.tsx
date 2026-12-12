@@ -1,10 +1,10 @@
 'use client';
 
-import { CategoryFilters } from '@/lib/types/filters';
 import FilterSelect from '@/shared/components/ui/filter-select';
 import FilterSearch from '@/shared/components/ui/filter-search';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
+import type { CategoryFilters } from '@/features/categories/types';
 
 interface AdminCategoriesFiltersProps {
   filters: CategoryFilters;

@@ -1,6 +1,8 @@
 import 'server-only';
 
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { buildAdminLoginPath } from '@/shared/auth/constants';
 import {
   SESSION_COOKIE_NAME,
   SESSION_DURATION_SECONDS,
@@ -45,5 +47,12 @@ export async function hasValidSession(): Promise<boolean> {
 export async function requireAdmin(): Promise<void> {
   if (!(await hasValidSession())) {
     throw new UnauthorizedError();
+  }
+}
+
+// admin pages call it when a read fails; any other error is theirs to handle
+export function redirectIfUnauthorized(error: unknown, locale: string): void {
+  if (error instanceof UnauthorizedError) {
+    redirect(buildAdminLoginPath(locale));
   }
 }

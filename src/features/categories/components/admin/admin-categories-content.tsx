@@ -1,12 +1,12 @@
 'use client';
 
-import { Category } from '@/domain/entities/Category';
 import { useAdminCategoryFilters } from '@/features/categories/hooks/use-admin-category-filters';
 import AdminCategoriesFilters from '@/features/categories/components/admin/admin-categories-filters';
 import AdminCategoriesTable from '@/features/categories/components/admin/admin-categories-table';
+import type { CategoryItem } from '@/features/categories/types';
 
 interface AdminCategoriesContentProps {
-  initialCategories: Category[];
+  initialCategories: CategoryItem[];
   dict: any;
   locale: string;
 }

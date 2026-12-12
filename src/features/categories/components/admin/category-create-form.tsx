@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import FormInput from '@/shared/components/ui/form-input';
-import { createCategoryAction } from '@/actions/categoryActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { createCategoryAction } from '@/features/categories/actions';
 
 interface CategoryCreateFormProps {
   dict: any;
