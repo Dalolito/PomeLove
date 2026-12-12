@@ -1,4 +1,4 @@
-import AdminEditCategoryFormComponent from '@/components/admin/forms/AdminEditCategoryFormComponent';
+import CategoryEditForm from '@/features/categories/components/admin/category-edit-form';
 import { getCategoryByIdAction } from '@/actions/categoryActions';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
@@ -36,11 +36,7 @@ export default async function EditCategoryPage({
         </p>
       </div>
 
-      <AdminEditCategoryFormComponent
-        category={category}
-        dict={dict}
-        locale={locale}
-      />
+      <CategoryEditForm category={category} dict={dict} locale={locale} />
     </div>
   );
 }

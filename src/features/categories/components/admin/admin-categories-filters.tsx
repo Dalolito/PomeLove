@@ -6,7 +6,7 @@ import FilterSearch from '@/shared/components/ui/filter-search';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
 
-interface AdminCategoriesFiltersComponentProps {
+interface AdminCategoriesFiltersProps {
   filters: CategoryFilters;
   onFilterChange: (key: keyof CategoryFilters, value: any) => void;
   onSearchChange: (value: string) => void;
@@ -17,7 +17,7 @@ interface AdminCategoriesFiltersComponentProps {
   className?: string;
 }
 
-export default function AdminCategoriesFiltersComponent({
+export default function AdminCategoriesFilters({
   filters,
   onFilterChange,
   onSearchChange,
@@ -26,7 +26,7 @@ export default function AdminCategoriesFiltersComponent({
   dict,
   locale,
   className = '',
-}: AdminCategoriesFiltersComponentProps) {
+}: AdminCategoriesFiltersProps) {
   const sortByOptions = [
     {
       value: 'name',

@@ -1,6 +1,6 @@
 'use client';
 
-import AdminCategoriesTableButtonsComponent from '@/components/admin/table/AdminCategoriesTableButtonsComponent';
+import AdminCategoriesTableButtons from '@/features/categories/components/admin/admin-categories-table-buttons';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { Category } from '@/domain/entities/Category';
 
@@ -11,7 +11,7 @@ interface AdminCategoriesTableRowProps {
   className?: string;
 }
 
-export default function AdminCategoriesTableRowComponent({
+export default function AdminCategoriesTableRow({
   category,
   dict,
   locale,
@@ -53,7 +53,7 @@ export default function AdminCategoriesTableRowComponent({
       </td>
 
       <td className="px-4 py-4 text-center sm:px-6">
-        <AdminCategoriesTableButtonsComponent
+        <AdminCategoriesTableButtons
           categoryId={category.id}
           categoryName={category.name}
           dict={dict}

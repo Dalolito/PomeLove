@@ -5,15 +5,15 @@ import { CategoryFilters, CategoryFilterState } from '@/lib/types/filters';
 import { Category } from '@/domain/entities/Category';
 import { getFilteredCategoriesAction } from '@/actions/categoryActions';
 
-interface UseCategoryFiltersProps {
+interface UseAdminCategoryFiltersProps {
   initialCategories: Category[];
   onFilteredResults?: (categories: Category[]) => void;
 }
 
-export function useCategoryFilters({
+export function useAdminCategoryFilters({
   initialCategories,
   onFilteredResults,
-}: UseCategoryFiltersProps) {
+}: UseAdminCategoryFiltersProps) {
   const [filterState, setFilterState] = useState<CategoryFilterState>({
     filters: { sortBy: 'name', sortOrder: 'asc' },
     isLoading: false,

@@ -1,9 +1,9 @@
 'use client';
 
 import { Category } from '@/domain/entities/Category';
-import { useCategoryFilters } from '@/hooks/useCategoryFilters';
-import AdminCategoriesFiltersComponent from '@/components/admin/categories/AdminCategoriesFiltersComponent';
-import AdminCategoriesTableComponent from '@/components/admin/table/AdminCategoriesTableComponent';
+import { useAdminCategoryFilters } from '@/features/categories/hooks/use-admin-category-filters';
+import AdminCategoriesFilters from '@/features/categories/components/admin/admin-categories-filters';
+import AdminCategoriesTable from '@/features/categories/components/admin/admin-categories-table';
 
 interface AdminCategoriesContentProps {
   initialCategories: Category[];
@@ -24,13 +24,13 @@ export default function AdminCategoriesContent({
     updateFilter,
     updateSearch,
     clearFilters,
-  } = useCategoryFilters({
+  } = useAdminCategoryFilters({
     initialCategories,
   });
 
   return (
     <div className="space-y-6">
-      <AdminCategoriesFiltersComponent
+      <AdminCategoriesFilters
         filters={filters}
         onFilterChange={updateFilter}
         onSearchChange={updateSearch}
@@ -40,7 +40,7 @@ export default function AdminCategoriesContent({
         locale={locale}
       />
 
-      <AdminCategoriesTableComponent
+      <AdminCategoriesTable
         categories={filteredCategories}
         dict={dict}
         locale={locale}

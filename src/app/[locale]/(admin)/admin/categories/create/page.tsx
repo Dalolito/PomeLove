@@ -1,4 +1,4 @@
-import AdminCategoryFormComponent from '@/components/admin/forms/AdminCategoryFormComponent';
+import CategoryCreateForm from '@/features/categories/components/admin/category-create-form';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface CreateCategoryPageProps {
@@ -24,7 +24,7 @@ export default async function CreateCategoryPage({
         </p>
       </div>
 
-      <AdminCategoryFormComponent dict={dict} locale={locale} />
+      <CategoryCreateForm dict={dict} locale={locale} />
     </div>
   );
 }

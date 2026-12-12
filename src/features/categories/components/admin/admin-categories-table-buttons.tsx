@@ -18,7 +18,7 @@ interface AdminCategoriesTableButtonsProps {
   className?: string;
 }
 
-export default function AdminCategoriesTableButtonsComponent({
+export default function AdminCategoriesTableButtons({
   categoryId,
   categoryName,
   dict,

@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
-import AdminCategoriesContent from '@/components/admin/categories/AdminCategoriesContent';
+import AdminCategoriesContent from '@/features/categories/components/admin/admin-categories-content';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface AdminCategoriesPageProps {
