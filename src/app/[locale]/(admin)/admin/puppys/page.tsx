@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { getAllPuppiesAction } from '@/actions/puppyActions';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
-import AdminPuppiesContent from '@/components/admin/puppies/AdminPuppiesContent';
+import AdminPuppiesContent from '@/features/puppies/components/admin/admin-puppies-content';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface AdminPuppiesPageProps {

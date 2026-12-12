@@ -1,6 +1,6 @@
 'use client';
 
-import AdminPuppiesTableButtonsComponent from '@/components/admin/table/AdminPuppiesTableButtonsComponent';
+import AdminPuppiesTableButtons from '@/features/puppies/components/admin/admin-puppies-table-buttons';
 import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { Puppy } from '@/domain/entities/Puppy';
@@ -13,7 +13,7 @@ interface AdminPuppiesTableRowProps {
   className?: string;
 }
 
-export default function AdminPuppiesTableRowComponent({
+export default function AdminPuppiesTableRow({
   puppy,
   dict,
   locale,
@@ -118,7 +118,7 @@ export default function AdminPuppiesTableRowComponent({
       </td>
 
       <td className="px-2 py-3 sm:px-4">
-        <AdminPuppiesTableButtonsComponent
+        <AdminPuppiesTableButtons
           puppyId={puppy.id!}
           puppyName={puppy.name}
           dict={dict}

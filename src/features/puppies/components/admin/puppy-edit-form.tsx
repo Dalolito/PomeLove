@@ -4,14 +4,14 @@ import { useState, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { MediaFile } from '@/shared/media/types';
 import { Puppy } from '@/domain/entities/Puppy';
-import AdminFormBasicInfoComponent from '@/components/admin/forms/AdminFormBasicInfoComponent';
-import AdminFormParentsComponent from '@/components/admin/forms/AdminFormParentsComponent';
+import PuppyFormBasicInfo from '@/features/puppies/components/admin/puppy-form-basic-info';
+import PuppyFormParents from '@/features/puppies/components/admin/puppy-form-parents';
 import MediaUpload from '@/shared/media/components/media-upload';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import { updatePuppyAction } from '@/actions/puppyActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
-interface AdminEditFormComponentProps {
+interface PuppyEditFormProps {
   puppy: Puppy;
   dict: any;
   categories: { id: number; name: string }[];
@@ -19,13 +19,13 @@ interface AdminEditFormComponentProps {
   className?: string;
 }
 
-export default function AdminEditFormComponent({
+export default function PuppyEditForm({
   puppy,
   dict,
   categories,
   locale,
   className = '',
-}: AdminEditFormComponentProps) {
+}: PuppyEditFormProps) {
   const router = useRouter();
   const showActionError = useAdminActionError(dict);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -199,7 +199,7 @@ export default function AdminEditFormComponent({
           </div>
         )}
 
-        <AdminFormBasicInfoComponent
+        <PuppyFormBasicInfo
           data={{
             name: formData.name,
             description_es: formData.description_es,
@@ -214,7 +214,7 @@ export default function AdminEditFormComponent({
           onChange={handleBasicInfoChange}
         />
 
-        <AdminFormParentsComponent
+        <PuppyFormParents
           data={{
             fatherImage: formData.fatherImage,
             motherImage: formData.motherImage,

@@ -7,19 +7,19 @@ interface ParentsData {
   motherImage: MediaFile | null;
 }
 
-interface AdminFormParentsComponentProps {
+interface PuppyFormParentsProps {
   data: ParentsData;
   dict: Dictionary;
   onChange: (field: keyof ParentsData, value: MediaFile | null) => void;
   className?: string;
 }
 
-export default function AdminFormParentsComponent({
+export default function PuppyFormParents({
   data,
   dict,
   onChange,
   className = '',
-}: AdminFormParentsComponentProps) {
+}: PuppyFormParentsProps) {
   return (
     <div
       className={`rounded-lg border border-gray-200 bg-white p-6 shadow-sm ${className}`}

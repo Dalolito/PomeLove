@@ -15,7 +15,7 @@ interface FormData {
   categoryId: number | '';
 }
 
-interface AdminFormBasicInfoComponentProps {
+interface PuppyFormBasicInfoProps {
   data: FormData;
   categories: { id: number; name: string }[];
   dict: Dictionary;
@@ -23,13 +23,13 @@ interface AdminFormBasicInfoComponentProps {
   className?: string;
 }
 
-export default function AdminFormBasicInfoComponent({
+export default function PuppyFormBasicInfo({
   data,
   categories,
   dict,
   onChange,
   className = '',
-}: AdminFormBasicInfoComponentProps) {
+}: PuppyFormBasicInfoProps) {
   const genderOptions = [
     { value: 'male', label: dict.admin.forms.gender.male },
     { value: 'female', label: dict.admin.forms.gender.female },

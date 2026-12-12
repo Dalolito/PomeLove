@@ -3,26 +3,26 @@
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { MediaFile } from '@/shared/media/types';
-import AdminFormBasicInfoComponent from '@/components/admin/forms/AdminFormBasicInfoComponent';
-import AdminFormParentsComponent from '@/components/admin/forms/AdminFormParentsComponent';
+import PuppyFormBasicInfo from '@/features/puppies/components/admin/puppy-form-basic-info';
+import PuppyFormParents from '@/features/puppies/components/admin/puppy-form-parents';
 import MediaUpload from '@/shared/media/components/media-upload';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import { createPuppyAction } from '@/actions/puppyActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
 
-interface AdminFormComponentProps {
+interface PuppyCreateFormProps {
   dict: any;
   categories: { id: number; name: string }[];
   locale: string;
   className?: string;
 }
 
-export default function AdminFormComponent({
+export default function PuppyCreateForm({
   dict,
   categories,
   locale,
   className = '',
-}: AdminFormComponentProps) {
+}: PuppyCreateFormProps) {
   const router = useRouter();
   const showActionError = useAdminActionError(dict);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -149,7 +149,7 @@ export default function AdminFormComponent({
           </div>
         )}
 
-        <AdminFormBasicInfoComponent
+        <PuppyFormBasicInfo
           data={{
             name: formData.name,
             description_es: formData.description_es,
@@ -172,7 +172,7 @@ export default function AdminFormComponent({
           />
         </div>
 
-        <AdminFormParentsComponent
+        <PuppyFormParents
           data={{
             fatherImage: formData.fatherImage,
             motherImage: formData.motherImage,

@@ -16,7 +16,7 @@ interface AdminPuppiesTableButtonsProps {
   className?: string;
 }
 
-export default function AdminPuppiesTableButtonsComponent({
+export default function AdminPuppiesTableButtons({
   puppyId,
   puppyName,
   dict,

@@ -1,4 +1,4 @@
-import AdminEditFormComponent from '@/components/admin/forms/AdminEditFormComponent';
+import PuppyEditForm from '@/features/puppies/components/admin/puppy-edit-form';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
 import { getPuppyByIdAction } from '@/actions/puppyActions';
 import { notFound } from 'next/navigation';
@@ -39,7 +39,7 @@ export default async function EditPuppyPage({ params }: EditPuppyPageProps) {
         </p>
       </div>
 
-      <AdminEditFormComponent
+      <PuppyEditForm
         puppy={puppy}
         dict={dict}
         categories={categories || []}

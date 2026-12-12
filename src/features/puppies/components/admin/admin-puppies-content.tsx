@@ -2,9 +2,9 @@
 
 import { Puppy } from '@/domain/entities/Puppy';
 import { Category } from '@/domain/entities/Category';
-import { usePuppyFilters } from '@/hooks/usePuppyFilters';
-import AdminPuppiesFiltersComponent from '@/components/admin/puppies/AdminPuppiesFiltersComponent';
-import AdminPuppiesTableComponent from '@/components/admin/table/AdminPuppiesTableComponent';
+import { useAdminPuppyFilters } from '@/features/puppies/hooks/use-admin-puppy-filters';
+import AdminPuppiesFilters from '@/features/puppies/components/admin/admin-puppies-filters';
+import AdminPuppiesTable from '@/features/puppies/components/admin/admin-puppies-table';
 
 interface AdminPuppiesContentProps {
   initialPuppies: Puppy[];
@@ -27,13 +27,13 @@ export default function AdminPuppiesContent({
     updateFilter,
     updateSearch,
     clearFilters,
-  } = usePuppyFilters({
+  } = useAdminPuppyFilters({
     initialPuppies,
   });
 
   return (
     <div className="space-y-6">
-      <AdminPuppiesFiltersComponent
+      <AdminPuppiesFilters
         categories={categories}
         filters={filters}
         onFilterChange={updateFilter}
@@ -43,7 +43,7 @@ export default function AdminPuppiesContent({
         dict={dict}
       />
 
-      <AdminPuppiesTableComponent
+      <AdminPuppiesTable
         puppies={filteredPuppies}
         dict={dict}
         locale={locale}

@@ -7,7 +7,7 @@ import FilterSearch from '@/shared/components/ui/filter-search';
 import SecondaryButton from '@/shared/components/ui/secondary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
 
-interface AdminPuppiesFiltersComponentProps {
+interface AdminPuppiesFiltersProps {
   categories: Category[];
   filters: PuppyFilters;
   onFilterChange: (key: keyof PuppyFilters, value: any) => void;
@@ -18,7 +18,7 @@ interface AdminPuppiesFiltersComponentProps {
   className?: string;
 }
 
-export default function AdminPuppiesFiltersComponent({
+export default function AdminPuppiesFilters({
   categories,
   filters,
   onFilterChange,
@@ -27,7 +27,7 @@ export default function AdminPuppiesFiltersComponent({
   hasActiveFilters,
   dict,
   className = '',
-}: AdminPuppiesFiltersComponentProps) {
+}: AdminPuppiesFiltersProps) {
   const categoryOptions = [
     { value: '', label: dict.admin.filters?.allCategories || 'All categories' },
     ...categories.map(category => ({

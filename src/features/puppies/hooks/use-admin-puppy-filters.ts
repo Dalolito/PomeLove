@@ -6,15 +6,15 @@ import { PuppyFilters } from '@/features/puppies/types';
 import { Puppy } from '@/domain/entities/Puppy';
 import { getFilteredPuppiesAction } from '@/actions/puppyActions';
 
-interface UsePuppyFiltersProps {
+interface UseAdminPuppyFiltersProps {
   initialPuppies: Puppy[];
   onFilteredResults?: (puppies: Puppy[]) => void;
 }
 
-export function usePuppyFilters({
+export function useAdminPuppyFilters({
   initialPuppies,
   onFilteredResults,
-}: UsePuppyFiltersProps) {
+}: UseAdminPuppyFiltersProps) {
   // Filter state management
   const [filterState, setFilterState] = useState<FilterState>({
     filters: {},

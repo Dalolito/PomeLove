@@ -1,4 +1,4 @@
-import AdminFormComponent from '@/components/admin/forms/AdminFormComponent';
+import PuppyCreateForm from '@/features/puppies/components/admin/puppy-create-form';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
@@ -28,7 +28,7 @@ export default async function CreatePuppyPage({
       </div>
 
       {/* Form Section */}
-      <AdminFormComponent
+      <PuppyCreateForm
         dict={dict}
         categories={categories || []}
         locale={locale}
