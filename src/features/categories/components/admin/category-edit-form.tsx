@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
 import FormInput from '@/shared/components/ui/form-input';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { getActionErrorMessage } from '@/shared/utils/action-result';
 import { updateCategoryAction } from '@/features/categories/actions';
 import type { CategoryItem } from '@/features/categories/types';
 
@@ -63,18 +64,13 @@ export default function CategoryEditForm({
         minPriceUSD: parseFloat(formData.minPriceUSD),
       });
 
-      if (result.success) {
+      if (result.ok) {
         router.push(`/${locale}/admin/categories`);
       } else {
-        setError(
-          showActionError(
-            result.error,
-            dict.admin.categories.errors.updateFailed
-          )
-        );
+        setError(showActionError(result.code));
       }
     } catch {
-      setError(dict.admin.categories.errors.updateFailed);
+      setError(getActionErrorMessage('update_category_failed', dict));
     } finally {
       setIsSubmitting(false);
     }

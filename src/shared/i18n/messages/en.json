@@ -172,10 +172,6 @@
         "edit": "Edit",
         "delete": "Delete"
       },
-      "errors": {
-        "createFailed": "Error creating category",
-        "updateFailed": "Error updating category"
-      },
       "deleteConfirmation": {
         "title": "Confirm Category Deletion",
         "message": "Are you sure you want to delete the category",

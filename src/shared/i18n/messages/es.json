@@ -172,10 +172,6 @@
         "edit": "Editar",
         "delete": "Eliminar"
       },
-      "errors": {
-        "createFailed": "Error al crear la categoría",
-        "updateFailed": "Error al actualizar la categoría"
-      },
       "deleteConfirmation": {
         "title": "Confirmar Eliminación de Categoría",
         "message": "¿Estás seguro de que quieres eliminar la categoría",

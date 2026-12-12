@@ -93,7 +93,7 @@ describe('filterAdminCategoriesAction', () => {
 
     const result = await filterAdminCategoriesAction({ search: 'Pom' });
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expect(listAdminCategoriesMock).not.toHaveBeenCalled();
   });
 
@@ -105,7 +105,7 @@ describe('filterAdminCategoriesAction', () => {
   ])('rejects %s without reading', async (_, filters) => {
     const result = await filterAdminCategoriesAction(filters);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expect(listAdminCategoriesMock).not.toHaveBeenCalled();
   });
 
@@ -119,7 +119,7 @@ describe('filterAdminCategoriesAction', () => {
       extra: 'dropped',
     });
 
-    expect(result).toEqual({ success: true, categories: [CATEGORY] });
+    expect(result).toEqual({ ok: true, data: [CATEGORY] });
     expect(listAdminCategoriesMock).toHaveBeenCalledWith({
       search: 'Pom',
       sortBy: 'minPriceCOP',
@@ -133,8 +133,8 @@ describe('filterAdminCategoriesAction', () => {
     const result = await filterAdminCategoriesAction({});
 
     expect(result).toEqual({
-      success: false,
-      error: 'GET_FILTERED_CATEGORIES_FAILED',
+      ok: false,
+      code: 'filter_categories_failed',
     });
   });
 });
@@ -145,7 +145,7 @@ describe('countCategoryPuppiesAction', () => {
 
     const result = await countCategoryPuppiesAction(3);
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expect(countCategoryPuppiesMock).not.toHaveBeenCalled();
   });
 
@@ -156,7 +156,7 @@ describe('countCategoryPuppiesAction', () => {
   ])('rejects %s as id without reading', async (_, id) => {
     const result = await countCategoryPuppiesAction(id);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expect(countCategoryPuppiesMock).not.toHaveBeenCalled();
   });
 
@@ -165,7 +165,7 @@ describe('countCategoryPuppiesAction', () => {
 
     const result = await countCategoryPuppiesAction(3);
 
-    expect(result).toEqual({ success: true, puppiesCount: 4 });
+    expect(result).toEqual({ ok: true, data: 4 });
     expect(countCategoryPuppiesMock).toHaveBeenCalledWith(3);
   });
 
@@ -175,8 +175,8 @@ describe('countCategoryPuppiesAction', () => {
     const result = await countCategoryPuppiesAction(3);
 
     expect(result).toEqual({
-      success: false,
-      error: 'GET_CATEGORY_WITH_PUPPIES_FAILED',
+      ok: false,
+      code: 'count_category_puppies_failed',
     });
   });
 });
@@ -187,7 +187,7 @@ describe('createCategoryAction', () => {
 
     const result = await createCategoryAction(INPUT);
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expectNoWrites();
   });
 
@@ -198,7 +198,7 @@ describe('createCategoryAction', () => {
   ])('rejects %s without writing', async (_, input) => {
     const result = await createCategoryAction(input);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expectNoWrites();
   });
 
@@ -210,7 +210,7 @@ describe('createCategoryAction', () => {
       extra: 'dropped',
     } as typeof INPUT);
 
-    expect(result).toEqual({ success: true, data: { id: 9 } });
+    expect(result).toEqual({ ok: true, data: { id: 9 } });
     expect(createCategory).toHaveBeenCalledWith({
       data: INPUT,
       select: { id: true },
@@ -226,7 +226,7 @@ describe('createCategoryAction', () => {
 
     const result = await createCategoryAction(INPUT);
 
-    expect(result).toEqual({ success: false, error: 'CREATE_CATEGORY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'create_category_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 });
@@ -237,7 +237,7 @@ describe('updateCategoryAction', () => {
 
     const result = await updateCategoryAction(3, INPUT);
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expectNoWrites();
   });
 
@@ -248,14 +248,14 @@ describe('updateCategoryAction', () => {
   ])('rejects %s without writing', async (_, id, input) => {
     const result = await updateCategoryAction(id, input);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expectNoWrites();
   });
 
   it('saves only the fields it received', async () => {
     const result = await updateCategoryAction(3, { minPriceUSD: 1500 });
 
-    expect(result).toEqual({ success: true, data: { id: 3 } });
+    expect(result).toEqual({ ok: true, data: { id: 3 } });
     expect(updateCategory).toHaveBeenCalledWith({
       where: { id: 3 },
       data: { minPriceUSD: 1500 },
@@ -272,7 +272,7 @@ describe('updateCategoryAction', () => {
 
     const result = await updateCategoryAction(3, INPUT);
 
-    expect(result).toEqual({ success: false, error: 'UPDATE_CATEGORY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'update_category_failed' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 });
@@ -292,7 +292,7 @@ describe('deleteCategoryAction', () => {
   it('deletes the media of its puppies after the delete', async () => {
     const result = await deleteCategoryAction(3);
 
-    expect(result).toEqual({ success: true });
+    expect(result).toEqual({ ok: true, data: null });
     expect(findPuppies).toHaveBeenCalledWith(
       expect.objectContaining({ where: { categoryId: 3 } })
     );
@@ -325,7 +325,7 @@ describe('deleteCategoryAction', () => {
 
     const result = await deleteCategoryAction(3);
 
-    expect(result).toEqual({ success: false, error: 'DELETE_CATEGORY_FAILED' });
+    expect(result).toEqual({ ok: false, code: 'delete_category_failed' });
     expect(deleteMediaByUrlsMock).not.toHaveBeenCalled();
   });
 
@@ -334,14 +334,14 @@ describe('deleteCategoryAction', () => {
 
     const result = await deleteCategoryAction(3);
 
-    expect(result).toEqual({ success: false, error: 'unauthorized' });
+    expect(result).toEqual({ ok: false, code: 'unauthorized' });
     expectNoWrites();
   });
 
   it('neither reads nor deletes for an invalid id', async () => {
     const result = await deleteCategoryAction(-1);
 
-    expect(result).toEqual({ success: false, error: 'validation_failed' });
+    expect(result).toEqual({ ok: false, code: 'validation_failed' });
     expectNoWrites();
   });
 });
