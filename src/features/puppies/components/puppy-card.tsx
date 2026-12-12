@@ -10,7 +10,9 @@ import {
   openWhatsAppContact,
   getLocalizedDescription,
 } from '@/features/puppies/utils';
-import PuppyCardImage from '@/features/puppies/components/puppy-card-image';
+import PuppyCardImage, {
+  type ImageLoadPriority,
+} from '@/features/puppies/components/puppy-card-image';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { trackLead } from '@/shared/analytics/tracking';
 
@@ -18,7 +20,7 @@ interface PuppyCardProps {
   puppy: PuppyCardData;
   dict: Dictionary;
   locale: string;
-  priority?: boolean;
+  imageLoadPriority?: ImageLoadPriority;
   className?: string;
 }
 
@@ -26,7 +28,7 @@ export default function PuppyCard({
   puppy,
   dict,
   locale,
-  priority = false,
+  imageLoadPriority = 'lazy',
   className = '',
 }: PuppyCardProps) {
   const mainImage = puppy.mainImageUrl ?? PLACEHOLDER_IMAGE;
@@ -84,7 +86,7 @@ export default function PuppyCard({
         <PuppyCardImage
           src={mainImage}
           alt={`${puppy.name} - ${puppy.category?.name || dict.utils.fallbacks.pet}`}
-          priority={priority}
+          loadPriority={imageLoadPriority}
         />
 
         {puppy.available ? (
