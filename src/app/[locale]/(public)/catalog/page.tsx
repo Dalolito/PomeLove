@@ -5,7 +5,9 @@ import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { listCachedCategories } from '@/features/categories/queries';
 import CatalogContent from '@/features/puppies/components/catalog-content';
 import { listCachedPuppies } from '@/features/puppies/queries';
-import { buildPageMetadata } from '@/features/seo/metadata';
+import JsonLd from '@/features/seo/components/json-ld';
+import { buildPageMetadata, buildPageUrl } from '@/features/seo/metadata';
+import { buildBreadcrumbSchema } from '@/features/seo/structured-data';
 
 interface CatalogPageProps {
   params: Promise<{ locale: string }>;
@@ -44,8 +46,18 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
     }),
   ]);
 
+  const pageLocale = toLocale(locale);
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: dict.navigation.home, url: buildPageUrl(pageLocale, '') },
+    {
+      name: dict.navigation.catalog,
+      url: buildPageUrl(pageLocale, '/catalog'),
+    },
+  ]);
+
   return (
     <div className="min-h-screen bg-gray-50">
+      <JsonLd data={breadcrumb} />
       <Suspense
         fallback={
           <div className="flex items-center justify-center p-8">
