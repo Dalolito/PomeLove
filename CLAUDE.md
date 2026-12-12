@@ -101,12 +101,15 @@ Inside a feature, create only what is needed:
 
 ```
 features/puppies/
+  __tests__/    tests of the folder, one file per module: actions.test.ts, queries.test.ts…
   components/   one component per file
   queries.ts    server-only reads (import 'server-only'), use Prisma
   actions.ts    'use server' writes
   schemas.ts    zod input validation
   types.ts  constants.ts  utils.ts
 ```
+
+Every file name is kebab-case (`rate-limit.ts`, `puppy-card.tsx`).
 
 Use-case classes and repository interfaces are **not** recreated in the new structure. Plain functions in `queries.ts` and `actions.ts` replace them (KISS).
 
