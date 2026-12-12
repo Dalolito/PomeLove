@@ -50,12 +50,14 @@ src/
   features/
     admin-auth/
     seo/
-    puppies/     public side: catalog, detail and home list (components, use-catalog-filters hook),
-                 queries.ts (DTOs), filterPuppiesAction (the only public read action), schemas, types, utils
+    puppies/     catalog, detail, home list and the puppies admin (components, components/admin,
+                 use-catalog-filters and use-admin-puppy-filters hooks), queries.ts (DTOs; admin reads call
+                 requireAdmin), actions.ts (filterPuppiesAction is the only public action; admin writes and
+                 filterAdminPuppiesAction), schemas, types, utils
     categories/  schemas.ts
   shared/
     analytics/   tracking module, scripts and page view tracker
-    auth/        session (server-only), session token (edge-safe) and constants
+    auth/        session (server-only), session token (edge-safe) and constants (admin login path)
     config/      site.ts (public constants) and env.ts (server-only, the only reader of process.env)
     db/          Prisma client (server-only)
     i18n/        locales, getDictionary (the only loader), Dictionary type, messages/es.json and en.json
@@ -68,7 +70,7 @@ src/
 ```
 
 Still layer based, removed feature by feature: `actions/`, `application/useCases/`, `domain/`, `infrastructure/`, `components/`, `hooks/`, `lib/`.
-The puppies admin (`components/admin/`, `usePuppyFilters`, the puppy actions, use cases and repository) still uses them until it moves to `features/puppies`.
+Only categories (admin and public reads) and about still use them; puppies no longer does.
 
 ### Target: feature based
 
