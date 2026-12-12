@@ -17,6 +17,8 @@ import {
 import { CategoryFilters } from '@/lib/types/filters';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin, UnauthorizedError } from '@/shared/auth/session';
+import { prisma } from '@/shared/db/client';
+import { deleteMediaByUrls } from '@/shared/media/cloudinary';
 import { logValidationIssues } from '@/shared/validation/logValidationIssues';
 import {
   categoryIdSchema,
@@ -135,7 +137,11 @@ export async function deleteCategoryAction(id: number) {
       return { success: false, error: 'validation_failed' };
     }
 
+    // its puppies are deleted in cascade, so read their urls first
+    const mediaUrls = await findCategoryMediaUrls(parsedId.data);
     await deleteCategoryUseCase.execute({ id: parsedId.data.toString() });
+    // only after the delete: a failed delete never touches Cloudinary
+    await deleteMediaByUrls(mediaUrls);
 
     revalidatePath('/[locale]/admin/categories', 'page');
 
@@ -147,4 +153,24 @@ export async function deleteCategoryAction(id: number) {
     console.error('Error deleting category:', error);
     return { success: false, error: 'DELETE_CATEGORY_FAILED' };
   }
+}
+
+// not exported, so it is not a server action endpoint
+async function findCategoryMediaUrls(categoryId: number): Promise<string[]> {
+  const puppies = await prisma.puppy.findMany({
+    where: { categoryId },
+    select: {
+      fatherImage: true,
+      motherImage: true,
+      media: { select: { mediaUrl: true } },
+    },
+  });
+
+  return puppies
+    .flatMap(puppy => [
+      ...puppy.media.map(file => file.mediaUrl),
+      puppy.fatherImage,
+      puppy.motherImage,
+    ])
+    .filter((url): url is string => url !== null);
 }
