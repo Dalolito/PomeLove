@@ -1,8 +1,13 @@
 import { Suspense } from 'react';
-import { getAllPuppiesAction } from '@/actions/puppyActions';
+import { redirect } from 'next/navigation';
 import { getAllCategoriesAction } from '@/actions/categoryActions';
-import AdminPuppiesContent from '@/components/admin/puppies/AdminPuppiesContent';
+import { buildAdminLoginPath } from '@/shared/auth/constants';
+import { UnauthorizedError } from '@/shared/auth/session';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import AdminPuppiesContent from '@/features/puppies/components/admin/admin-puppies-content';
+import { listAdminPuppies } from '@/features/puppies/queries';
+import type { AdminPuppyRow } from '@/features/puppies/types';
+import { toCategoryOptions } from '@/features/puppies/utils';
 
 interface AdminPuppiesPageProps {
   params: Promise<{ locale: string }>;
@@ -14,10 +19,11 @@ export default async function AdminPuppiesPage({
   const { locale } = await params;
   const dict = await getDictionary(locale);
 
-  const [puppiesResult, categoriesResult] = await Promise.all([
-    getAllPuppiesAction(),
+  const [puppies, categoriesResult] = await Promise.all([
+    findAdminPuppies(locale),
     getAllCategoriesAction(),
   ]);
+  const categories = toCategoryOptions(categoriesResult.data || []);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -32,12 +38,23 @@ export default async function AdminPuppiesPage({
         }
       >
         <AdminPuppiesContent
-          initialPuppies={puppiesResult.puppies || []}
-          categories={categoriesResult.data || []}
+          initialPuppies={puppies}
+          categories={categories}
           dict={dict}
           locale={locale}
         />
       </Suspense>
     </div>
   );
+}
+
+// without a session go to the login; on a read error keep the empty table
+async function findAdminPuppies(locale: string): Promise<AdminPuppyRow[]> {
+  return listAdminPuppies({}).catch(error => {
+    if (error instanceof UnauthorizedError) {
+      redirect(buildAdminLoginPath(locale));
+    }
+    console.error('Error loading admin puppies:', error);
+    return [];
+  });
 }

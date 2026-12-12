@@ -1,32 +1,37 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { MediaFile } from '@/shared/media/types';
-import AdminFormBasicInfoComponent from '@/components/admin/forms/AdminFormBasicInfoComponent';
-import AdminFormParentsComponent from '@/components/admin/forms/AdminFormParentsComponent';
+import PuppyFormBasicInfo from '@/features/puppies/components/admin/puppy-form-basic-info';
+import PuppyFormParents from '@/features/puppies/components/admin/puppy-form-parents';
 import MediaUpload from '@/shared/media/components/media-upload';
 import FormActionButtons from '@/shared/components/admin/form-action-buttons';
-import { createPuppyAction } from '@/actions/puppyActions';
 import { useAdminActionError } from '@/shared/hooks/use-admin-action-error';
+import { updatePuppyAction } from '@/features/puppies/actions';
+import type { CategoryOption, PuppyFormValues } from '@/features/puppies/types';
 
-interface AdminFormComponentProps {
+interface PuppyEditFormProps {
+  puppy: PuppyFormValues;
   dict: any;
-  categories: { id: number; name: string }[];
+  categories: CategoryOption[];
   locale: string;
   className?: string;
 }
 
-export default function AdminFormComponent({
+export default function PuppyEditForm({
+  puppy,
   dict,
   categories,
   locale,
   className = '',
-}: AdminFormComponentProps) {
+}: PuppyEditFormProps) {
   const router = useRouter();
   const showActionError = useAdminActionError(dict);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string>('');
+  const [isInitialized, setIsInitialized] = useState(false);
+
   const [formData, setFormData] = useState<{
     name: string;
     description_es: string;
@@ -38,6 +43,7 @@ export default function AdminFormComponent({
     media: MediaFile[];
     fatherImage: MediaFile | null;
     motherImage: MediaFile | null;
+    available: boolean;
   }>({
     name: '',
     description_es: '',
@@ -49,7 +55,50 @@ export default function AdminFormComponent({
     media: [],
     fatherImage: null,
     motherImage: null,
+    available: true,
   });
+
+  useEffect(() => {
+    if (puppy && !isInitialized) {
+      const fatherImageFile: MediaFile | null = puppy.fatherImage
+        ? {
+            id: 'father-image',
+            url: puppy.fatherImage,
+            type: 'image',
+            name: 'Father Image',
+            size: 0,
+            isUploaded: true,
+          }
+        : null;
+
+      const motherImageFile: MediaFile | null = puppy.motherImage
+        ? {
+            id: 'mother-image',
+            url: puppy.motherImage,
+            type: 'image',
+            name: 'Mother Image',
+            size: 0,
+            isUploaded: true,
+          }
+        : null;
+
+      setFormData({
+        name: puppy.name,
+        description_es: puppy.description_es,
+        description_en: puppy.description_en,
+        ageYears: puppy.ageYears,
+        ageMonths: puppy.ageMonths,
+        gender: puppy.gender,
+        categoryId: puppy.categoryId,
+        media: puppy.media || [],
+        fatherImage: fatherImageFile,
+        motherImage: motherImageFile,
+        available: puppy.available,
+      });
+
+      setIsInitialized(true);
+    }
+  }, [puppy, isInitialized]);
 
   const handleBasicInfoChange = (
     field:
@@ -91,7 +140,7 @@ export default function AdminFormComponent({
     setError('');
 
     try {
-      const result = await createPuppyAction({
+      const result = await updatePuppyAction(puppy.id, {
         name: formData.name,
         description_es: formData.description_es,
         description_en: formData.description_en,
@@ -103,17 +152,18 @@ export default function AdminFormComponent({
         media: formData.media,
         fatherImage: formData.fatherImage?.url || null,
         motherImage: formData.motherImage?.url || null,
+        available: formData.available,
       });
 
       if (result.success) {
         router.push(`/${locale}/admin/puppys`);
       } else {
         setError(
-          showActionError(result.error, dict.admin.forms.errors.createFailed)
+          showActionError(result.error, dict.admin.forms.errors.updateFailed)
         );
       }
     } catch {
-      setError(dict.admin.forms.errors.createFailed);
+      setError(dict.admin.forms.errors.updateFailed);
     } finally {
       setIsSubmitting(false);
     }
@@ -149,7 +199,7 @@ export default function AdminFormComponent({
           </div>
         )}
 
-        <AdminFormBasicInfoComponent
+        <PuppyFormBasicInfo
           data={{
             name: formData.name,
             description_es: formData.description_es,
@@ -164,15 +214,7 @@ export default function AdminFormComponent({
           onChange={handleBasicInfoChange}
         />
 
-        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-          <MediaUpload
-            dict={dict}
-            maxFiles={10}
-            onMediaChange={handleMediaChange}
-          />
-        </div>
-
-        <AdminFormParentsComponent
+        <PuppyFormParents
           data={{
             fatherImage: formData.fatherImage,
             motherImage: formData.motherImage,
@@ -180,6 +222,35 @@ export default function AdminFormComponent({
           dict={dict}
           onChange={handleParentsChange}
         />
+
+        <MediaUpload
+          dict={dict}
+          maxFiles={10}
+          initialFiles={formData.media}
+          onMediaChange={handleMediaChange}
+        />
+
+        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+          <h3 className="mb-4 text-lg font-semibold text-gray-800">
+            {dict.admin.forms.fields?.availability || 'Availability'}
+          </h3>
+          <label className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              checked={formData.available}
+              onChange={e =>
+                setFormData(prev => ({
+                  ...prev,
+                  available: e.target.checked,
+                }))
+              }
+              className="h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
+            />
+            <span className="text-sm font-medium text-gray-700">
+              {dict.admin.table.status.available}
+            </span>
+          </label>
+        </div>
 
         <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
           <FormActionButtons

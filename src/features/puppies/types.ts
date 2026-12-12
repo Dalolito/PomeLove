@@ -1,3 +1,7 @@
+import type { z } from 'zod';
+import type { MediaFile } from '@/shared/media/types';
+import type { buildPuppySchemas } from '@/features/puppies/schemas';
+
 export type Gender = 'male' | 'female';
 
 export type PuppyFilters = {
@@ -57,4 +61,52 @@ export type PuppyDetailData = PuppySummary & {
   media: PuppyMedia[];
   fatherImage: string | null;
   motherImage: string | null;
+};
+
+// the category shape the admin forms and filters need
+export type CategoryOption = {
+  id: number;
+  name: string;
+};
+
+export type AdminPuppyRow = Pick<
+  PuppySummary,
+  | 'id'
+  | 'name'
+  | 'gender'
+  | 'ageYears'
+  | 'ageMonths'
+  | 'available'
+  | 'description_es'
+  | 'description_en'
+> & {
+  category: { name: string };
+  mainImageUrl: string | null;
+};
+
+// media keeps the MediaFile shape the upload component and the update schema expect
+export type PuppyFormValues = {
+  id: string;
+  name: string;
+  description_es: string;
+  description_en: string;
+  ageYears: number;
+  ageMonths: number;
+  gender: Gender;
+  categoryId: number;
+  media: MediaFile[];
+  fatherImage: string | null;
+  motherImage: string | null;
+  available: boolean;
+};
+
+type PuppySchemas = ReturnType<typeof buildPuppySchemas>;
+
+export type CreatePuppyData = z.infer<PuppySchemas['createPuppySchema']>;
+
+export type UpdatePuppyData = z.infer<PuppySchemas['updatePuppySchema']>;
+
+// what the forms send: media may still be uploading until the action filters it
+export type PuppyFormSubmission = Omit<CreatePuppyData, 'media'> & {
+  media: MediaFile[];
 };

@@ -4,6 +4,7 @@ import { Dictionary } from '@/shared/i18n/dictionary';
 import FormInput from '@/shared/components/ui/form-input';
 import FormSelect from '@/shared/components/ui/form-select';
 import FormTextarea from '@/shared/components/ui/form-textarea';
+import type { CategoryOption } from '@/features/puppies/types';
 
 interface FormData {
   name: string;
@@ -15,21 +16,21 @@ interface FormData {
   categoryId: number | '';
 }
 
-interface AdminFormBasicInfoComponentProps {
+interface PuppyFormBasicInfoProps {
   data: FormData;
-  categories: { id: number; name: string }[];
+  categories: CategoryOption[];
   dict: Dictionary;
   onChange: (field: keyof FormData, value: string | number) => void;
   className?: string;
 }
 
-export default function AdminFormBasicInfoComponent({
+export default function PuppyFormBasicInfo({
   data,
   categories,
   dict,
   onChange,
   className = '',
-}: AdminFormBasicInfoComponentProps) {
+}: PuppyFormBasicInfoProps) {
   const genderOptions = [
     { value: 'male', label: dict.admin.forms.gender.male },
     { value: 'female', label: dict.admin.forms.gender.female },

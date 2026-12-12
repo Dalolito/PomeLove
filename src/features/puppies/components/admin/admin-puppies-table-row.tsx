@@ -1,19 +1,20 @@
 'use client';
 
-import AdminPuppiesTableButtonsComponent from '@/components/admin/table/AdminPuppiesTableButtonsComponent';
+import AdminPuppiesTableButtons from '@/features/puppies/components/admin/admin-puppies-table-buttons';
 import MediaImage from '@/shared/media/components/media-image';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { Puppy } from '@/domain/entities/Puppy';
+import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
+import type { AdminPuppyRow } from '@/features/puppies/types';
 import { formatAge, getLocalizedDescription } from '@/features/puppies/utils';
 
 interface AdminPuppiesTableRowProps {
-  puppy: Puppy;
+  puppy: AdminPuppyRow;
   dict: Dictionary;
   locale: string;
   className?: string;
 }
 
-export default function AdminPuppiesTableRowComponent({
+export default function AdminPuppiesTableRow({
   puppy,
   dict,
   locale,
@@ -30,34 +31,12 @@ export default function AdminPuppiesTableRowComponent({
     );
   };
 
-  const getMainImage = (): string => {
-    if (!puppy.media || puppy.media.length === 0) {
-      return '/placeholder-puppy.svg';
-    }
-
-    const firstValidImage = puppy.media.find(
-      media =>
-        media &&
-        media.type === 'image' &&
-        media.url &&
-        media.url.trim() !== '' &&
-        !media.url.includes('undefined') &&
-        !media.url.includes('null')
-    );
-
-    if (firstValidImage && firstValidImage.url) {
-      return firstValidImage.url;
-    }
-
-    return '/placeholder-puppy.svg';
-  };
-
   return (
     <tr className={`border-b border-gray-200 hover:bg-gray-50 ${className}`}>
       <td className="px-2 py-3 sm:px-4">
         <div className="h-16 w-16 overflow-hidden rounded-lg bg-gray-100 sm:h-20 sm:w-20">
           <MediaImage
-            src={getMainImage()}
+            src={puppy.mainImageUrl ?? PLACEHOLDER_IMAGE}
             alt={puppy.name}
             className="h-full w-full object-cover"
           />
@@ -118,8 +97,8 @@ export default function AdminPuppiesTableRowComponent({
       </td>
 
       <td className="px-2 py-3 sm:px-4">
-        <AdminPuppiesTableButtonsComponent
-          puppyId={puppy.id!}
+        <AdminPuppiesTableButtons
+          puppyId={puppy.id}
           puppyName={puppy.name}
           dict={dict}
           locale={locale}

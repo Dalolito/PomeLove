@@ -1,11 +1,11 @@
-import AdminPuppiesTableRowComponent from '@/components/admin/table/AdminPuppiesTableRowComponent';
+import AdminPuppiesTableRow from '@/features/puppies/components/admin/admin-puppies-table-row';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { Puppy } from '@/domain/entities/Puppy';
 import { replaceText } from '@/shared/i18n/replace-text';
+import type { AdminPuppyRow } from '@/features/puppies/types';
 
-interface AdminPuppiesTableComponentProps {
-  puppies: Puppy[];
+interface AdminPuppiesTableProps {
+  puppies: AdminPuppyRow[];
   dict: Dictionary;
   locale: string;
   loading?: boolean;
@@ -14,7 +14,7 @@ interface AdminPuppiesTableComponentProps {
   className?: string;
 }
 
-export default function AdminPuppiesTableComponent({
+export default function AdminPuppiesTable({
   puppies,
   dict,
   locale,
@@ -22,7 +22,7 @@ export default function AdminPuppiesTableComponent({
   isFiltering = false,
   hasActiveFilters = false,
   className = '',
-}: AdminPuppiesTableComponentProps) {
+}: AdminPuppiesTableProps) {
   if (loading) {
     return (
       <div
@@ -134,7 +134,7 @@ export default function AdminPuppiesTableComponent({
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
               {puppies.map(puppy => (
-                <AdminPuppiesTableRowComponent
+                <AdminPuppiesTableRow
                   key={puppy.id}
                   puppy={puppy}
                   dict={dict}
