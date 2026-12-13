@@ -88,6 +88,20 @@ function matchesCatalogFilters(
   return true;
 }
 
+// the url of the catalog with these filters; links and the no-JS form use the same names
+export function buildCatalogHref(
+  locale: string,
+  { categoryId, gender, availability }: CatalogSearchFilters
+): string {
+  const params = new URLSearchParams();
+  if (categoryId !== undefined) params.set('category', String(categoryId));
+  if (gender) params.set('gender', gender);
+  if (availability) params.set('availability', availability);
+
+  const query = params.toString();
+  return `/${locale}/catalog${query ? `?${query}` : ''}`;
+}
+
 export function getLocalizedDescription(
   puppy: {
     description_es: string;

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { PuppySummary } from '@/features/puppies/types';
 import {
+  buildCatalogHref,
   filterPuppies,
   formatCategoryMinPrice,
 } from '@/features/puppies/utils';
@@ -77,5 +78,21 @@ describe('filterPuppies', () => {
     expect(filterIds({ categoryId: 1, availability: 'adopted' })).toEqual([
       '2',
     ]);
+  });
+});
+
+describe('buildCatalogHref', () => {
+  it('links to the catalog without a query when there are no filters', () => {
+    expect(buildCatalogHref('es', {})).toBe('/es/catalog');
+  });
+
+  it('writes each filter with the names the url schema reads', () => {
+    expect(
+      buildCatalogHref('en', {
+        categoryId: 4,
+        gender: 'female',
+        availability: 'adopted',
+      })
+    ).toBe('/en/catalog?category=4&gender=female&availability=adopted');
   });
 });

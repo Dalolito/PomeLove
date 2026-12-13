@@ -319,7 +319,8 @@
       "allGenders": "Both genders",
       "allAvailability": "All",
       "available": "Available",
-      "unavailable": "With a family"
+      "unavailable": "With a family",
+      "apply": "Apply"
     }
   },
   "whatsapp": {
