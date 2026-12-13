@@ -14,6 +14,9 @@ const PUBLIC_FILE_PATHS = [
   '/placeholder-puppy.svg',
 ];
 
+// optimized images come from public/ files without a hash in their name: same week as above
+const IMAGE_OPTIMIZER_CACHE_SECONDS = 604800;
+
 const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
@@ -26,7 +29,7 @@ const nextConfig: NextConfig = {
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60,
+    minimumCacheTTL: IMAGE_OPTIMIZER_CACHE_SECONDS,
   },
   async headers() {
     return PUBLIC_FILE_PATHS.map(source => ({
