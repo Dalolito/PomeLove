@@ -15,17 +15,15 @@ import type {
   ActionResult,
 } from '@/shared/utils/action-result';
 import { logValidationIssues } from '@/shared/validation/log-validation-issues';
-import { listAdminPuppies, listPuppies } from '@/features/puppies/queries';
+import { listAdminPuppies } from '@/features/puppies/queries';
 import {
   adminPuppyFiltersSchema,
   buildPuppySchemas,
-  catalogFiltersSchema,
   puppyIdSchema,
 } from '@/features/puppies/schemas';
 import type {
   AdminPuppyRow,
   CreatePuppyData,
-  PuppyCardData,
   PuppyFormSubmission,
   UpdatePuppyData,
 } from '@/features/puppies/types';
@@ -40,11 +38,6 @@ const storedMediaSelect = {
 } satisfies Prisma.PuppySelect;
 
 type StoredMedia = Prisma.PuppyGetPayload<{ select: typeof storedMediaSelect }>;
-
-type FilterPuppiesResult = ActionResult<
-  PuppyCardData[],
-  'validation_failed' | 'filter_puppies_failed'
->;
 
 type FilterAdminPuppiesResult = ActionResult<
   AdminPuppyRow[],
@@ -62,25 +55,6 @@ type DeletePuppyResult = ActionResult<
   null,
   'unauthorized' | 'validation_failed' | 'delete_puppy_failed'
 >;
-
-// public read of catalog data: the only action that skips requireAdmin()
-export async function filterPuppiesAction(
-  filters: unknown
-): Promise<FilterPuppiesResult> {
-  const parsed = catalogFiltersSchema.safeParse(filters);
-  if (!parsed.success) {
-    logValidationIssues('filterPuppiesAction', parsed.error);
-    return { ok: false, code: 'validation_failed' };
-  }
-
-  try {
-    const puppies = await listPuppies(parsed.data);
-    return { ok: true, data: puppies };
-  } catch (error) {
-    console.error('Error getting filtered puppies:', error);
-    return { ok: false, code: 'filter_puppies_failed' };
-  }
-}
 
 export async function filterAdminPuppiesAction(
   filters: unknown

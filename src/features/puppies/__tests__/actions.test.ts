@@ -11,23 +11,15 @@ import {
   createPuppyAction,
   deletePuppyAction,
   filterAdminPuppiesAction,
-  filterPuppiesAction,
   updatePuppyAction,
 } from '@/features/puppies/actions';
-import {
-  listAdminPuppies,
-  listCachedPuppies,
-  listPuppies,
-} from '@/features/puppies/queries';
+import { listAdminPuppies } from '@/features/puppies/queries';
 import type {
   AdminPuppyRow,
-  PuppyCardData,
   PuppyFormSubmission,
 } from '@/features/puppies/types';
 
 vi.mock('@/features/puppies/queries', () => ({
-  listPuppies: vi.fn(),
-  listCachedPuppies: vi.fn(),
   listAdminPuppies: vi.fn(),
 }));
 
@@ -64,13 +56,11 @@ vi.mock('@/shared/db/client', () => {
   return { prisma: client };
 });
 
-const listPuppiesMock = vi.mocked(listPuppies);
 const listAdminPuppiesMock = vi.mocked(listAdminPuppies);
 const requireAdminMock = vi.mocked(requireAdmin);
 const cloudNameMock = vi.mocked(getCloudinaryCloudName);
 const revalidatePathMock = vi.mocked(revalidatePath);
 const revalidateTagMock = vi.mocked(revalidateTag);
-const listCachedPuppiesMock = vi.mocked(listCachedPuppies);
 const createPuppy = vi.mocked(prisma.puppy.create);
 const updatePuppy = vi.mocked(prisma.puppy.update);
 const deletePuppy = vi.mocked(prisma.puppy.delete);
@@ -145,105 +135,6 @@ function expectNoWrites() {
   expect(revalidatePathMock).not.toHaveBeenCalled();
   expect(revalidateTagMock).not.toHaveBeenCalled();
 }
-
-const PUPPY: PuppyCardData = {
-  id: '7',
-  name: 'Luna',
-  gender: 'female',
-  ageYears: 0,
-  ageMonths: 3,
-  available: true,
-  description_es: 'Cachorra juguetona',
-  description_en: 'Playful puppy',
-  category: {
-    id: 3,
-    name: 'Pomerania',
-    minPriceCOP: 5000000,
-    minPriceUSD: 1200,
-  },
-  mainImageUrl: 'https://cdn.test/luna.jpg',
-};
-
-describe('filterPuppiesAction', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it.each([
-    ['an unknown gender', { gender: 'other' }],
-    ['a non numeric categoryId', { categoryId: 'abc' }],
-    ['a categoryId longer than 10 digits', { categoryId: '12345678901' }],
-    ['a categoryId above the MySQL INT', { categoryId: '9999999999' }],
-    ['a string availability', { available: 'true' }],
-    ['a value that is not an object', null],
-  ])('rejects %s without reading the database', async (_, filters) => {
-    const result = await filterPuppiesAction(filters);
-
-    expect(result).toEqual({ ok: false, code: 'validation_failed' });
-    expect(listPuppiesMock).not.toHaveBeenCalled();
-  });
-
-  it('accepts the largest MySQL INT as categoryId', async () => {
-    listPuppiesMock.mockResolvedValue([]);
-
-    const result = await filterPuppiesAction({ categoryId: '2147483647' });
-
-    expect(result).toEqual({ ok: true, data: [] });
-  });
-
-  it('returns only the card DTOs for valid filters', async () => {
-    listPuppiesMock.mockResolvedValue([PUPPY]);
-
-    const result = await filterPuppiesAction({
-      categoryId: '3',
-      gender: 'female',
-      available: true,
-    });
-
-    expect(result).toEqual({ ok: true, data: [PUPPY] });
-    expect(listPuppiesMock).toHaveBeenCalledWith({
-      categoryId: '3',
-      gender: 'female',
-      available: true,
-    });
-  });
-
-  // any caller can send a new filter combination: a cached read would add a
-  // data cache entry for each one
-  it('reads the database directly, never the data cache', async () => {
-    listPuppiesMock.mockResolvedValue([]);
-
-    await filterPuppiesAction({ categoryId: '2147483647' });
-
-    expect(listPuppiesMock).toHaveBeenCalledTimes(1);
-    expect(listCachedPuppiesMock).not.toHaveBeenCalled();
-  });
-
-  it('drops keys the catalog does not send', async () => {
-    listPuppiesMock.mockResolvedValue([]);
-
-    await filterPuppiesAction({ search: 'Lu' });
-
-    expect(listPuppiesMock).toHaveBeenCalledWith({});
-  });
-
-  it('returns an error code when the read fails', async () => {
-    listPuppiesMock.mockRejectedValue(new Error('connection lost'));
-
-    const result = await filterPuppiesAction({});
-
-    expect(result).toEqual({
-      ok: false,
-      code: 'filter_puppies_failed',
-    });
-  });
-});
 
 describe('filterAdminPuppiesAction', () => {
   const ROW: AdminPuppyRow = {

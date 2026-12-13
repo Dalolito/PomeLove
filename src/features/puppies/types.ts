@@ -11,19 +11,6 @@ export type PuppyFilters = {
   search?: string;
 };
 
-export type CatalogFilters = {
-  categoryId?: string;
-  gender?: Gender | 'all';
-  available?: boolean | 'all';
-};
-
-export type CatalogFilterState = {
-  filters: CatalogFilters;
-  selectedCategory: CatalogCategory | null;
-  isLoading: boolean;
-  hasActiveFilters: boolean;
-};
-
 // the category shape the catalog needs, not an import from categories
 export type CatalogCategory = {
   id: number;
