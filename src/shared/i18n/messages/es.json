@@ -77,10 +77,6 @@
     "facebookText": "Síguenos en Facebook"
   },
   "footer": {
-    "sections": {
-      "company": "Empresa",
-      "services": "Servicios"
-    },
     "links": {
       "contact": "Contacto"
     },
