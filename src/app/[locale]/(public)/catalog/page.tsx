@@ -87,7 +87,10 @@ export default async function CatalogPage({
         />
       </div>
 
-      <h2 className="text-muted mt-6 text-center text-[15px] font-bold">
+      <h2
+        aria-live="polite"
+        className="text-muted mt-6 text-center text-[15px] font-bold"
+      >
         {availableCount === 0
           ? dict.catalog.resultsCountZero
           : replaceText(dict.catalog.resultsCount, { count: availableCount })}
