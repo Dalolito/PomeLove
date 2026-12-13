@@ -2,7 +2,9 @@
   "header": {
     "title": "POMELOVE KOREA",
     "subtitle": "High Quality Pomeranian",
-    "experience": "Specialized breeders with 15+ years of experience"
+    "experience": "Specialized breeders with 15+ years of experience",
+    "logoName": "PomeLove",
+    "logoTagline": "KOREA"
   },
   "metadata": {
     "home": {
@@ -40,7 +42,12 @@
     "menu": "Menu",
     "spanish": "Spanish",
     "english": "English",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainLabel": "Main navigation",
+    "languageLabel": "Language",
+    "skipToContent": "Skip to content"
   },
   "buttons": {
     "search_puppy": "Find a puppy",
@@ -71,16 +78,13 @@
     "facebookText": "Follow us on Facebook"
   },
   "footer": {
-    "sections": {
-      "company": "Company",
-      "services": "Services"
-    },
     "links": {
       "contact": "Contact"
     },
     "copyright": "All rights reserved.",
     "location": "Medellín, Colombia",
-    "phone": "+57 300 443 9574"
+    "phone": "+57 300 443 9574",
+    "navigationLabel": "Site links"
   },
   "admin": {
     "menu": "Admin Menu",
