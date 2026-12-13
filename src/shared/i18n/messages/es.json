@@ -86,7 +86,8 @@
     },
     "copyright": "Todos los derechos reservados.",
     "location": "Medellín, Colombia",
-    "phone": "+57 300 443 9574"
+    "phone": "+57 300 443 9574",
+    "navigationLabel": "Enlaces del sitio"
   },
   "admin": {
     "menu": "Menú Admin",

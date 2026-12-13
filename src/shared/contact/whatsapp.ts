@@ -3,18 +3,20 @@ import { WHATSAPP_PHONE } from '@/shared/config/site';
 
 export const WHATSAPP_CHAT_URL = `https://wa.me/${WHATSAPP_PHONE}`;
 
+export function buildWhatsAppUrl(message: string): string {
+  return `${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildBasicWhatsAppUrl(dict: Dictionary): string {
+  return buildWhatsAppUrl(dict.whatsapp.basicMessage);
+}
+
 export function openWhatsAppMessage(message: string): void {
   openInNewTab(buildWhatsAppUrl(message));
 }
 
-function buildWhatsAppUrl(message: string): string {
-  return `${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(message)}`;
-}
-
 export function openBasicWhatsAppContact(dict: Dictionary): void {
-  const basicMessage =
-    dict.whatsapp?.basicMessage || dict.utils.errors.unexpected;
-  openWhatsAppMessage(basicMessage);
+  openInNewTab(buildBasicWhatsAppUrl(dict));
 }
 
 export function openWhatsAppChat(): void {

@@ -28,7 +28,7 @@ export default function LocaleLayout({
       <main className="flex-1">{children}</main>
 
       {/* Footer with contact info and social media */}
-      <Footer title={dict.header.title} currentLocale={locale} dict={dict} />
+      <Footer locale={locale} dict={dict} />
 
       <AnalyticsScripts />
       <PageViewTracker />
