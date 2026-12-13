@@ -1,5 +1,62 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-ground: #fff7f0;
+  --color-surface: #f6e6d8;
+  --color-card: #ffffff;
+  --color-line: #eadacb;
+  --color-line-strong: #d4b79f;
+  --color-control: #9c8a7e;
+  --color-ink: #3a2a22;
+  --color-muted: #6b574b;
+  --color-accent: #a84a22;
+  --color-accent-hover: #8e3c1a;
+  --color-link: #9a4220;
+  --color-link-hover: #7c3418;
+  --color-available: #1f6b42;
+  --color-available-dot: #2e8b57;
+  --color-adopted-dot: #9c8a7e;
+  --color-on-dark: #fff7f0;
+  --color-on-dark-muted: #e6d6c8;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --radius-image: 1.75rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* keeps the focused element above the phone WhatsApp bar */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
 @layer components {
   .container {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
@@ -36,28 +93,6 @@
     }
   }
 
-  .hover-scale {
-    transition: transform 0.3s ease;
-  }
-
-  .hover-scale:hover {
-    transform: scale(1.05);
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-
   .bg-clip-text {
     background-clip: text;
     -webkit-background-clip: text;
@@ -70,11 +105,6 @@
   .backdrop-blur-sm {
     backdrop-filter: blur(4px);
   }
-}
-
-/* Test para verificar que Tailwind funciona */
-.test-tailwind {
-  @apply rounded-lg bg-red-500 p-4 text-white;
 }
 
 /* Hide video controls globally */
