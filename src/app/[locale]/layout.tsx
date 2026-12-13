@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, DM_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import '@/app/globals.css';
 import { getGoogleVerificationCode } from '@/shared/config/env';
 import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/shared/config/site';
 import { isLocale } from '@/shared/i18n/locales';
 
-const displayFont = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['600', '700'],
+// self-hosted latin subsets of the variable fonts (fontsource), licenses in app/fonts
+const displayFont = localFont({
+  src: '../fonts/bricolage-grotesque-variable.woff2',
+  weight: '200 800',
   display: 'swap',
   variable: '--font-bricolage',
 });
 
-const bodyFont = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
+const bodyFont = localFont({
+  src: '../fonts/dm-sans-variable.woff2',
+  weight: '100 1000',
   display: 'swap',
   variable: '--font-dm-sans',
 });
