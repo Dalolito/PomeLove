@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: '50mb',
     },
+    // trial: removes the render-blocking stylesheet; keep only if Lighthouse FCP/LCP improve
+    inlineCss: true,
   },
   images: {
     // next/image only serves local files today; add the exact host when a remote image needs it
