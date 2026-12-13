@@ -21,8 +21,16 @@ export default function LocaleLayout({
   return (
     <div className="flex min-h-screen flex-col pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
       <JsonLd data={buildOrganizationSchema()} />
+      <a
+        href="#main-content"
+        className="focus:bg-ink focus:text-on-dark sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:px-5 focus:py-3 focus:font-bold"
+      >
+        {dict.navigation.skipToContent}
+      </a>
       <Header locale={locale} dict={dict} />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
       <Footer locale={locale} dict={dict} />
       <WhatsAppStickyBar dict={dict} />
 

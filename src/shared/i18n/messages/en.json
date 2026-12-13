@@ -46,7 +46,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mainLabel": "Main navigation",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "skipToContent": "Skip to content"
   },
   "buttons": {
     "search_puppy": "Find a puppy",

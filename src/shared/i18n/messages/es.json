@@ -46,7 +46,8 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "mainLabel": "Navegación principal",
-    "languageLabel": "Idioma"
+    "languageLabel": "Idioma",
+    "skipToContent": "Saltar al contenido"
   },
   "buttons": {
     "search_puppy": "Buscar un peludo",
