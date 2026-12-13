@@ -54,16 +54,32 @@ export const puppyIdSchema = z.coerce.number().int().positive();
 const MAX_CATEGORY_ID_DIGITS = 10;
 const MAX_MYSQL_INT = 2147483647;
 
+const categoryIdSchema = z
+  .string()
+  .regex(/^\d+$/)
+  .max(MAX_CATEGORY_ID_DIGITS)
+  .refine(id => Number(id) <= MAX_MYSQL_INT);
+
+const genderSchema = z.enum(['male', 'female']);
+
 export const catalogFiltersSchema = z.object({
-  categoryId: z
-    .string()
-    .regex(/^\d+$/)
-    .max(MAX_CATEGORY_ID_DIGITS)
-    .refine(id => Number(id) <= MAX_MYSQL_INT)
-    .optional(),
-  gender: z.enum(['male', 'female']).optional(),
+  categoryId: categoryIdSchema.optional(),
+  gender: genderSchema.optional(),
   available: z.boolean().optional(),
 });
+
+// anyone can edit the url: an invalid or repeated value is dropped, never an error
+export const catalogSearchParamsSchema = z
+  .object({
+    category: categoryIdSchema.transform(Number).optional().catch(undefined),
+    gender: genderSchema.optional().catch(undefined),
+    availability: z.enum(['available', 'adopted']).optional().catch(undefined),
+  })
+  .transform(({ category, gender, availability }) => ({
+    categoryId: category,
+    gender,
+    availability,
+  }));
 
 export const adminPuppyFiltersSchema = catalogFiltersSchema.extend({
   search: z.string().max(MAX_NAME_LENGTH).optional(),

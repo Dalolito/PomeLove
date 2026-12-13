@@ -7,6 +7,7 @@ import {
 } from '@/shared/contact/whatsapp';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
 import type {
+  CatalogSearchFilters,
   CategoryOption,
   PuppyCategory,
   PuppySummary,
@@ -59,6 +60,32 @@ export function formatCategoryMinPrice(
   return locale === 'en'
     ? formatPrice(category.minPriceUSD, 'USD', locale)
     : formatPrice(category.minPriceCOP, 'COP', locale);
+}
+
+export function filterPuppies<Puppy extends PuppySummary>(
+  puppies: Puppy[],
+  filters: CatalogSearchFilters
+): Puppy[] {
+  return puppies.filter(puppy => matchesCatalogFilters(puppy, filters));
+}
+
+function matchesCatalogFilters(
+  puppy: PuppySummary,
+  { categoryId, gender, availability }: CatalogSearchFilters
+): boolean {
+  if (categoryId !== undefined && puppy.category.id !== categoryId) {
+    return false;
+  }
+  if (gender && puppy.gender !== gender) {
+    return false;
+  }
+  if (availability === 'available') {
+    return puppy.available;
+  }
+  if (availability === 'adopted') {
+    return !puppy.available;
+  }
+  return true;
 }
 
 export function getLocalizedDescription(

@@ -26,7 +26,9 @@ const summarySelect = {
   available: true,
   description_es: true,
   description_en: true,
-  category: { select: { name: true, minPriceCOP: true, minPriceUSD: true } },
+  category: {
+    select: { id: true, name: true, minPriceCOP: true, minPriceUSD: true },
+  },
 } satisfies Prisma.PuppySelect;
 
 const cardSelect = {
@@ -92,8 +94,8 @@ export async function getPuppyDetail(
   return puppy ? toPuppyDetailData(puppy) : null;
 }
 
-// for the public pages only: filterPuppiesAction reads the database directly,
-// so arbitrary filters cannot fill the data cache
+// for the public pages only, with fixed arguments: the catalog filters in memory,
+// so visitor filters cannot fill the data cache
 export const listCachedPuppies = unstable_cache(listPuppies, ['puppies-list'], {
   tags: [CACHE_TAGS.puppies],
 });
@@ -163,6 +165,7 @@ function toPuppySummary(puppy: SummaryRow): PuppySummary {
     description_es: puppy.description_es,
     description_en: puppy.description_en,
     category: {
+      id: puppy.category.id,
       name: puppy.category.name,
       minPriceCOP: puppy.category.minPriceCOP,
       minPriceUSD: puppy.category.minPriceUSD,

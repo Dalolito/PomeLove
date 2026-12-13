@@ -155,7 +155,12 @@ const PUPPY: PuppyCardData = {
   available: true,
   description_es: 'Cachorra juguetona',
   description_en: 'Playful puppy',
-  category: { name: 'Pomerania', minPriceCOP: 5000000, minPriceUSD: 1200 },
+  category: {
+    id: 3,
+    name: 'Pomerania',
+    minPriceCOP: 5000000,
+    minPriceUSD: 1200,
+  },
   mainImageUrl: 'https://cdn.test/luna.jpg',
 };
 

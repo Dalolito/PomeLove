@@ -32,7 +32,16 @@ export type CatalogCategory = {
   minPriceUSD: number;
 };
 
-export type PuppyCategory = Omit<CatalogCategory, 'id'>;
+export type PuppyCategory = CatalogCategory;
+
+export type CatalogAvailability = 'available' | 'adopted';
+
+// the catalog filters read from the url, already validated
+export type CatalogSearchFilters = {
+  categoryId?: number;
+  gender?: Gender;
+  availability?: CatalogAvailability;
+};
 
 // fields shared by the card and the detail
 export type PuppySummary = {
