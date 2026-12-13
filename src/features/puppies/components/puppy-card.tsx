@@ -17,8 +17,9 @@ type PuppyCardProps = {
   imageLoadPriority?: ImageLoadPriority;
 };
 
+// phone: icon beside the text; from md each half is narrow, so the icon goes on top
 const BAND_ROW_CLASS =
-  'flex min-h-10 items-center justify-center gap-2 px-2 py-1 text-[15px] font-bold md:min-h-14 md:text-base';
+  'flex min-h-10 items-center justify-center gap-2 px-2 py-1 text-[15px] font-bold md:min-h-14 md:flex-col md:gap-1 md:py-2 md:text-base';
 
 export default function PuppyCard({
   puppy,
@@ -72,13 +73,17 @@ export default function PuppyCard({
         <div className="border-line bg-surface -mx-3 mt-3 grid self-stretch border-y md:-mx-5 md:grid-cols-2">
           <p className={BAND_ROW_CLASS}>
             <GenderIcon className="h-5 w-5 shrink-0" />
-            {dict.admin.forms.gender[puppy.gender]}
+            <span className="text-balance">
+              {dict.admin.forms.gender[puppy.gender]}
+            </span>
           </p>
           <p
             className={`${BAND_ROW_CLASS} border-line-strong border-t md:border-l md:border-t-0`}
           >
             <CalendarIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-            {formatAge(puppy.ageYears, puppy.ageMonths, dict)}
+            <span className="text-balance">
+              {formatAge(puppy.ageYears, puppy.ageMonths, dict)}
+            </span>
           </p>
         </div>
 
