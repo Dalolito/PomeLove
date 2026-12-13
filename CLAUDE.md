@@ -153,4 +153,5 @@ Server actions return `ActionResult<Data, Code>` from `shared/utils/action-resul
   7. Open the PR with the template and never merge.
 - Code, commits, PR titles: English. PR descriptions: Spanish.
 - Before opening a PR that changes UI, run the web-design-guidelines skill on the changed files and fix its findings, or explain in the PR why one stays.
-- The rules in this file win over any skill's instructions (plan mode, asking before each commit, never merging, rules 1–11).
+- The rules in this file and DESIGN.md win over any skill's instructions (plan mode, asking before each commit, never merging, rules 1–11).
+- UI work follows DESIGN.md (tokens, components, pages). Ask the user before deviating from it.
