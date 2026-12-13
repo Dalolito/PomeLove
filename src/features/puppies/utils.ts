@@ -1,11 +1,16 @@
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
+import { formatPrice } from '@/shared/utils/format-price';
 import {
   openWhatsAppChat,
   openWhatsAppMessage,
 } from '@/shared/contact/whatsapp';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
-import type { CategoryOption, PuppySummary } from '@/features/puppies/types';
+import type {
+  CategoryOption,
+  PuppyCategory,
+  PuppySummary,
+} from '@/features/puppies/types';
 
 export function formatAge(
   ageYears: number,
@@ -44,6 +49,16 @@ export function formatAge(
       months: ageMonths,
     });
   }
+}
+
+// the public price: COP on the Spanish site, USD on the English one
+export function formatCategoryMinPrice(
+  category: Pick<PuppyCategory, 'minPriceCOP' | 'minPriceUSD'>,
+  locale: string
+): string {
+  return locale === 'en'
+    ? formatPrice(category.minPriceUSD, 'USD', locale)
+    : formatPrice(category.minPriceCOP, 'COP', locale);
 }
 
 export function getLocalizedDescription(

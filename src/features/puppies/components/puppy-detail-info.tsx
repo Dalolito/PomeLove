@@ -1,6 +1,10 @@
 import { PuppyDetailData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
-import { formatAge, getLocalizedDescription } from '@/features/puppies/utils';
+import {
+  formatAge,
+  formatCategoryMinPrice,
+  getLocalizedDescription,
+} from '@/features/puppies/utils';
 
 interface PuppyDetailInfoProps {
   puppy: PuppyDetailData;
@@ -27,25 +31,6 @@ export default function PuppyDetailInfo({
   };
 
   const age = formatAge(puppy.ageYears, puppy.ageMonths, dict);
-
-  const formatCategoryPrice = (): string => {
-    if (!puppy.category) return '';
-
-    const price =
-      locale === 'es' ? puppy.category.minPriceCOP : puppy.category.minPriceUSD;
-    const currency = locale === 'es' ? 'COP' : 'USD';
-
-    const formattedPrice = new Intl.NumberFormat(
-      locale === 'es' ? 'es-CO' : 'en-US',
-      {
-        style: 'currency',
-        currency: currency,
-        minimumFractionDigits: 0,
-      }
-    ).format(price);
-
-    return formattedPrice + (locale === 'es' ? ' COP' : ' USD');
-  };
 
   return (
     <div
@@ -94,7 +79,8 @@ export default function PuppyDetailInfo({
               Precio de {dict.admin.table.headers.categoryPrice}:
             </span>
             <span className="font-semibold text-emerald-600">
-              {dict.catalog.fromPrice} {formatCategoryPrice()}
+              {dict.catalog.fromPrice}{' '}
+              {formatCategoryMinPrice(puppy.category, locale)}
             </span>
           </div>
         )}
