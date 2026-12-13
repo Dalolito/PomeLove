@@ -3,6 +3,7 @@ import Header from '@/shared/components/layout/header';
 import Footer from '@/shared/components/layout/footer';
 import AnalyticsScripts from '@/shared/analytics/components/analytics-scripts';
 import PageViewTracker from '@/shared/analytics/components/page-view-tracker';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildOrganizationSchema } from '@/features/seo/structured-data';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
@@ -18,17 +19,12 @@ export default function LocaleLayout({
   const dict = use(getDictionary(locale));
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
       <JsonLd data={buildOrganizationSchema()} />
-
-      {/* Header with navigation and hamburger menu */}
       <Header locale={locale} dict={dict} />
-
-      {/* Main content for each page */}
       <main className="flex-1">{children}</main>
-
-      {/* Footer with contact info and social media */}
       <Footer locale={locale} dict={dict} />
+      <WhatsAppStickyBar dict={dict} />
 
       <AnalyticsScripts />
       <PageViewTracker />
