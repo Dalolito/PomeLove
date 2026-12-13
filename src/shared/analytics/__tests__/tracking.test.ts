@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { trackLead } from '@/shared/analytics/tracking';
 
 const LEAD_CONVERSION = {
-  send_to: 'AW-17521038351/z_RSCNGhjZobEI-o16JB',
+  send_to: 'AW-17521038351/wTxOCMfk38sdEI-o16JB',
   value: 3000,
   currency: 'COP',
 };
