@@ -78,9 +78,6 @@
     "facebookText": "Síguenos en Facebook"
   },
   "footer": {
-    "links": {
-      "contact": "Contacto"
-    },
     "copyright": "Todos los derechos reservados.",
     "location": "Medellín, Colombia",
     "phone": "+57 300 443 9574",
@@ -300,12 +297,9 @@
   "catalog": {
     "title": "Encuentra tu Compañero Perfecto",
     "subtitle": "Explora nuestra selección de adorables mascotas",
-    "loading": "Cargando catálogo...",
     "fromPrice": "desde",
     "resultsCount": "solo quedan {count} peludos disponibles",
     "resultsCountZero": "no nos quedan peludos disponibles",
-    "filtered": "encontrados",
-    "total": "disponibles",
     "empty": {
       "title": "No hay mascotas disponibles",
       "description": "Por el momento no tenemos mascotas disponibles. ¡Vuelve pronto!"
@@ -320,7 +314,8 @@
       "allGenders": "Ambos géneros",
       "allAvailability": "Todas",
       "available": "Disponibles",
-      "unavailable": "Con una familia"
+      "unavailable": "Con una familia",
+      "apply": "Aplicar"
     }
   },
   "whatsapp": {

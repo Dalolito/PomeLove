@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   buildCloudinaryImageUrl,
   buildCloudinarySrcSet,
+  cloudinaryImageLoader,
+  isCloudinaryImageUrl,
   isOwnCloudinaryUrl,
   parseCloudinaryUrl,
+  roundUpToImageWidth,
 } from '@/shared/media/cloudinary-url';
 
 const CLOUD = 'dz0bhhsbc';
@@ -181,5 +184,49 @@ describe('buildCloudinarySrcSet', () => {
     expect(buildCloudinarySrcSet('/placeholder-puppy.svg', [400, 800])).toBe(
       undefined
     );
+  });
+});
+
+describe('roundUpToImageWidth', () => {
+  it.each([
+    [16, 320],
+    [320, 320],
+    [321, 480],
+    [640, 640],
+    [750, 960],
+    [960, 960],
+  ])('rounds %i up to %i', (width, expected) => {
+    expect(roundUpToImageWidth(width)).toBe(expected);
+  });
+
+  it('caps widths above the list at the largest one', () => {
+    expect(roundUpToImageWidth(3840)).toBe(960);
+  });
+});
+
+describe('cloudinaryImageLoader', () => {
+  const photo = `${BASE}/image/upload/v1/a.jpg`;
+
+  it('asks Cloudinary for the rounded width', () => {
+    expect(cloudinaryImageLoader({ src: photo, width: 750 })).toBe(
+      `${BASE}/image/upload/f_auto,q_auto,c_limit,w_960/v1/a.jpg`
+    );
+  });
+
+  it('gives every requested width one of four urls', () => {
+    const widths = [16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080];
+    const urls = new Set(
+      widths.map(width => cloudinaryImageLoader({ src: photo, width }))
+    );
+
+    expect(urls.size).toBeLessThanOrEqual(4);
+  });
+});
+
+describe('isCloudinaryImageUrl', () => {
+  it('accepts a Cloudinary image and rejects anything else', () => {
+    expect(isCloudinaryImageUrl(`${BASE}/image/upload/v1/a.jpg`)).toBe(true);
+    expect(isCloudinaryImageUrl(`${BASE}/video/upload/v1/a.mp4`)).toBe(false);
+    expect(isCloudinaryImageUrl('/placeholder-puppy.svg')).toBe(false);
   });
 });

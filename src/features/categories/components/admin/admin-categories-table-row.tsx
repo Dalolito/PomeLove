@@ -2,6 +2,7 @@
 
 import AdminCategoriesTableButtons from '@/features/categories/components/admin/admin-categories-table-buttons';
 import { Dictionary } from '@/shared/i18n/dictionary';
+import { formatPrice } from '@/shared/utils/format-price';
 import type { CategoryItem } from '@/features/categories/types';
 
 interface AdminCategoriesTableRowProps {
@@ -17,23 +18,6 @@ export default function AdminCategoriesTableRow({
   locale,
   className = '',
 }: AdminCategoriesTableRowProps) {
-  const formatPrice = (price: number, currency: 'COP' | 'USD'): string => {
-    if (currency === 'COP') {
-      return (
-        new Intl.NumberFormat('es-CO', {
-          minimumFractionDigits: 0,
-        }).format(price) + ' COP'
-      );
-    } else {
-      return (
-        'US$' +
-        new Intl.NumberFormat('en-US', {
-          minimumFractionDigits: 0,
-        }).format(price)
-      );
-    }
-  };
-
   return (
     <tr className={`border-b border-gray-200 hover:bg-gray-50 ${className}`}>
       <td className="px-4 py-4 sm:px-6">
@@ -42,13 +26,13 @@ export default function AdminCategoriesTableRow({
 
       <td className="px-4 py-4 sm:px-6">
         <div className="text-sm text-gray-900">
-          {formatPrice(category.minPriceCOP, 'COP')}
+          {formatPrice(category.minPriceCOP, 'COP', locale)}
         </div>
       </td>
 
       <td className="px-4 py-4 sm:px-6">
         <div className="text-sm text-gray-900">
-          {formatPrice(category.minPriceUSD, 'USD')}
+          {formatPrice(category.minPriceUSD, 'USD', locale)}
         </div>
       </td>
 

@@ -1,17 +1,23 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { toLocale } from '@/shared/i18n/locales';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
 import { listCachedCategories } from '@/features/categories/queries';
-import CatalogContent from '@/features/puppies/components/catalog-content';
+import CatalogFilters from '@/features/puppies/components/catalog-filters';
+import CatalogHeader from '@/features/puppies/components/catalog-header';
+import CatalogViewTracker from '@/features/puppies/components/catalog-view-tracker';
+import PuppyGrid from '@/features/puppies/components/puppy-grid';
 import { listCachedPuppies } from '@/features/puppies/queries';
+import { catalogSearchParamsSchema } from '@/features/puppies/schemas';
+import { filterPuppies } from '@/features/puppies/utils';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildPageMetadata, buildPageUrl } from '@/features/seo/metadata';
 import { buildBreadcrumbSchema } from '@/features/seo/structured-data';
 
-interface CatalogPageProps {
+type CatalogPageProps = {
   params: Promise<{ locale: string }>;
-}
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export async function generateMetadata({
   params,
@@ -31,10 +37,15 @@ export async function generateMetadata({
   });
 }
 
-export default async function CatalogPage({ params }: CatalogPageProps) {
+export default async function CatalogPage({
+  params,
+  searchParams,
+}: CatalogPageProps) {
   const { locale } = await params;
   const dict = await getDictionary(locale);
+  const filters = catalogSearchParamsSchema.parse(await searchParams);
 
+  // always the same cache entry: the filters run in memory
   const [puppies, categories] = await Promise.all([
     listCachedPuppies().catch(error => {
       console.error('Error getting all puppies:', error);
@@ -46,6 +57,11 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
     }),
   ]);
 
+  const filteredPuppies = filterPuppies(puppies, filters);
+  const availableCount = filteredPuppies.filter(
+    puppy => puppy.available
+  ).length;
+
   const pageLocale = toLocale(locale);
   const breadcrumb = buildBreadcrumbSchema([
     { name: dict.navigation.home, url: buildPageUrl(pageLocale, '') },
@@ -56,25 +72,33 @@ export default async function CatalogPage({ params }: CatalogPageProps) {
   ]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="mx-auto max-w-[1240px] px-3 pb-10 pt-8 md:px-8 md:pb-20 md:pt-14">
       <JsonLd data={breadcrumb} />
-      <Suspense
-        fallback={
-          <div className="flex items-center justify-center p-8">
-            <div className="flex items-center gap-3">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-red-500 border-t-transparent"></div>
-              <span className="text-gray-600">{dict.catalog.loading}</span>
-            </div>
-          </div>
-        }
-      >
-        <CatalogContent
-          initialPuppies={puppies}
+      <CatalogViewTracker />
+
+      <CatalogHeader dict={dict} />
+
+      <div className="mt-8 md:mt-10">
+        <CatalogFilters
+          locale={locale}
+          filters={filters}
           categories={categories}
           dict={dict}
-          locale={locale}
         />
-      </Suspense>
+      </div>
+
+      <h2
+        aria-live="polite"
+        className="text-muted mt-6 text-center text-[15px] font-bold"
+      >
+        {availableCount === 0
+          ? dict.catalog.resultsCountZero
+          : replaceText(dict.catalog.resultsCount, { count: availableCount })}
+      </h2>
+
+      <div className="mt-6">
+        <PuppyGrid puppies={filteredPuppies} dict={dict} locale={locale} />
+      </div>
     </div>
   );
 }

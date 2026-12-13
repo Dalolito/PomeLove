@@ -22,7 +22,12 @@ const findMany = vi.mocked(prisma.puppy.findMany);
 const findUnique = vi.mocked(prisma.puppy.findUnique);
 const requireAdminMock = vi.mocked(requireAdmin);
 
-const CATEGORY = { name: 'Pomerania', minPriceCOP: 5000000, minPriceUSD: 1200 };
+const CATEGORY = {
+  id: 3,
+  name: 'Pomerania',
+  minPriceCOP: 5000000,
+  minPriceUSD: 1200,
+};
 
 function buildRow(overrides: Record<string, unknown> = {}) {
   return {

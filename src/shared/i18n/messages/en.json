@@ -78,9 +78,6 @@
     "facebookText": "Follow us on Facebook"
   },
   "footer": {
-    "links": {
-      "contact": "Contact"
-    },
     "copyright": "All rights reserved.",
     "location": "Medellín, Colombia",
     "phone": "+57 300 443 9574",
@@ -299,12 +296,9 @@
   "catalog": {
     "title": "Find Your Perfect Companion",
     "subtitle": "Explore our selection of adorable pets",
-    "loading": "Loading catalog...",
     "fromPrice": "from",
     "resultsCount": "only {count} pets available",
     "resultsCountZero": "no pets available",
-    "filtered": "found",
-    "total": "available",
     "empty": {
       "title": "No pets available",
       "description": "We don't have any pets available at the moment. Please check back soon!"
@@ -319,7 +313,8 @@
       "allGenders": "Both genders",
       "allAvailability": "All",
       "available": "Available",
-      "unavailable": "With a family"
+      "unavailable": "With a family",
+      "apply": "Apply"
     }
   },
   "whatsapp": {

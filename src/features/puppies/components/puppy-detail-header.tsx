@@ -1,5 +1,6 @@
 import { PuppyDetailData } from '@/features/puppies/types';
 import { Dictionary } from '@/shared/i18n/dictionary';
+import { formatCategoryMinPrice } from '@/features/puppies/utils';
 import PrimaryButton from '@/shared/components/ui/primary-button';
 
 interface PuppyDetailHeaderProps {
@@ -15,23 +16,6 @@ export default function PuppyDetailHeader({
   locale,
   className = '',
 }: PuppyDetailHeaderProps) {
-  const formatPrice = (price: number, currency: 'COP' | 'USD'): string => {
-    if (currency === 'COP') {
-      return (
-        new Intl.NumberFormat('es-CO', {
-          minimumFractionDigits: 0,
-        }).format(price) + ' COP'
-      );
-    } else {
-      return (
-        'US$' +
-        new Intl.NumberFormat('en-US', {
-          minimumFractionDigits: 0,
-        }).format(price)
-      );
-    }
-  };
-
   return (
     <div className={`border-b border-gray-200 pb-6 ${className}`}>
       <nav className="mb-4 flex items-center text-sm text-gray-500">
@@ -51,12 +35,7 @@ export default function PuppyDetailHeader({
           <div className="mb-2 inline-flex items-center rounded-full bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-2 shadow-sm">
             <span className="text-sm font-medium text-white">
               {puppy.category.name} - {dict.catalog.fromPrice}{' '}
-              {formatPrice(
-                locale === 'es'
-                  ? puppy.category.minPriceCOP
-                  : puppy.category.minPriceUSD,
-                locale === 'es' ? 'COP' : 'USD'
-              )}
+              {formatCategoryMinPrice(puppy.category, locale)}
             </span>
           </div>
 

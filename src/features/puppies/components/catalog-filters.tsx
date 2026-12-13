@@ -1,129 +1,119 @@
-'use client';
-
-import {
+import Link from 'next/link';
+import { ChevronDownIcon, FunnelIcon } from '@heroicons/react/24/outline';
+import type { Dictionary } from '@/shared/i18n/dictionary';
+import CatalogFilterFields from '@/features/puppies/components/catalog-filter-fields';
+import type {
+  CatalogAvailability,
   CatalogCategory,
-  CatalogFilters as CatalogFilterValues,
+  CatalogSearchFilters,
 } from '@/features/puppies/types';
-import { Dictionary } from '@/shared/i18n/dictionary';
-import FilterSelect from '@/shared/components/ui/filter-select';
-import SecondaryButton from '@/shared/components/ui/secondary-button';
+import { buildCatalogHref } from '@/features/puppies/utils';
 
-interface CatalogFiltersProps {
+type CatalogFiltersProps = {
+  locale: string;
+  filters: CatalogSearchFilters;
   categories: CatalogCategory[];
-  filters: CatalogFilterValues;
-  onFilterChange: (key: keyof CatalogFilterValues, value: any) => void;
-  onClearFilters: () => void;
-  hasActiveFilters: boolean;
   dict: Dictionary;
-  className?: string;
-}
+};
+
+const CHIP_CLASS =
+  'inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-bold transition-colors';
+const CLEAR_LINK_CLASS =
+  'inline-flex min-h-11 items-center font-bold text-link transition-colors hover:text-link-hover';
 
 export default function CatalogFilters({
-  categories,
+  locale,
   filters,
-  onFilterChange,
-  onClearFilters,
-  hasActiveFilters,
+  categories,
   dict,
-  className = '',
 }: CatalogFiltersProps) {
-  const categoryOptions = [
-    {
-      value: '',
-      label: dict.catalog.filters.allCategories,
-    },
-    ...categories.map(category => ({
-      value: category.id.toString(),
-      label: category.name,
-    })),
+  // derived
+  const labels = dict.catalog.filters;
+  const hasSelectFilters = filters.categoryId !== undefined || !!filters.gender;
+  const hasActiveFilters = hasSelectFilters || !!filters.availability;
+  const chips: { availability?: CatalogAvailability; label: string }[] = [
+    { availability: 'available', label: labels.available },
+    { availability: 'adopted', label: labels.unavailable },
+    { availability: undefined, label: labels.allAvailability },
   ];
+  const fieldsProps = { locale, filters, categories, dict };
 
-  const genderOptions = [
-    {
-      value: 'all',
-      label: dict.catalog.filters.allGenders,
-    },
-    {
-      value: 'male',
-      label: dict.admin.forms.gender.male,
-    },
-    {
-      value: 'female',
-      label: dict.admin.forms.gender.female,
-    },
-  ];
+  // render
+  const availabilityChips = (
+    <nav aria-label={labels.availability}>
+      <ul className="flex flex-wrap justify-center gap-2">
+        {chips.map(chip => {
+          const isActive = chip.availability === filters.availability;
+          return (
+            <li key={chip.label}>
+              <Link
+                href={buildCatalogHref(locale, {
+                  ...filters,
+                  availability: chip.availability,
+                })}
+                scroll={false}
+                aria-current={isActive ? 'page' : undefined}
+                className={`${CHIP_CLASS} ${
+                  isActive
+                    ? 'border-ink bg-ink text-on-dark'
+                    : 'border-control bg-card text-ink hover:bg-surface'
+                }`}
+              >
+                {chip.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
 
-  const availabilityOptions = [
-    {
-      value: 'all',
-      label: dict.catalog.filters.allAvailability,
-    },
-    {
-      value: 'true',
-      label: dict.catalog.filters.available,
-    },
-    {
-      value: 'false',
-      label: dict.catalog.filters.unavailable,
-    },
-  ];
-
-  const handleAvailabilityChange = (value: string) => {
-    if (value === 'all') {
-      onFilterChange('available', 'all');
-    } else {
-      onFilterChange('available', value === 'true');
-    }
-  };
-
-  const getAvailabilityValue = () => {
-    if (filters.available === undefined || filters.available === 'all') {
-      return 'all';
-    }
-    return filters.available ? 'true' : 'false';
-  };
+  const clearLink = hasActiveFilters && (
+    <Link
+      href={`/${locale}/catalog`}
+      scroll={false}
+      className={CLEAR_LINK_CLASS}
+    >
+      {labels.clearFilters}
+    </Link>
+  );
 
   return (
-    <div
-      className={`rounded-lg border border-gray-200 bg-white p-6 shadow-sm ${className}`}
-    >
-      <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-800">
-          {dict.catalog.filters.title}
-        </h3>
-        {hasActiveFilters && (
-          <SecondaryButton
-            onClick={onClearFilters}
-            size="sm"
-            className="text-xs"
-          >
-            {dict.catalog.filters.clearFilters}
-          </SecondaryButton>
-        )}
+    <>
+      <div className="flex flex-col gap-3 md:hidden">
+        {availabilityChips}
+        <details
+          open={hasSelectFilters}
+          className="border-line bg-card group rounded-[18px] border"
+        >
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 px-4 font-bold [&::-webkit-details-marker]:hidden">
+            <FunnelIcon className="h-5 w-5" aria-hidden="true" />
+            {labels.title}
+            <ChevronDownIcon
+              className="h-4 w-4 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="border-line flex flex-col items-center gap-2 border-t p-4">
+            <div className="w-full">
+              <CatalogFilterFields idPrefix="phone-filters" {...fieldsProps} />
+            </div>
+            {clearLink}
+          </div>
+        </details>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <FilterSelect
-          value={filters.categoryId || ''}
-          onChange={value => onFilterChange('categoryId', value || undefined)}
-          label={dict.catalog.filters.category}
-          options={categoryOptions}
-        />
-
-        <FilterSelect
-          value={filters.gender || 'all'}
-          onChange={value => onFilterChange('gender', value)}
-          label={dict.catalog.filters.gender}
-          options={genderOptions}
-        />
-
-        <FilterSelect
-          value={getAvailabilityValue()}
-          onChange={handleAvailabilityChange}
-          label={dict.catalog.filters.availability}
-          options={availabilityOptions}
-        />
+      <div className="rounded-card border-line bg-card hidden flex-wrap items-end justify-center gap-x-6 gap-y-4 border px-6 py-5 md:flex">
+        <p className="self-center font-bold">{labels.title}</p>
+        <CatalogFilterFields idPrefix="desktop-filters" {...fieldsProps} />
+        <div className="flex flex-col gap-1">
+          <span aria-hidden="true" className="text-[13px] font-bold">
+            {labels.availability}
+          </span>
+          {availabilityChips}
+        </div>
+        {clearLink}
       </div>
-    </div>
+    </>
   );
 }
