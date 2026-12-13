@@ -7,7 +7,9 @@ const PUBLIC_FILE_PATHS = [
   '/icons/:path*',
   '/media/:path*',
   '/favicon.ico',
-  '/logo.png',
+  '/apple-touch-icon.png',
+  '/icon-192.png',
+  '/icon-512.png',
   '/logo-2.png',
   '/placeholder-puppy.svg',
 ];
