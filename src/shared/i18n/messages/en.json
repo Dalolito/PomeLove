@@ -2,7 +2,9 @@
   "header": {
     "title": "POMELOVE KOREA",
     "subtitle": "High Quality Pomeranian",
-    "experience": "Specialized breeders with 15+ years of experience"
+    "experience": "Specialized breeders with 15+ years of experience",
+    "logoName": "PomeLove",
+    "logoTagline": "KOREA"
   },
   "metadata": {
     "home": {
@@ -40,7 +42,11 @@
     "menu": "Menu",
     "spanish": "Spanish",
     "english": "English",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainLabel": "Main navigation",
+    "languageLabel": "Language"
   },
   "buttons": {
     "search_puppy": "Find a puppy",

@@ -2,7 +2,9 @@
   "header": {
     "title": "POMELOVE KOREA",
     "subtitle": "Pomerania de Alta Calidad",
-    "experience": "Criadores especializados con 15+ años de experiencia"
+    "experience": "Criadores especializados con 15+ años de experiencia",
+    "logoName": "PomeLove",
+    "logoTagline": "KOREA"
   },
   "metadata": {
     "home": {
@@ -40,7 +42,11 @@
     "menu": "Menú",
     "spanish": "Español",
     "english": "Inglés",
-    "faq": "Preguntas frecuentes"
+    "faq": "Preguntas frecuentes",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "mainLabel": "Navegación principal",
+    "languageLabel": "Idioma"
   },
   "buttons": {
     "search_puppy": "Buscar un peludo",

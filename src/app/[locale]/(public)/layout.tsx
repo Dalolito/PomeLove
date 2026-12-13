@@ -22,7 +22,7 @@ export default function LocaleLayout({
       <JsonLd data={buildOrganizationSchema()} />
 
       {/* Header with navigation and hamburger menu */}
-      <Header title={dict.header.title} currentLocale={locale} dict={dict} />
+      <Header locale={locale} dict={dict} />
 
       {/* Main content for each page */}
       <main className="flex-1">{children}</main>
