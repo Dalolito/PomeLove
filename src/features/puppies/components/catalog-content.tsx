@@ -88,9 +88,6 @@ export default function CatalogContent({
         puppies={filteredPuppies || []}
         dict={dict}
         locale={locale}
-        loading={isLoading}
-        className="mt-8"
-        isPublic={false}
       />
     </div>
   );

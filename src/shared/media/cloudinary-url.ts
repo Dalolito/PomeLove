@@ -1,3 +1,5 @@
+import type { ImageLoaderProps } from 'next/image';
+
 const CLOUDINARY_HOST = 'res.cloudinary.com';
 const RESOURCE_TYPES = ['image', 'video'] as const;
 const DELIVERY_TYPE = 'upload';
@@ -61,6 +63,29 @@ export function buildCloudinaryImageUrl(url: string, width: number): string {
     transformation,
     ...rest,
   ].join('/');
+}
+
+// next/image asks for many widths; rounding them up to this short list keeps each
+// photo to at most four Cloudinary transformations (960 covers a 290 px card at 3x)
+export const CLOUDINARY_IMAGE_WIDTHS = [320, 480, 640, 960] as const;
+
+export function roundUpToImageWidth(width: number): number {
+  return (
+    CLOUDINARY_IMAGE_WIDTHS.find(imageWidth => imageWidth >= width) ??
+    CLOUDINARY_IMAGE_WIDTHS[CLOUDINARY_IMAGE_WIDTHS.length - 1]
+  );
+}
+
+// photos come straight from Cloudinary, not through the Next image optimizer
+export function cloudinaryImageLoader({
+  src,
+  width,
+}: ImageLoaderProps): string {
+  return buildCloudinaryImageUrl(src, roundUpToImageWidth(width));
+}
+
+export function isCloudinaryImageUrl(url: string): boolean {
+  return buildCloudinaryImageUrl(url, CLOUDINARY_IMAGE_WIDTHS[0]) !== url;
 }
 
 // undefined when the url is not a Cloudinary image, so no fake srcset is rendered

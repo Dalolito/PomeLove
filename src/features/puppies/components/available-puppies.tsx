@@ -35,12 +35,13 @@ export default async function AvailablePuppies({
   }
 
   return (
-    <PuppyGrid
-      puppies={availablePuppies.slice(0, maxPuppies)}
-      dict={dict}
-      locale={locale}
-      className={className}
-    />
+    <div className={className}>
+      <PuppyGrid
+        puppies={availablePuppies.slice(0, maxPuppies)}
+        dict={dict}
+        locale={locale}
+      />
+    </div>
   );
 }
 

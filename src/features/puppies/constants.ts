@@ -1,10 +1,9 @@
 export const PLACEHOLDER_IMAGE = '/placeholder-puppy.svg';
 
-// display widths for Cloudinary images: stored urls are never transformed
-export const CARD_IMAGE_WIDTHS = [400, 800] as const;
-// the grid shows 1, 2, 3 and 4 columns
+// the grid shows 2 columns, then 230 px minimum columns up to 4 in a 1240 px container
 export const CARD_IMAGE_SIZES =
-  '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
+  '(min-width: 1240px) 290px, (min-width: 1024px) 33vw, 50vw';
+// display widths for Cloudinary images: stored urls are never transformed
 export const GALLERY_IMAGE_WIDTHS = [640, 1200] as const;
 // one column on mobile, half of the page from lg
 export const GALLERY_IMAGE_SIZES = '(min-width: 1024px) 50vw, 100vw';
