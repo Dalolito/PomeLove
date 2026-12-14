@@ -2,17 +2,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import ButtonLink from '@/shared/components/ui/button-link';
+import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
+import {
+  HERO_BREEDING_IMAGE_SRC,
+  HERO_CLIENT_PHOTO,
+  HERO_MAIN_IMAGE_SIZES,
+  HERO_MAIN_IMAGE_SRC,
+  HERO_SMALL_IMAGE_SIZES,
+} from '@/features/home/constants';
 
 type HomeHeroProps = {
   locale: string;
   dict: Dictionary;
 };
 
-const HERO_IMAGE_SRC = '/media/carousel-2/img-1.jpeg';
-// half the 1240px container on desktop, the full width on the phone
-const HERO_IMAGE_SIZES =
-  '(min-width: 1240px) 600px, (min-width: 768px) 50vw, 100vw';
+const SMALL_PHOTO_CLASS =
+  'bg-surface relative overflow-hidden rounded-[14px] md:rounded-[20px]';
 
 export default function HomeHero({ locale, dict }: HomeHeroProps) {
   return (
@@ -38,16 +44,36 @@ export default function HomeHero({ locale, dict }: HomeHeroProps) {
         </div>
       </div>
 
-      {/* the photo goes first on the phone; the h1 stays first in the DOM */}
-      <div className="bg-surface md:rounded-image relative order-first aspect-[4/3] overflow-hidden rounded-[20px] md:order-none md:aspect-square">
-        <Image
-          src={HERO_IMAGE_SRC}
-          alt={dict.home.heroImageAlt}
-          fill
-          priority
-          sizes={HERO_IMAGE_SIZES}
-          className="object-cover object-top"
-        />
+      {/* the mosaic goes first on the phone; the h1 stays first in the DOM */}
+      <div className="order-first grid h-[300px] grid-cols-[2fr_1fr] grid-rows-2 gap-2 md:order-none md:h-[560px] md:grid-cols-[1.35fr_1fr] md:gap-3.5">
+        <div className="bg-surface md:rounded-image relative row-span-2 overflow-hidden rounded-[20px]">
+          <Image
+            src={HERO_MAIN_IMAGE_SRC}
+            alt={dict.home.heroImageAlt}
+            fill
+            priority
+            sizes={HERO_MAIN_IMAGE_SIZES}
+            className="object-cover object-top"
+          />
+        </div>
+        <div className={SMALL_PHOTO_CLASS}>
+          <Image
+            src={CLIENT_PHOTO_SOURCES[HERO_CLIENT_PHOTO]}
+            alt={dict.clientPhotos[HERO_CLIENT_PHOTO]}
+            fill
+            sizes={HERO_SMALL_IMAGE_SIZES}
+            className="object-cover"
+          />
+        </div>
+        <div className={SMALL_PHOTO_CLASS}>
+          <Image
+            src={HERO_BREEDING_IMAGE_SRC}
+            alt={dict.about.breeding.photos.twoPuppies}
+            fill
+            sizes={HERO_SMALL_IMAGE_SIZES}
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );
