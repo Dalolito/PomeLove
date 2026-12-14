@@ -5,6 +5,8 @@ import JsonLd from '@/features/seo/components/json-ld';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { buildFaqPageSchema } from '@/features/seo/structured-data';
 import HomeWhatsAppButton from '@/shared/contact/components/home-whatsapp-button';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
+import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { toLocale } from '@/shared/i18n/locales';
 
@@ -55,6 +57,10 @@ export default async function FaqPage({ params }: FaqPageProps) {
           <HomeWhatsAppButton dict={dict} />
         </div>
       </section>
+      <WhatsAppStickyBar
+        href={buildBasicWhatsAppUrl(dict)}
+        label={dict.home.whatsappText}
+      />
     </div>
   );
 }

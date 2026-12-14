@@ -61,8 +61,7 @@
     "fallbacks": {
       "noName": "No name",
       "noCategory": "No category",
-      "noDescription": "No description available",
-      "pet": "Pet"
+      "noDescription": "No description available"
     },
     "errors": {
       "unexpected": "Unexpected error"
@@ -243,7 +242,6 @@
         "gender": "Gender",
         "description": "Description",
         "available": "Available",
-        "categoryPrice": "category",
         "actions": "Actions"
       },
       "actions": {
@@ -467,6 +465,21 @@
       "contactTitle": "Contact",
       "faqTitle": "Frequently asked questions",
       "locationLabel": "Location"
+    }
+  },
+  "puppyDetail": {
+    "breadcrumbLabel": "Breadcrumb",
+    "description": "Description",
+    "father": "Father",
+    "mother": "Mother",
+    "fatherAlt": "{name}'s father",
+    "motherAlt": "{name}'s mother",
+    "contactDetails": "{location} · {phone}",
+    "gallery": {
+      "label": "Photos and videos of {name}",
+      "viewPhoto": "View photo {n}",
+      "viewVideo": "View video {n}",
+      "videoUnsupported": "Your browser can't play this video."
     }
   }
 }

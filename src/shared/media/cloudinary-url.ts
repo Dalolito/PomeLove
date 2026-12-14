@@ -88,6 +88,34 @@ export function isCloudinaryImageUrl(url: string): boolean {
   return buildCloudinaryImageUrl(url, CLOUDINARY_IMAGE_WIDTHS[0]) !== url;
 }
 
+// the first frame of a Cloudinary video as a sized image, for thumbnails and the
+// poster; null for any other url. Widths round up like the photos (at most 4 per video)
+export function buildCloudinaryVideoPosterUrl(
+  url: string,
+  width: number
+): string | null {
+  const segments = readPathSegments(url);
+  if (!segments) return null;
+
+  const [cloud, resourceType, deliveryType, ...rest] = segments;
+  if (resourceType !== 'video' || deliveryType !== DELIVERY_TYPE) return null;
+  if (rest.length === 0 || TRANSFORMATION_SEGMENT.test(rest[0])) return null;
+
+  const fileName = FILE_NAME.exec(rest[rest.length - 1]);
+  if (!fileName) return null;
+
+  const transformation = `so_0,f_auto,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
+  return [
+    `https://${CLOUDINARY_HOST}`,
+    cloud,
+    resourceType,
+    deliveryType,
+    transformation,
+    ...rest.slice(0, -1),
+    `${fileName[1]}.jpg`,
+  ].join('/');
+}
+
 // undefined when the url is not a Cloudinary image, so no fake srcset is rendered
 export function buildCloudinarySrcSet(
   url: string,

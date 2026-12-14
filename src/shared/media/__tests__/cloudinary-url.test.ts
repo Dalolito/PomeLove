@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildCloudinaryImageUrl,
   buildCloudinarySrcSet,
+  buildCloudinaryVideoPosterUrl,
   cloudinaryImageLoader,
   isCloudinaryImageUrl,
   isOwnCloudinaryUrl,
@@ -228,5 +229,34 @@ describe('isCloudinaryImageUrl', () => {
     expect(isCloudinaryImageUrl(`${BASE}/image/upload/v1/a.jpg`)).toBe(true);
     expect(isCloudinaryImageUrl(`${BASE}/video/upload/v1/a.mp4`)).toBe(false);
     expect(isCloudinaryImageUrl('/placeholder-puppy.svg')).toBe(false);
+  });
+});
+
+describe('buildCloudinaryVideoPosterUrl', () => {
+  const video = `${BASE}/video/upload/v1756313800/pomelove/puppies/1756313799951_bebvy05awao.mp4`;
+
+  it('asks for the first frame as a jpg at the rounded width', () => {
+    expect(buildCloudinaryVideoPosterUrl(video, 750)).toBe(
+      `${BASE}/video/upload/so_0,f_auto,q_auto,c_limit,w_960/v1756313800/pomelove/puppies/1756313799951_bebvy05awao.jpg`
+    );
+  });
+
+  it('gives every requested width one of four urls', () => {
+    const widths = [64, 80, 96, 160, 320, 600, 750, 1200, 2000];
+    const urls = new Set(
+      widths.map(width => buildCloudinaryVideoPosterUrl(video, width))
+    );
+
+    expect(urls.size).toBeLessThanOrEqual(4);
+  });
+
+  it.each([
+    ['a Cloudinary image', `${BASE}/image/upload/v1/a.jpg`],
+    ['an already transformed video', `${BASE}/video/upload/so_2/v1/a.mp4`],
+    ['a video without an extension', `${BASE}/video/upload/v1/a`],
+    ['a video on another host', 'https://cdn.test/luna.mp4'],
+    ['the placeholder', '/placeholder-puppy.svg'],
+  ])('returns null for %s', (_label, url) => {
+    expect(buildCloudinaryVideoPosterUrl(url, 320)).toBeNull();
   });
 });

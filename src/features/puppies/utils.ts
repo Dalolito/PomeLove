@@ -1,10 +1,7 @@
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { formatPrice } from '@/shared/utils/format-price';
-import {
-  openWhatsAppChat,
-  openWhatsAppMessage,
-} from '@/shared/contact/whatsapp';
+import { buildWhatsAppUrl } from '@/shared/contact/whatsapp';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
 import type {
   CatalogSearchFilters,
@@ -150,24 +147,17 @@ export function validateImageUrl(url: string | null | undefined): string {
   return cleanUrl;
 }
 
-export function openWhatsAppContact(
+// the chat opens with a message about this puppy, or about similar ones when it has a family
+export function buildPuppyWhatsAppUrl(
   puppy: PuppySummary,
-  dict: Dictionary,
-  locale: string = 'es'
-): void {
-  try {
-    const message = generateWhatsAppMessage(puppy, dict, locale);
-    openWhatsAppMessage(message);
-  } catch (error) {
-    console.error('Error opening WhatsApp:', error);
-    openWhatsAppChat();
-  }
+  dict: Dictionary
+): string {
+  return buildWhatsAppUrl(generateWhatsAppMessage(puppy, dict));
 }
 
 function generateWhatsAppMessage(
   puppy: PuppySummary,
-  dict: Dictionary,
-  locale: string
+  dict: Dictionary
 ): string {
   const messageTemplate = puppy.available
     ? dict.whatsapp?.messageTemplate ||

@@ -147,7 +147,7 @@ Navigation is a `<Link>` styled as a button; actions are `<button>`. At most two
 
 ### WhatsApp sticky bar (phone only)
 
-Fixed to the bottom, `ground` background, `line` top border, padding `12px 16px` plus `env(safe-area-inset-bottom)`. One full-width primary pill with the WhatsApp icon. Text: "WhatsApp: +57 300 443 9574" on general pages, "Preguntar sobre este peludo" on the puppy detail. Hidden from `md` up. Add bottom padding to the page so the footer is never covered.
+Fixed to the bottom, `ground` background, `line` top border, padding `12px 16px` plus `env(safe-area-inset-bottom)`. One full-width primary pill with the WhatsApp icon. Text: "WhatsApp: +57 300 443 9574" on general pages, "Preguntar sobre este peludo" on the puppy detail. Hidden from `md` up. Add bottom padding to the page so the footer is never covered. Each public page renders its own bar (the layout only keeps the bottom padding), so the detail can ask about its puppy: a new public page must render one too.
 
 ### Footer
 

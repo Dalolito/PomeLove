@@ -4,6 +4,7 @@ import {
   catalogSearchParamsSchema,
   MAX_PUPPY_MEDIA,
   puppyIdSchema,
+  puppyRouteIdSchema,
 } from '@/features/puppies/schemas';
 
 const CLOUD_NAME = 'test-cloud';
@@ -124,6 +125,28 @@ describe('puppyIdSchema', () => {
     expect(puppyIdSchema.safeParse('abc').success).toBe(false);
     expect(puppyIdSchema.safeParse('0').success).toBe(false);
     expect(puppyIdSchema.safeParse('1.5').success).toBe(false);
+  });
+});
+
+describe('puppyRouteIdSchema', () => {
+  it.each(['1', '12', '2147483647'])('accepts %s', id => {
+    expect(puppyRouteIdSchema.safeParse(id).data).toBe(Number(id));
+  });
+
+  it.each([
+    '12abc',
+    '0',
+    '-1',
+    '012',
+    '1e2',
+    ' 12',
+    '12 ',
+    '1.5',
+    '',
+    '2147483648',
+    '99999999999',
+  ])('rejects %j', id => {
+    expect(puppyRouteIdSchema.safeParse(id).success).toBe(false);
   });
 });
 

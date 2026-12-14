@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import AboutContent from '@/features/about/components/about-content';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { toLocale } from '@/shared/i18n/locales';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
+import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 
 interface AboutPageProps {
@@ -43,6 +45,10 @@ export default async function AboutPage({ params }: AboutPageProps) {
       >
         <AboutContent dict={dict} locale={locale} />
       </Suspense>
+      <WhatsAppStickyBar
+        href={buildBasicWhatsAppUrl(dict)}
+        label={dict.home.whatsappText}
+      />
     </div>
   );
 }

@@ -2,9 +2,11 @@ import { use } from 'react';
 import type { Metadata } from 'next';
 import ButtonLink from '@/shared/components/ui/button-link';
 import StatsGrid from '@/shared/components/ui/stats-grid';
+import ContactBand from '@/shared/contact/components/contact-band';
+import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { toLocale } from '@/shared/i18n/locales';
-import HomeContactBand from '@/features/home/components/home-contact-band';
 import HomeHero from '@/features/home/components/home-hero';
 import AvailablePuppies from '@/features/puppies/components/available-puppies';
 import JsonLd from '@/features/seo/components/json-ld';
@@ -72,7 +74,19 @@ export default function HomePage({
         </div>
       </section>
 
-      <HomeContactBand dict={dict} />
+      <ContactBand
+        title={dict.home.contactTitle}
+        description={dict.home.contactDescription}
+        whatsapp={{
+          href: buildBasicWhatsAppUrl(dict),
+          label: dict.home.whatsappText,
+        }}
+        facebookLabel={dict.home.facebookText}
+      />
+      <WhatsAppStickyBar
+        href={buildBasicWhatsAppUrl(dict)}
+        label={dict.home.whatsappText}
+      />
     </div>
   );
 }

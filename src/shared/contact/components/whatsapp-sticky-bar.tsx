@@ -1,25 +1,31 @@
 import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import { getButtonClassName } from '@/shared/components/ui/button-styles';
 import WhatsAppLink from '@/shared/contact/components/whatsapp-link';
-import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
-import type { Dictionary } from '@/shared/i18n/dictionary';
 
-type WhatsAppStickyBarProps = {
-  dict: Dictionary;
+export type WhatsAppStickyBarProps = {
+  href: string;
+  label: string;
+  leadLabel?: string;
 };
 
-export default function WhatsAppStickyBar({ dict }: WhatsAppStickyBarProps) {
+// each public page renders exactly one: the general chat, or the puppy's message
+export default function WhatsAppStickyBar({
+  href,
+  label,
+  leadLabel,
+}: WhatsAppStickyBarProps) {
   return (
     <div className="border-line bg-ground fixed inset-x-0 bottom-0 z-40 border-t px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 md:hidden">
       <WhatsAppLink
-        href={buildBasicWhatsAppUrl(dict)}
+        href={href}
+        leadLabel={leadLabel}
         className={`${getButtonClassName('primary')} w-full`}
       >
         <ChatBubbleOvalLeftEllipsisIcon
-          className="h-6 w-6"
+          className="h-6 w-6 shrink-0"
           aria-hidden="true"
         />
-        {dict.home.whatsappText}
+        {label}
       </WhatsAppLink>
     </div>
   );
