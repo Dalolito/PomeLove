@@ -6,6 +6,7 @@ import {
   buildCloudinaryVideoUrl,
 } from '@/shared/media/cloudinary-url';
 import CloudinaryVideo from '@/shared/media/components/cloudinary-video';
+import PhotoViewerTrigger from '@/shared/media/components/photo-viewer-trigger';
 import AboutCheckList from '@/features/about/components/about-check-list';
 import {
   BREEDING_LARGE_SIZES,
@@ -35,13 +36,15 @@ export default function AboutBreeding({
       item.shape === 'large' ? BREEDING_LARGE_SIZES : BREEDING_SMALL_SIZES;
     if (item.kind === 'photo') {
       return (
-        <Image
-          src={item.src}
-          alt={breeding.photos[item.altKey]}
-          fill
-          sizes={sizes}
-          className="object-cover"
-        />
+        <PhotoViewerTrigger src={item.src}>
+          <Image
+            src={item.src}
+            alt={breeding.photos[item.altKey]}
+            fill
+            sizes={sizes}
+            className="object-cover"
+          />
+        </PhotoViewerTrigger>
       );
     }
     return (

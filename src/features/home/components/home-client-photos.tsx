@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
+import PhotoViewerTrigger from '@/shared/media/components/photo-viewer-trigger';
 import {
   HOME_CLIENT_PHOTO_SIZES,
   HOME_CLIENT_PHOTOS,
@@ -64,13 +65,15 @@ export default function HomeClientPhotos({
             key={photo}
             className={`bg-surface relative aspect-[3/4] w-[150px] shrink-0 snap-start overflow-hidden rounded-2xl md:w-auto ${index >= HOME_CLIENT_PHOTOS_ON_DESKTOP ? 'md:hidden' : ''}`}
           >
-            <Image
-              src={CLIENT_PHOTO_SOURCES[photo]}
-              alt={photoAlts[photo]}
-              fill
-              sizes={HOME_CLIENT_PHOTO_SIZES}
-              className="object-cover"
-            />
+            <PhotoViewerTrigger src={CLIENT_PHOTO_SOURCES[photo]}>
+              <Image
+                src={CLIENT_PHOTO_SOURCES[photo]}
+                alt={photoAlts[photo]}
+                fill
+                sizes={HOME_CLIENT_PHOTO_SIZES}
+                className="object-cover"
+              />
+            </PhotoViewerTrigger>
           </li>
         ))}
       </ul>

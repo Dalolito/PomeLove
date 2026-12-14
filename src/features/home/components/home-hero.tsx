@@ -8,6 +8,7 @@ import HeroMosaic, {
 } from '@/shared/components/ui/hero-mosaic';
 import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
+import PhotoViewerTrigger from '@/shared/media/components/photo-viewer-trigger';
 import {
   HERO_BREEDING_IMAGE_SRC,
   HERO_CLIENT_PHOTO,
@@ -45,32 +46,38 @@ export default function HomeHero({ locale, dict }: HomeHeroProps) {
 
       <HeroMosaic
         main={
-          <Image
-            src={HERO_MAIN_IMAGE_SRC}
-            alt={dict.home.heroImageAlt}
-            fill
-            priority
-            sizes={HERO_MOSAIC_MAIN_SIZES}
-            className="object-cover object-top"
-          />
+          <PhotoViewerTrigger src={HERO_MAIN_IMAGE_SRC}>
+            <Image
+              src={HERO_MAIN_IMAGE_SRC}
+              alt={dict.home.heroImageAlt}
+              fill
+              priority
+              sizes={HERO_MOSAIC_MAIN_SIZES}
+              className="object-cover object-top"
+            />
+          </PhotoViewerTrigger>
         }
         top={
-          <Image
-            src={CLIENT_PHOTO_SOURCES[HERO_CLIENT_PHOTO]}
-            alt={dict.clientPhotos[HERO_CLIENT_PHOTO]}
-            fill
-            sizes={HERO_MOSAIC_SMALL_SIZES}
-            className="object-cover"
-          />
+          <PhotoViewerTrigger src={CLIENT_PHOTO_SOURCES[HERO_CLIENT_PHOTO]}>
+            <Image
+              src={CLIENT_PHOTO_SOURCES[HERO_CLIENT_PHOTO]}
+              alt={dict.clientPhotos[HERO_CLIENT_PHOTO]}
+              fill
+              sizes={HERO_MOSAIC_SMALL_SIZES}
+              className="object-cover"
+            />
+          </PhotoViewerTrigger>
         }
         bottom={
-          <Image
-            src={HERO_BREEDING_IMAGE_SRC}
-            alt={dict.about.breeding.photos.twoPuppies}
-            fill
-            sizes={HERO_MOSAIC_SMALL_SIZES}
-            className="object-cover"
-          />
+          <PhotoViewerTrigger src={HERO_BREEDING_IMAGE_SRC}>
+            <Image
+              src={HERO_BREEDING_IMAGE_SRC}
+              alt={dict.about.breeding.photos.twoPuppies}
+              fill
+              sizes={HERO_MOSAIC_SMALL_SIZES}
+              className="object-cover"
+            />
+          </PhotoViewerTrigger>
         }
       />
     </section>

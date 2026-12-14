@@ -567,6 +567,14 @@
       "fullscreen": "Ver video en pantalla completa",
       "loading": "Cargando video…",
       "unsupported": "Tu navegador no puede reproducir este video."
+    },
+    "photoViewer": {
+      "open": "Ver foto en grande: {alt}",
+      "label": "Visor de fotos",
+      "close": "Cerrar visor",
+      "previous": "Foto anterior",
+      "next": "Foto siguiente",
+      "counter": "{current} / {total}"
     }
   }
 }
