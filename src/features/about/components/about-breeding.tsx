@@ -21,11 +21,13 @@ import {
 type AboutBreedingProps = {
   breeding: Dictionary['about']['breeding'];
   videos: Dictionary['about']['videos'];
+  videoLabels: Dictionary['media']['video'];
 };
 
 export default function AboutBreeding({
   breeding,
   videos,
+  videoLabels,
 }: AboutBreedingProps) {
   // render
   const renderMedia = (item: BreedingMediaItem) => {
@@ -48,7 +50,8 @@ export default function AboutBreeding({
         posterSrc={buildCloudinaryVideoPosterUrl(item.url, SMALL_VIDEO_WIDTH)}
         posterSizes={sizes}
         label={replaceText(videos.playBreeding, { n: item.number })}
-        unsupportedText={videos.unsupported}
+        labels={videoLabels}
+        fit="cover"
       />
     );
   };

@@ -7,3 +7,14 @@ export interface MediaFile {
   size: number;
   isUploaded?: boolean;
 }
+
+// the player's texts, already translated (the media.video group of the dictionaries)
+export type VideoPlayerLabels = {
+  play: string;
+  pause: string;
+  fullscreen: string;
+  loading: string;
+  unsupported: string;
+};
+
+export type VideoFit = 'cover' | 'contain';

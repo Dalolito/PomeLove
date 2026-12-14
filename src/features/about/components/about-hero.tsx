@@ -24,6 +24,7 @@ type AboutHeroProps = {
   experience: Dictionary['about']['experience'];
   photoAlts: Dictionary['clientPhotos'];
   videos: Dictionary['about']['videos'];
+  videoLabels: Dictionary['media']['video'];
 };
 
 export default function AboutHero({
@@ -32,6 +33,7 @@ export default function AboutHero({
   experience,
   photoAlts,
   videos,
+  videoLabels,
 }: AboutHeroProps) {
   return (
     <section className="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
@@ -95,7 +97,8 @@ export default function AboutHero({
             )}
             posterSizes={HERO_MOSAIC_SMALL_SIZES}
             label={videos.playHero}
-            unsupportedText={videos.unsupported}
+            labels={videoLabels}
+            fit="cover"
           />
         }
       />

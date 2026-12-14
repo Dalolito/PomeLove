@@ -45,12 +45,17 @@ export default async function AboutPage({ params }: AboutPageProps) {
         experience={about.experience}
         photoAlts={dict.clientPhotos}
         videos={about.videos}
+        videoLabels={dict.media.video}
       />
       <AboutHappyClients
         happyClients={about.happyClients}
         photoAlts={dict.clientPhotos}
       />
-      <AboutBreeding breeding={about.breeding} videos={about.videos} />
+      <AboutBreeding
+        breeding={about.breeding}
+        videos={about.videos}
+        videoLabels={dict.media.video}
+      />
       <AboutCertifications certifications={about.certifications} />
       <AboutExports exports={about.exports} />
 

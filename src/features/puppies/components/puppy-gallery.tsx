@@ -5,10 +5,12 @@ import {
   buildCloudinaryVideoPosterUrl,
   buildCloudinaryVideoUrl,
 } from '@/shared/media/cloudinary-url';
+import CloudinaryVideo from '@/shared/media/components/cloudinary-video';
 import {
   UPLOADED_VIDEO_MAIN_POSTER_WIDTH,
   UPLOADED_VIDEO_WIDTH,
 } from '@/shared/media/constants';
+import type { VideoPlayerLabels } from '@/shared/media/types';
 import PuppyGalleryThumbnail from '@/features/puppies/components/puppy-gallery-thumbnail';
 import PuppyImage from '@/features/puppies/components/puppy-image';
 import { GALLERY_IMAGE_SIZES } from '@/features/puppies/constants';
@@ -23,7 +25,7 @@ type PuppyGalleryProps = {
   items: GalleryItem[];
   imageAlt: string;
   label: string;
-  videoUnsupported: string;
+  videoLabels: VideoPlayerLabels;
 };
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -56,7 +58,7 @@ export default function PuppyGallery({
   items,
   imageAlt,
   label,
-  videoUnsupported,
+  videoLabels,
 }: PuppyGalleryProps) {
   // state
   const trackRef = useRef<HTMLDivElement>(null);
@@ -80,13 +82,9 @@ export default function PuppyGallery({
     setActiveIndex(Math.round(track.scrollLeft / track.clientWidth));
   };
 
-  // arrows move between items only while the focus is inside the gallery; a focused
-  // video keeps them for seeking
+  // arrows move between items only while the focus is inside the gallery
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
     if (event.defaultPrevented) return;
-    if (event.target instanceof Element && event.target.closest('video')) {
-      return;
-    }
     const step =
       event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (step === 0) return;
@@ -96,11 +94,10 @@ export default function PuppyGallery({
 
   // effects
   useEffect(() => {
-    trackRef.current
-      ?.querySelectorAll<HTMLVideoElement>('video')
-      .forEach(video => {
-        if (Number(video.dataset.index) !== activeIndex) video.pause();
-      });
+    const cells = Array.from(trackRef.current?.children ?? []);
+    cells.forEach((cell, index) => {
+      if (index !== activeIndex) cell.querySelector('video')?.pause();
+    });
 
     const row = thumbnailRowRef.current;
     const thumbnail = row?.children[activeIndex];
@@ -139,23 +136,17 @@ export default function PuppyGallery({
             className="relative aspect-square w-full shrink-0 snap-center"
           >
             {item.type === 'video' ? (
-              <video
+              <CloudinaryVideo
                 src={buildCloudinaryVideoUrl(item.url, UPLOADED_VIDEO_WIDTH)}
-                data-index={index}
-                poster={
-                  buildCloudinaryVideoPosterUrl(
-                    item.url,
-                    UPLOADED_VIDEO_MAIN_POSTER_WIDTH
-                  ) ?? undefined
-                }
-                controls
-                playsInline
-                muted
-                preload="metadata"
-                className="bg-ink h-full w-full object-contain"
-              >
-                {videoUnsupported}
-              </video>
+                posterSrc={buildCloudinaryVideoPosterUrl(
+                  item.url,
+                  UPLOADED_VIDEO_MAIN_POSTER_WIDTH
+                )}
+                posterSizes={GALLERY_IMAGE_SIZES}
+                label={item.thumbnailLabel}
+                labels={videoLabels}
+                fit="contain"
+              />
             ) : (
               <PuppyImage
                 src={item.url}

@@ -64,7 +64,7 @@ export default function PuppyDetail({ puppy, dict, locale }: PuppyDetailProps) {
           items={galleryItems}
           imageAlt={`${puppy.name} - ${puppy.category.name}`}
           label={replaceText(labels.gallery.label, { name: puppy.name })}
-          videoUnsupported={labels.gallery.videoUnsupported}
+          videoLabels={dict.media.video}
         />
         <PuppyDetailSummary
           puppy={puppy}

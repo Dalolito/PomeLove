@@ -29,4 +29,9 @@ export const UPLOADED_VIDEO_WIDTH = 640;
 export const UPLOADED_VIDEO_MAIN_POSTER_WIDTH = 960;
 export const UPLOADED_VIDEO_THUMBNAIL_POSTER_WIDTH = 320;
 
+export const VIDEO_FIT_CLASS = {
+  cover: 'object-cover',
+  contain: 'object-contain',
+} as const;
+
 export const PLACEHOLDER_IMAGE_SRC = '/placeholder-puppy.svg';
