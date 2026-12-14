@@ -326,8 +326,7 @@
   },
   "about": {
     "hero": {
-      "cta": "Meet our puppies",
-      "imageAlt": "Smiling woman holding a cream Pomeranian puppy"
+      "cta": "Meet our puppies"
     },
     "happyClients": {
       "title": "Over 100 Puppies Sold",
@@ -338,14 +337,7 @@
         "years": "Years of experience",
         "korean": "Years importing Korean lines"
       },
-      "photosTitle": "Happy clients with their puppies",
-      "photos": {
-        "puppyAtHome": "Cream Pomeranian puppy sitting on a tiled floor",
-        "girlOnBicycle": "Girl on a bicycle with an orange Pomeranian in the basket",
-        "manAtPark": "Man lying on a blanket in a park next to an orange Pomeranian",
-        "womanAtAirport": "Woman at an airport holding a brown Pomeranian",
-        "manWithWhitePuppy": "Man sitting with a white Pomeranian puppy on his lap"
-      }
+      "photosTitle": "Happy clients with their puppies"
     },
     "experience": {
       "title": "Over 10 Years of Experience",
@@ -540,5 +532,19 @@
       "viewVideo": "View video {n}",
       "videoUnsupported": "Your browser can't play this video."
     }
+  },
+  "clientPhotos": {
+    "womanWithCreamPuppy": "Smiling woman holding a cream Pomeranian puppy",
+    "manAtPark": "Man lying on a blanket in a park next to an orange Pomeranian",
+    "twoPuppiesInArms": "Person holding two Pomeranian puppies, one cream and one white",
+    "manWithWhitePuppy": "Man sitting with a white Pomeranian puppy on his lap",
+    "puppyAtHome": "Cream Pomeranian puppy sitting on a tiled floor",
+    "girlOnBicycle": "Girl on a bicycle with an orange Pomeranian in the basket",
+    "womanInCar": "Woman in a car holding a dark brown Pomeranian puppy",
+    "womanAtAirport": "Woman at an airport holding a brown Pomeranian",
+    "puppiesInJacketArms": "Person in a blue jacket holding several Pomeranian puppies",
+    "puppyInPinkOnLawn": "White and grey Pomeranian puppy in pink clothes on the lawn",
+    "twoPuppiesInCart": "Two Pomeranians, one white and one brown, in a shopping cart",
+    "puppyInStroller": "Brown and white Pomeranian sitting in a pet stroller"
   }
 }

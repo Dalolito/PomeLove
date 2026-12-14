@@ -1,20 +1,19 @@
+import type { ClientPhotoKey } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 
 type AboutPhoto<AltKey> = { src: string; altKey: AltKey };
 
-export const ABOUT_HERO_IMAGE_SRC = '/media/carousel-1/img-1.jpeg';
+export const ABOUT_HERO_PHOTO: ClientPhotoKey = 'womanWithCreamPuppy';
 // half the 1240px container on desktop, the full width on the phone
 export const ABOUT_HERO_IMAGE_SIZES =
   '(min-width: 1240px) 600px, (min-width: 768px) 50vw, 100vw';
 
-export const CLIENT_PHOTOS: AboutPhoto<
-  keyof Dictionary['about']['happyClients']['photos']
->[] = [
-  { src: '/media/happy-client-4.jpeg', altKey: 'puppyAtHome' },
-  { src: '/media/happy-client-5.jpeg', altKey: 'girlOnBicycle' },
-  { src: '/media/happy-client-1.jpeg', altKey: 'manAtPark' },
-  { src: '/media/carousel-1/img-7.jpeg', altKey: 'womanAtAirport' },
-  { src: '/media/happy-client-3.jpeg', altKey: 'manWithWhitePuppy' },
+export const ABOUT_CLIENT_PHOTOS: ClientPhotoKey[] = [
+  'puppyAtHome',
+  'girlOnBicycle',
+  'manAtPark',
+  'womanAtAirport',
+  'manWithWhitePuppy',
 ];
 // five columns on desktop, two on the phone
 export const CLIENT_PHOTO_SIZES =

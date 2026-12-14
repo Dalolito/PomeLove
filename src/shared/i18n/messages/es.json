@@ -326,8 +326,7 @@
   },
   "about": {
     "hero": {
-      "cta": "Conoce nuestros cachorros",
-      "imageAlt": "Mujer sonriente cargando un cachorro Pomerania crema"
+      "cta": "Conoce nuestros cachorros"
     },
     "happyClients": {
       "title": "Más de 100 Cachorros Vendidos",
@@ -338,14 +337,7 @@
         "years": "Años de experiencia",
         "korean": "Años importando líneas coreanas"
       },
-      "photosTitle": "Clientes felices con sus cachorros",
-      "photos": {
-        "puppyAtHome": "Cachorro Pomerania crema sentado en un piso de baldosas",
-        "girlOnBicycle": "Niña en bicicleta con un Pomerania naranja en la canasta",
-        "manAtPark": "Hombre recostado en una manta en un parque junto a un Pomerania naranja",
-        "womanAtAirport": "Mujer en un aeropuerto cargando un Pomerania café",
-        "manWithWhitePuppy": "Hombre sentado con un cachorro Pomerania blanco en las piernas"
-      }
+      "photosTitle": "Clientes felices con sus cachorros"
     },
     "experience": {
       "title": "Más de 10 Años de Experiencia",
@@ -540,5 +532,19 @@
       "viewVideo": "Ver video {n}",
       "videoUnsupported": "Tu navegador no puede reproducir este video."
     }
+  },
+  "clientPhotos": {
+    "womanWithCreamPuppy": "Mujer sonriente cargando un cachorro Pomerania crema",
+    "manAtPark": "Hombre recostado en una manta en un parque junto a un Pomerania naranja",
+    "twoPuppiesInArms": "Persona cargando dos cachorros Pomerania, uno crema y uno blanco",
+    "manWithWhitePuppy": "Hombre sentado con un cachorro Pomerania blanco en las piernas",
+    "puppyAtHome": "Cachorro Pomerania crema sentado en un piso de baldosas",
+    "girlOnBicycle": "Niña en bicicleta con un Pomerania naranja en la canasta",
+    "womanInCar": "Mujer en un carro cargando un cachorro Pomerania café oscuro",
+    "womanAtAirport": "Mujer en un aeropuerto cargando un Pomerania café",
+    "puppiesInJacketArms": "Persona con chaqueta azul cargando varios cachorros Pomerania",
+    "puppyInPinkOnLawn": "Cachorro Pomerania blanco y gris con ropa rosada sobre el césped",
+    "twoPuppiesInCart": "Dos Pomerania, uno blanco y uno café, dentro de un carrito de compras",
+    "puppyInStroller": "Pomerania café y blanco sentado en un coche para mascotas"
   }
 }

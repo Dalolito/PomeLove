@@ -1,21 +1,24 @@
 import Image from 'next/image';
 import ButtonLink from '@/shared/components/ui/button-link';
+import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import {
   ABOUT_HERO_IMAGE_SIZES,
-  ABOUT_HERO_IMAGE_SRC,
+  ABOUT_HERO_PHOTO,
 } from '@/features/about/constants';
 
 type AboutHeroProps = {
   locale: string;
   hero: Dictionary['about']['hero'];
   experience: Dictionary['about']['experience'];
+  photoAlts: Dictionary['clientPhotos'];
 };
 
 export default function AboutHero({
   locale,
   hero,
   experience,
+  photoAlts,
 }: AboutHeroProps) {
   return (
     <section className="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
@@ -50,8 +53,8 @@ export default function AboutHero({
       {/* the photo goes first on the phone; the h1 stays first in the DOM */}
       <div className="bg-surface md:rounded-image relative order-first aspect-[4/3] overflow-hidden rounded-[20px] md:order-none md:aspect-[4/5]">
         <Image
-          src={ABOUT_HERO_IMAGE_SRC}
-          alt={hero.imageAlt}
+          src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_PHOTO]}
+          alt={photoAlts[ABOUT_HERO_PHOTO]}
           fill
           priority
           sizes={ABOUT_HERO_IMAGE_SIZES}

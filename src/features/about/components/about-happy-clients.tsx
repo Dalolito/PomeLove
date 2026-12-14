@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import StatsGrid from '@/shared/components/ui/stats-grid';
+import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import {
+  ABOUT_CLIENT_PHOTOS,
   CLIENT_PHOTO_SIZES,
-  CLIENT_PHOTOS,
   SECTION_LEAD_CLASS,
   SECTION_TITLE_CLASS,
   SUBSECTION_TITLE_CLASS,
@@ -11,10 +12,12 @@ import {
 
 type AboutHappyClientsProps = {
   happyClients: Dictionary['about']['happyClients'];
+  photoAlts: Dictionary['clientPhotos'];
 };
 
 export default function AboutHappyClients({
   happyClients,
+  photoAlts,
 }: AboutHappyClientsProps) {
   return (
     <section>
@@ -29,14 +32,14 @@ export default function AboutHappyClients({
         {happyClients.photosTitle}
       </h3>
       <ul className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:grid-cols-5 md:gap-4">
-        {CLIENT_PHOTOS.map(photo => (
+        {ABOUT_CLIENT_PHOTOS.map(photo => (
           <li
-            key={photo.src}
+            key={photo}
             className="bg-surface relative aspect-[3/4] overflow-hidden rounded-2xl md:rounded-[20px]"
           >
             <Image
-              src={photo.src}
-              alt={happyClients.photos[photo.altKey]}
+              src={CLIENT_PHOTO_SOURCES[photo]}
+              alt={photoAlts[photo]}
               fill
               sizes={CLIENT_PHOTO_SIZES}
               className="object-cover"
