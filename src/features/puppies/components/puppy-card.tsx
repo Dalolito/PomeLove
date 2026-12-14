@@ -27,7 +27,7 @@ type PuppyCardProps = {
 };
 
 // six rows: photo, header, band, category, price and the WhatsApp button,
-// which only available puppies have (the row stays empty for the rest).
+// which asks about similar puppies when this one already has a family.
 // with subgrid each one takes the height of the tallest in its grid row.
 // the name links to the detail page and its ::after covers the whole card;
 // the WhatsApp button sits above it
@@ -86,27 +86,25 @@ export default function PuppyCard({
         </span>
       </p>
 
-      {puppy.available && (
-        <div className="relative z-10 px-3 pb-3 md:px-5 md:pb-4">
-          <WhatsAppLink
-            href={buildPuppyWhatsAppUrl(puppy, dict)}
-            leadLabel={puppy.name}
-            ariaLabel={replaceText(whatsappLabels.whatsappAriaLabel, {
-              name: puppy.name,
-            })}
-            className="border-accent text-accent hover:bg-surface flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 px-3 text-sm font-bold transition-colors md:text-[15px]"
-          >
-            <ChatBubbleOvalLeftEllipsisIcon
-              className="h-5 w-5 shrink-0"
-              aria-hidden="true"
-            />
-            <span className="md:hidden">{whatsappLabels.whatsappShort}</span>
-            <span className="hidden md:inline">
-              {whatsappLabels.whatsappLong}
-            </span>
-          </WhatsAppLink>
-        </div>
-      )}
+      <div className="relative z-10 px-3 pb-3 md:px-5 md:pb-4">
+        <WhatsAppLink
+          href={buildPuppyWhatsAppUrl(puppy, dict)}
+          leadLabel={puppy.name}
+          ariaLabel={replaceText(whatsappLabels.whatsappAriaLabel, {
+            name: puppy.name,
+          })}
+          className="border-accent text-accent hover:bg-surface flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 px-3 text-sm font-bold transition-colors md:text-[15px]"
+        >
+          <ChatBubbleOvalLeftEllipsisIcon
+            className="h-5 w-5 shrink-0"
+            aria-hidden="true"
+          />
+          <span className="md:hidden">{whatsappLabels.whatsappShort}</span>
+          <span className="hidden md:inline">
+            {whatsappLabels.whatsappLong}
+          </span>
+        </WhatsAppLink>
+      </div>
     </article>
   );
 }
