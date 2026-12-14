@@ -104,10 +104,10 @@ export function buildCloudinaryVideoPosterUrl(
   ].join('/');
 }
 
-// a Cloudinary video at a rounded width (at most 960, the largest image width);
-// any other url comes back as it is
+// a Cloudinary video at a rounded width (at most 960, the largest image width),
+// without its audio track so it cannot be unmuted; any other url comes back as it is
 export function buildCloudinaryVideoUrl(url: string, width: number): string {
-  const transformation = `f_auto,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
+  const transformation = `ac_none,f_auto,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
   return insertTransformation(url, 'video', transformation) ?? url;
 }
 

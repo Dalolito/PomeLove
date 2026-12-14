@@ -265,9 +265,9 @@ describe('buildCloudinaryVideoPosterUrl', () => {
 describe('buildCloudinaryVideoUrl', () => {
   const video = `${BASE}/video/upload/v1756313800/pomelove/about/kennel.mp4`;
 
-  it('asks for the video in the best format and quality at the rounded width', () => {
+  it('asks for the video without audio, in the best format and quality at the rounded width', () => {
     expect(buildCloudinaryVideoUrl(video, 300)).toBe(
-      `${BASE}/video/upload/f_auto,q_auto,c_limit,w_320/v1756313800/pomelove/about/kennel.mp4`
+      `${BASE}/video/upload/ac_none,f_auto,q_auto,c_limit,w_320/v1756313800/pomelove/about/kennel.mp4`
     );
   });
 
@@ -282,7 +282,7 @@ describe('buildCloudinaryVideoUrl', () => {
         480
       )
     ).toBe(
-      `${BASE}/video/upload/f_auto,q_auto,c_limit,w_480/pomelove/about/kennel.mp4`
+      `${BASE}/video/upload/ac_none,f_auto,q_auto,c_limit,w_480/pomelove/about/kennel.mp4`
     );
   });
 
