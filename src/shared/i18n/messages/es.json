@@ -61,8 +61,7 @@
     "fallbacks": {
       "noName": "Sin nombre",
       "noCategory": "Sin categoría",
-      "noDescription": "Sin descripción disponible",
-      "pet": "Mascota"
+      "noDescription": "Sin descripción disponible"
     },
     "errors": {
       "unexpected": "Error inesperado"
@@ -244,7 +243,6 @@
         "age": "Edad",
         "description": "Descripción",
         "available": "Disponible",
-        "categoryPrice": "categoría",
         "actions": "Acciones"
       },
       "actions": {

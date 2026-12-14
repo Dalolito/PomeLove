@@ -1,11 +1,7 @@
 import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { formatPrice } from '@/shared/utils/format-price';
-import {
-  buildWhatsAppUrl,
-  openWhatsAppChat,
-  openWhatsAppMessage,
-} from '@/shared/contact/whatsapp';
+import { buildWhatsAppUrl } from '@/shared/contact/whatsapp';
 import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
 import type {
   CatalogSearchFilters,
@@ -149,20 +145,6 @@ export function validateImageUrl(url: string | null | undefined): string {
   }
 
   return cleanUrl;
-}
-
-export function openWhatsAppContact(
-  puppy: PuppySummary,
-  dict: Dictionary,
-  locale: string = 'es'
-): void {
-  try {
-    const message = generateWhatsAppMessage(puppy, dict);
-    openWhatsAppMessage(message);
-  } catch (error) {
-    console.error('Error opening WhatsApp:', error);
-    openWhatsAppChat();
-  }
 }
 
 // the chat opens with a message about this puppy, or about similar ones when it has a family
