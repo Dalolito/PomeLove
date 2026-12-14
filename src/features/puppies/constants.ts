@@ -15,3 +15,7 @@ export const GALLERY_THUMBNAIL_SIZES = '(min-width: 768px) 80px, 64px';
 export const PARENT_IMAGE_SIZES = '(min-width: 768px) 280px, 50vw';
 export const ADMIN_ROW_IMAGE_WIDTHS = [160] as const;
 export const OG_IMAGE_WIDTH = 1200;
+// past either limit the description starts folded to six lines with a "read more";
+// about six lines of the summary column on a 390 px phone
+export const DESCRIPTION_PREVIEW_MAX_CHARS = 280;
+export const DESCRIPTION_PREVIEW_MAX_LINES = 6;

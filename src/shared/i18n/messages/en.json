@@ -521,6 +521,8 @@
   "puppyDetail": {
     "breadcrumbLabel": "Breadcrumb",
     "description": "Description",
+    "readMore": "Read more",
+    "readLess": "Read less",
     "father": "Father",
     "mother": "Mother",
     "fatherAlt": "{name}'s father",

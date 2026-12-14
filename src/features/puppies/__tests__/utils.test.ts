@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import es from '@/shared/i18n/messages/es.json';
 
+import {
+  DESCRIPTION_PREVIEW_MAX_CHARS,
+  DESCRIPTION_PREVIEW_MAX_LINES,
+} from '@/features/puppies/constants';
 import type { PuppySummary } from '@/features/puppies/types';
 import {
   buildCatalogHref,
   buildPuppyWhatsAppUrl,
   filterPuppies,
   formatCategoryMinPrice,
+  isLongDescription,
 } from '@/features/puppies/utils';
 
 const NBSP = '\u00a0';
@@ -124,5 +129,26 @@ describe('buildPuppyWhatsAppUrl', () => {
     expect(readMessage(buildPuppyWhatsAppUrl(puppy, es))).toBe(
       '¡Hola! Me gustaría preguntar por peludos similares a Max (Mini - Macho), ¿tienen otros disponibles?'
     );
+  });
+});
+
+describe('isLongDescription', () => {
+  it('keeps a short description open', () => {
+    expect(isLongDescription('Juguetón y cariñoso.')).toBe(false);
+  });
+
+  it('folds a description past the character limit', () => {
+    expect(isLongDescription('a'.repeat(DESCRIPTION_PREVIEW_MAX_CHARS))).toBe(
+      false
+    );
+    expect(
+      isLongDescription('a'.repeat(DESCRIPTION_PREVIEW_MAX_CHARS + 1))
+    ).toBe(true);
+  });
+
+  it('folds a short description with more lines than the preview', () => {
+    const lines = Array(DESCRIPTION_PREVIEW_MAX_LINES + 1).fill('a');
+    expect(isLongDescription(lines.join('\n'))).toBe(true);
+    expect(isLongDescription(lines.slice(1).join('\n'))).toBe(false);
   });
 });
