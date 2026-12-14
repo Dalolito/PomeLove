@@ -1,21 +1,37 @@
 import Image from 'next/image';
 import ButtonLink from '@/shared/components/ui/button-link';
+import HeroMosaic, {
+  HERO_MOSAIC_MAIN_SIZES,
+  HERO_MOSAIC_SMALL_SIZES,
+} from '@/shared/components/ui/hero-mosaic';
+import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
+import {
+  buildCloudinaryVideoPosterUrl,
+  buildCloudinaryVideoUrl,
+} from '@/shared/media/cloudinary-url';
+import CloudinaryVideo from '@/shared/media/components/cloudinary-video';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import {
-  ABOUT_HERO_IMAGE_SIZES,
-  ABOUT_HERO_IMAGE_SRC,
+  ABOUT_HERO_PHOTO,
+  ABOUT_HERO_SMALL_PHOTO,
+  ABOUT_HERO_VIDEO_URL,
+  SMALL_VIDEO_WIDTH,
 } from '@/features/about/constants';
 
 type AboutHeroProps = {
   locale: string;
   hero: Dictionary['about']['hero'];
   experience: Dictionary['about']['experience'];
+  photoAlts: Dictionary['clientPhotos'];
+  videos: Dictionary['about']['videos'];
 };
 
 export default function AboutHero({
   locale,
   hero,
   experience,
+  photoAlts,
+  videos,
 }: AboutHeroProps) {
   return (
     <section className="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
@@ -47,17 +63,42 @@ export default function AboutHero({
         </ol>
       </div>
 
-      {/* the photo goes first on the phone; the h1 stays first in the DOM */}
-      <div className="bg-surface md:rounded-image relative order-first aspect-[4/3] overflow-hidden rounded-[20px] md:order-none md:aspect-[4/5]">
-        <Image
-          src={ABOUT_HERO_IMAGE_SRC}
-          alt={hero.imageAlt}
-          fill
-          priority
-          sizes={ABOUT_HERO_IMAGE_SIZES}
-          className="object-cover"
-        />
-      </div>
+      <HeroMosaic
+        main={
+          <Image
+            src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_PHOTO]}
+            alt={photoAlts[ABOUT_HERO_PHOTO]}
+            fill
+            priority
+            sizes={HERO_MOSAIC_MAIN_SIZES}
+            className="object-cover"
+          />
+        }
+        top={
+          <Image
+            src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_SMALL_PHOTO]}
+            alt={photoAlts[ABOUT_HERO_SMALL_PHOTO]}
+            fill
+            sizes={HERO_MOSAIC_SMALL_SIZES}
+            className="object-cover"
+          />
+        }
+        bottom={
+          <CloudinaryVideo
+            src={buildCloudinaryVideoUrl(
+              ABOUT_HERO_VIDEO_URL,
+              SMALL_VIDEO_WIDTH
+            )}
+            posterSrc={buildCloudinaryVideoPosterUrl(
+              ABOUT_HERO_VIDEO_URL,
+              SMALL_VIDEO_WIDTH
+            )}
+            posterSizes={HERO_MOSAIC_SMALL_SIZES}
+            label={videos.playHero}
+            unsupportedText={videos.unsupported}
+          />
+        }
+      />
     </section>
   );
 }

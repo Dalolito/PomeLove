@@ -47,22 +47,10 @@ export function parseCloudinaryUrl(
 // for display only: stored urls stay untransformed. Any cloud is accepted
 // because the puppy schema only lets our own cloud into the database
 export function buildCloudinaryImageUrl(url: string, width: number): string {
-  const segments = readPathSegments(url);
-  if (!segments) return url;
-
-  const [cloud, resourceType, deliveryType, ...rest] = segments;
-  if (resourceType !== 'image' || deliveryType !== DELIVERY_TYPE) return url;
-  if (rest.length === 0 || TRANSFORMATION_SEGMENT.test(rest[0])) return url;
-
-  const transformation = `f_auto,q_auto,c_limit,w_${width}`;
-  return [
-    `https://${CLOUDINARY_HOST}`,
-    cloud,
-    resourceType,
-    deliveryType,
-    transformation,
-    ...rest,
-  ].join('/');
+  return (
+    insertTransformation(url, 'image', `f_auto,q_auto,c_limit,w_${width}`) ??
+    url
+  );
 }
 
 // next/image asks for many widths; rounding them up to this short list keeps each
@@ -116,6 +104,13 @@ export function buildCloudinaryVideoPosterUrl(
   ].join('/');
 }
 
+// a Cloudinary video at a rounded width (at most 960, the largest image width),
+// without its audio track so it cannot be unmuted; any other url comes back as it is
+export function buildCloudinaryVideoUrl(url: string, width: number): string {
+  const transformation = `ac_none,f_auto,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
+  return insertTransformation(url, 'video', transformation) ?? url;
+}
+
 // undefined when the url is not a Cloudinary image, so no fake srcset is rendered
 export function buildCloudinarySrcSet(
   url: string,
@@ -147,6 +142,29 @@ function readPathSegments(url: string): string[] | null {
 
   const segments = parsed.pathname.slice(1).split('/');
   return segments.every(segment => segment !== '') ? segments : null;
+}
+
+// null unless the url is an untransformed upload of this resource type
+function insertTransformation(
+  url: string,
+  resourceType: CloudinaryResourceType,
+  transformation: string
+): string | null {
+  const segments = readPathSegments(url);
+  if (!segments) return null;
+
+  const [cloud, type, deliveryType, ...rest] = segments;
+  if (type !== resourceType || deliveryType !== DELIVERY_TYPE) return null;
+  if (rest.length === 0 || TRANSFORMATION_SEGMENT.test(rest[0])) return null;
+
+  return [
+    `https://${CLOUDINARY_HOST}`,
+    cloud,
+    type,
+    deliveryType,
+    transformation,
+    ...rest,
+  ].join('/');
 }
 
 function isResourceType(value: string): value is CloudinaryResourceType {

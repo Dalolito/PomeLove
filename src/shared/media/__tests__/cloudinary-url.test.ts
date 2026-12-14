@@ -3,6 +3,7 @@ import {
   buildCloudinaryImageUrl,
   buildCloudinarySrcSet,
   buildCloudinaryVideoPosterUrl,
+  buildCloudinaryVideoUrl,
   cloudinaryImageLoader,
   isCloudinaryImageUrl,
   isOwnCloudinaryUrl,
@@ -258,5 +259,42 @@ describe('buildCloudinaryVideoPosterUrl', () => {
     ['the placeholder', '/placeholder-puppy.svg'],
   ])('returns null for %s', (_label, url) => {
     expect(buildCloudinaryVideoPosterUrl(url, 320)).toBeNull();
+  });
+});
+
+describe('buildCloudinaryVideoUrl', () => {
+  const video = `${BASE}/video/upload/v1756313800/pomelove/about/kennel.mp4`;
+
+  it('asks for the video without audio, in the best format and quality at the rounded width', () => {
+    expect(buildCloudinaryVideoUrl(video, 300)).toBe(
+      `${BASE}/video/upload/ac_none,f_auto,q_auto,c_limit,w_320/v1756313800/pomelove/about/kennel.mp4`
+    );
+  });
+
+  it('never asks for more than 960 px', () => {
+    expect(buildCloudinaryVideoUrl(video, 2000)).toContain('w_960/');
+  });
+
+  it('keeps a url without a version', () => {
+    expect(
+      buildCloudinaryVideoUrl(
+        `${BASE}/video/upload/pomelove/about/kennel.mp4`,
+        480
+      )
+    ).toBe(
+      `${BASE}/video/upload/ac_none,f_auto,q_auto,c_limit,w_480/pomelove/about/kennel.mp4`
+    );
+  });
+
+  it.each([
+    ['an image', `${BASE}/image/upload/v1/pomelove/puppies/a.jpg`],
+    [
+      'a transformed video',
+      `${BASE}/video/upload/w_300/v1/pomelove/about/kennel.mp4`,
+    ],
+    ['another host', 'https://example.com/video/upload/v1/kennel.mp4'],
+    ['a local file', '/media/carousel-2/video-1.mp4'],
+  ])('leaves %s as it is', (_case, url) => {
+    expect(buildCloudinaryVideoUrl(url, 480)).toBe(url);
   });
 });

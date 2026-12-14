@@ -7,6 +7,7 @@ import { getButtonClassName } from '@/shared/components/ui/button-styles';
 import WhatsAppLink from '@/shared/contact/components/whatsapp-link';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import { addBreakOpportunities } from '@/shared/utils/add-break-opportunities';
+import PuppyDetailDescription from '@/features/puppies/components/puppy-detail-description';
 import PuppyGenderAgeBand from '@/features/puppies/components/puppy-gender-age-band';
 import PuppyStatus from '@/features/puppies/components/puppy-status';
 import type { PuppyDetailData } from '@/features/puppies/types';
@@ -15,6 +16,7 @@ import { formatCategoryMinPrice } from '@/features/puppies/utils';
 type PuppyDetailSummaryProps = {
   puppy: PuppyDetailData;
   whatsapp: { href: string; label: string };
+  description: string;
   dict: Dictionary;
   locale: string;
 };
@@ -22,6 +24,7 @@ type PuppyDetailSummaryProps = {
 export default function PuppyDetailSummary({
   puppy,
   whatsapp,
+  description,
   dict,
   locale,
 }: PuppyDetailSummaryProps) {
@@ -44,6 +47,15 @@ export default function PuppyDetailSummary({
       <p className="text-muted mt-4 w-full min-w-0 [overflow-wrap:anywhere]">
         {addBreakOpportunities(puppy.category.name)}
       </p>
+
+      {description && (
+        <PuppyDetailDescription
+          description={description}
+          title={dict.puppyDetail.description}
+          readMore={dict.puppyDetail.readMore}
+          readLess={dict.puppyDetail.readLess}
+        />
+      )}
 
       <p className="mt-3 flex flex-col items-center">
         <span className="text-muted text-sm">{dict.catalog.fromPrice}</span>

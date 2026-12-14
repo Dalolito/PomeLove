@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import StatsGrid from '@/shared/components/ui/stats-grid';
+import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import {
-  CLIENT_PHOTO_SIZES,
-  CLIENT_PHOTOS,
+  ABOUT_CLIENT_PHOTOS,
+  MOSAIC_SHAPE_CLASS,
+  MOSAIC_SHAPE_SIZES,
   SECTION_LEAD_CLASS,
   SECTION_TITLE_CLASS,
   SUBSECTION_TITLE_CLASS,
@@ -11,10 +13,12 @@ import {
 
 type AboutHappyClientsProps = {
   happyClients: Dictionary['about']['happyClients'];
+  photoAlts: Dictionary['clientPhotos'];
 };
 
 export default function AboutHappyClients({
   happyClients,
+  photoAlts,
 }: AboutHappyClientsProps) {
   return (
     <section>
@@ -28,17 +32,17 @@ export default function AboutHappyClients({
       <h3 className={`${SUBSECTION_TITLE_CLASS} mt-10 md:mt-16`}>
         {happyClients.photosTitle}
       </h3>
-      <ul className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:grid-cols-5 md:gap-4">
-        {CLIENT_PHOTOS.map(photo => (
+      <ul className="mt-4 grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 md:mt-6 md:auto-rows-[200px] md:grid-cols-5">
+        {ABOUT_CLIENT_PHOTOS.map(({ photo, shape }) => (
           <li
-            key={photo.src}
-            className="bg-surface relative aspect-[3/4] overflow-hidden rounded-2xl md:rounded-[20px]"
+            key={photo}
+            className={`bg-surface relative overflow-hidden rounded-2xl ${MOSAIC_SHAPE_CLASS[shape]}`}
           >
             <Image
-              src={photo.src}
-              alt={happyClients.photos[photo.altKey]}
+              src={CLIENT_PHOTO_SOURCES[photo]}
+              alt={photoAlts[photo]}
               fill
-              sizes={CLIENT_PHOTO_SIZES}
+              sizes={MOSAIC_SHAPE_SIZES[shape]}
               className="object-cover"
             />
           </li>

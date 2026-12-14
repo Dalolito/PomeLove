@@ -167,16 +167,16 @@ The card is one `<Link>` to the detail page: no buttons inside it.
 Structure, top to bottom, all centered:
 
 1. Photo: square (`aspect-ratio: 1`), edge to edge at the top of the card, `object-fit: cover`, `next/image` with `sizes`.
-2. Status: 8 px dot + 13 px bold text, "Disponible" (`available`) or "Con una familia" (`muted`, grey dot).
-3. Name: h3, display 700.
+2. Status: 8 px dot + 12 px bold text, "Disponible" (`available`) or "Con una familia" (`muted`, grey dot).
+3. Name: h3, display 700, 17 px phone / 21 px desktop, line height 1.15, `text-balance`. Status and name share one row of the subgrid (the header).
 4. **Gender and age band**, the most prominent block after the photo:
-   - **Desktop:** one band across the whole card width (negative margin to the card edges), `surface` background, `line` top and bottom borders, split in two equal halves by a `1px line-strong` vertical divider. Left: gender icon + "Macho"/"Hembra"; right: calendar icon + age. 16 px bold, 56 px tall.
-   - **Phone:** two full-width rows stacked inside the band: gender on top, age below, separated by a `1px line-strong` horizontal divider. 15 px bold, 40 px each.
-   - Gender uses the same colour for both; only the icon changes. The text label is always there.
-5. Category: `muted`, 13 px phone / 15 px desktop, may wrap to several lines (see "Long category names").
-6. Price, pinned to the bottom (`margin-top: auto`) above a `line` divider: "desde" (12 px, `muted`) and the formatted price (16 px phone / 19 px desktop, 700).
+   - **Desktop:** one band across the whole card width, `surface` background with no top or bottom border, split in two equal halves by a `1px line-strong` vertical divider. Left: gender icon + "Macho"/"Hembra"; right: calendar icon + age, each icon above its text. 15 px semibold (600), `text-balance`, 56 px tall.
+   - **Phone:** two full-width rows stacked inside the band: gender on top, age below, separated by a `1px line-strong` horizontal divider. 14 px semibold, 40 px each.
+   - The icons are `accent`; gender uses the same colour for both, only the icon changes. The text label is always there. The detail page band takes the same weight and icon colour.
+5. Category: `muted`, 12.5 px phone / 14 px desktop, may wrap to several lines (see "Long category names").
+6. Price on one line, pinned to the bottom (`margin-top: auto`) above a `line` divider: "desde" (12 px, `muted`) and the formatted price (15 px phone / 18 px desktop, 700), in a wrapping flex aligned on the baseline.
 
-The card is a flex column so all cards in a row end at the same height. The current WhatsApp button on each card goes away: the contact happens on the detail page and in the sticky bar.
+**Rows aligned with subgrid.** The grid defines the rows: each card spans five (photo, header, band, category, price) with `grid-row: span 5` and `grid-template-rows: subgrid`, through the `<li>` and the `<Link>`, with no row gap inside the card. Each part takes the height of the tallest one in its row, so a two-line name or a long age never pushes the band, the category or the price out of line, and no text is cut. The grid has no row gap (it would fall between the five rows of each card): the bottom padding of each `<li>` separates the card rows. Without subgrid (`@supports`, Safari < 16) the card is a flex column as before. The current WhatsApp button on each card goes away: the contact happens on the detail page and in the sticky bar.
 
 ### Long category names
 
@@ -225,11 +225,12 @@ Text in brackets is the dictionary key or content source.
 
 ### Home
 
-1. Hero. Phone: photo (4:3, 20 px radius) above the text. Desktop: text left, square photo right (28 px radius). h1 [`header.subtitle`], lead [`about.experience.subtitle`], primary "Buscar un peludo" + text link "Sobre nosotros →".
+1. Hero. A photo mosaic: the main photo (`carousel-2/img-1`, `object-top`, the only `priority` image) on two rows, with a client photo above a breeding photo beside it. Phone: above the text, about 300 px tall, columns `2fr 1fr`, 8 px gap, 20 px radius on the main photo and 14 px on the small ones. Desktop: text left, the mosaic right, about 560 px tall, columns `1.35fr 1fr`, 14 px gap, 28 px radius on the main photo and 20 px on the small ones. h1 [`header.subtitle`], lead [`about.experience.subtitle`], primary "Buscar un peludo" + text link "Sobre nosotros →".
 2. Stats (four).
-3. "Disponibles ahora" [`home.available_now`] + description, centered; grid of 4 cards; centered outline button [`home.viewAllPuppies`].
-4. Dark contact band [`home.contactTitle`, `home.contactDescription`], WhatsApp button and "Síguenos en Facebook" as a text link.
-5. Footer.
+3. "Clientes felices con sus cachorros" [`about.happyClients.photosTitle`, `about.happyClients.subtitle`] with a text link "Sobre nosotros →" (to the right of the title on desktop, below the photos on the phone). Desktop: six client photos in one row (3:4, 16 px radius, 12 px gap). Phone: a sideways strip of eight 150 px photos with scroll snap and no visible scrollbar, reaching the screen edge; it is a focusable region labelled by the title. All lazy. The client photos and their alts live in one list (`shared/config/client-photos.ts`, `clientPhotos.*`).
+4. "Disponibles ahora" [`home.available_now`] + description, centered; grid of 4 cards; centered outline button [`home.viewAllPuppies`].
+5. Dark contact band [`home.contactTitle`, `home.contactDescription`], WhatsApp button and "Síguenos en Facebook" as a text link.
+6. Footer.
 
 ### Catalog ("Buscar un peludo")
 
@@ -245,19 +246,20 @@ Text in brackets is the dictionary key or content source.
 3. Summary block, centered. Phone: below the gallery. Desktop: right column beside the gallery.
    - status, name (h1);
    - the gender/age band (desktop style, split in two, on both sizes here);
-   - the category, then "desde" + price (30 px display);
+   - the category;
+   - the description in a `card` box with a `line` border (16/20 px padding): a small bold title [`puppyDetail.description`] and the text left-aligned in `muted`, keeping line breaks. Past 280 characters or six lines it folds to six lines with a native `<details>` toggle, "Leer más" / "Leer menos" [`puppyDetail.readMore`, `puppyDetail.readLess`]; the fold needs `:has()`, and without it the whole text shows with no toggle. No description, no box;
+   - "desde" + price (30 px display);
    - the primary WhatsApp button [`buttons.ask_about_puppy`], or [`buttons.ask_about_similar`] when the puppy is not available;
    - "← Volver al catálogo".
-4. "Descripción" with the puppy's description.
-5. "Linaje de los Padres": two square photos, "Padre" and "Madre" (these two words move into the dictionaries).
-6. Dark contact band with location, phone and Facebook.
-7. Footer.
+4. "Linaje de los Padres": two square photos, "Padre" and "Madre" (these two words move into the dictionaries).
+5. Dark contact band with location, phone and Facebook.
+6. Footer.
 
 The old "Información Básica" box is removed: everything in it is already in the summary block.
 
 ### About ("Sobre nosotros")
 
-Keep every current section and text, in this order: hero with the timeline under the lead (the title "Más de 10 Años de Experiencia" appears once), "Más de 100 Cachorros Vendidos" with stats and the client photos ("Clientes felices con sus cachorros"), "Crianza en Entorno Familiar" on a surface section, "Certificaciones Internacionales" with the badges as a check list and "La Diferencia POMELOVE KOREA" in a white box, "Exportadores de Pomeranias" with the numbered process and the country pills, then the dark band with [`about.exports.cta`] and "Conoce nuestros cachorros". Client photos are static (no carousel); the about media moves to Cloudinary separately.
+Keep every current section and text, in this order: hero with the timeline under the lead (the title "Más de 10 Años de Experiencia" appears once), "Más de 100 Cachorros Vendidos" with stats and the client photos ("Clientes felices con sus cachorros"), "Crianza en Entorno Familiar" on a surface section, "Certificaciones Internacionales" with the badges as a check list and "La Diferencia POMELOVE KOREA" in a white box, "Exportadores de Pomeranias" with the numbered process and the country pills, then the dark band with [`about.exports.cta`] and "Conoce nuestros cachorros". Client photos are static (no carousel): a mosaic of ten photos from the shared list, without the hero photo. Desktop: 5 columns, rows of about 200 px, `grid-auto-flow: dense`, 12 px gap; one 2×2, one tall 1×2, one wide 2×1 and the rest 1×1, three full rows. Phone: 2 columns with the same large, tall and wide photos and one more tall one, so there are no holes. 16 px radius, `object-cover`, lazy, `sizes` per shape. The about media moves to Cloudinary separately.
 
 ### FAQ
 

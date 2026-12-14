@@ -2,7 +2,11 @@ import { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { formatPrice } from '@/shared/utils/format-price';
 import { buildWhatsAppUrl } from '@/shared/contact/whatsapp';
-import { PLACEHOLDER_IMAGE } from '@/features/puppies/constants';
+import {
+  DESCRIPTION_PREVIEW_MAX_CHARS,
+  DESCRIPTION_PREVIEW_MAX_LINES,
+  PLACEHOLDER_IMAGE,
+} from '@/features/puppies/constants';
 import type {
   CatalogSearchFilters,
   CategoryOption,
@@ -119,6 +123,14 @@ export function getLocalizedDescription(
 }
 
 // keeps only what the admin selects show, so prices do not reach the client
+export function isLongDescription(description: string): boolean {
+  const lineCount = description.split('\n').length;
+  return (
+    description.length > DESCRIPTION_PREVIEW_MAX_CHARS ||
+    lineCount > DESCRIPTION_PREVIEW_MAX_LINES
+  );
+}
+
 export function toCategoryOptions(
   categories: CategoryOption[]
 ): CategoryOption[] {

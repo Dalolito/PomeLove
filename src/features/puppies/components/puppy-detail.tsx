@@ -69,23 +69,13 @@ export default function PuppyDetail({ puppy, dict, locale }: PuppyDetailProps) {
         <PuppyDetailSummary
           puppy={puppy}
           whatsapp={whatsapp}
+          description={description}
           dict={dict}
           locale={locale}
         />
       </div>
 
       <div className="mt-10 flex flex-col gap-10 md:mt-20 md:gap-20">
-        {description && (
-          <section className="mx-auto w-full max-w-3xl">
-            <h2 className="font-display text-balance text-[26px] font-bold leading-[1.1] md:text-[40px] md:leading-[1.05]">
-              {labels.description}
-            </h2>
-            <p className="mt-4 whitespace-pre-line text-pretty md:text-[17px] md:leading-[1.55]">
-              {description}
-            </p>
-          </section>
-        )}
-
         <PuppyDetailParents
           puppyName={puppy.name}
           fatherImage={puppy.fatherImage}
