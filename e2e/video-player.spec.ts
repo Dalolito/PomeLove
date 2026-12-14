@@ -83,16 +83,30 @@ test('the play button works with the keyboard', async ({ page }) => {
   ).toBeFocused();
 });
 
-test('a double click opens full screen and keeps it playing', async ({
+const isFullscreen = (page: Page) =>
+  page.evaluate(() => document.fullscreenElement !== null);
+
+// away from the big button, in the corner of the video (also in full screen)
+async function doubleClickVideo(page: Page): Promise<void> {
+  const box = await page.locator('video').boundingBox();
+  await page.mouse.dblclick(box!.x + 12, box!.y + box!.height - 12);
+}
+
+test('a double click opens full screen and another one leaves it, playing', async ({
   page,
 }) => {
   await startHeroVideo(page, 1440);
-  const box = await page.locator('video').boundingBox();
-  await page.mouse.dblclick(box!.x + 12, box!.y + box!.height - 12);
 
-  await expect
-    .poll(() => page.evaluate(() => document.fullscreenElement !== null))
-    .toBe(true);
+  await doubleClickVideo(page);
+  await expect.poll(() => isFullscreen(page)).toBe(true);
+  await expect(
+    page.getByRole('button', { name: 'Pausar video', exact: true })
+  ).toBeAttached();
+
+  // a third click right away would count as a double click with the second
+  await page.waitForTimeout(400);
+  await doubleClickVideo(page);
+  await expect.poll(() => isFullscreen(page)).toBe(false);
   await expect(
     page.getByRole('button', { name: 'Pausar video', exact: true })
   ).toBeAttached();
@@ -112,7 +126,5 @@ test('there is a full screen button on desktop', async ({ page }) => {
   });
   await expect(button).toBeVisible();
   await button.click();
-  await expect
-    .poll(() => page.evaluate(() => document.fullscreenElement !== null))
-    .toBe(true);
+  await expect.poll(() => isFullscreen(page)).toBe(true);
 });

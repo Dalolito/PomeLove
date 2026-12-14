@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowsPointingOutIcon } from '@heroicons/react/24/outline';
 import { PauseIcon, PlayIcon } from '@heroicons/react/24/solid';
-import { enterFullscreen } from '@/shared/media/fullscreen';
+import { enterFullscreen, toggleFullscreen } from '@/shared/media/fullscreen';
 import { VIDEO_FIT_CLASS } from '@/shared/media/constants';
 import type { VideoFit, VideoPlayerLabels } from '@/shared/media/types';
 import { useDoubleTap } from '@/shared/media/use-double-tap';
@@ -40,8 +40,14 @@ export default function VideoPlayer({
       enterFullscreen(containerRef.current, videoRef.current);
     }
   };
-  // the second tap undoes what the first one did before going full screen
-  const handleTap = useDoubleTap(toggle, openFullscreen);
+  const switchFullscreen = (): void => {
+    if (containerRef.current && videoRef.current) {
+      toggleFullscreen(containerRef.current, videoRef.current);
+    }
+  };
+  // the second tap undoes what the first one did before entering or leaving
+  // full screen
+  const handleTap = useDoubleTap(toggle, switchFullscreen);
 
   // effects
   // the poster button is gone, so the focus moves to the player button

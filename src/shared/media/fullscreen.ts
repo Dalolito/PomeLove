@@ -16,3 +16,18 @@ export function enterFullscreen(
   }
   (video as WebkitVideoElement).webkitEnterFullscreen?.();
 }
+
+// a second double tap leaves full screen; the iPhone native one has its own exit
+export function toggleFullscreen(
+  container: HTMLElement,
+  video: HTMLVideoElement
+): void {
+  const { ownerDocument } = container;
+  if (ownerDocument.fullscreenElement === container) {
+    ownerDocument.exitFullscreen().catch(() => {
+      // already left (Esc or the system gesture)
+    });
+    return;
+  }
+  enterFullscreen(container, video);
+}
