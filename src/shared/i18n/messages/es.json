@@ -90,7 +90,6 @@
   "admin": {
     "menu": "Menú Admin",
     "puppys": "Mascotas",
-    "categories": "Categorías",
     "subtitle": "Panel de administración",
     "auth": {
       "login": {
@@ -240,7 +239,6 @@
         "age": "Edad",
         "category": "Categoría",
         "gender": "Género",
-        "age": "Edad",
         "description": "Descripción",
         "available": "Disponible",
         "actions": "Acciones"

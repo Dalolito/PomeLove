@@ -90,7 +90,6 @@
   "admin": {
     "menu": "Admin Menu",
     "puppys": "Pets",
-    "categories": "Categories",
     "subtitle": "Administration panel",
     "auth": {
       "login": {
