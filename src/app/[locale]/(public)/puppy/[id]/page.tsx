@@ -73,7 +73,7 @@ export default async function PuppyDetailPage({
     notFound();
   }
 
-  // the same trail as the visible breadcrumb in PuppyDetailHeader
+  // the same trail as the visible PuppyBreadcrumb
   const pageLocale = toLocale(locale);
   const breadcrumb = buildBreadcrumbSchema([
     { name: dict.navigation.home, url: buildPageUrl(pageLocale, '') },
@@ -85,10 +85,10 @@ export default async function PuppyDetailPage({
   ]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
       <JsonLd data={breadcrumb} />
       <PuppyDetail puppy={puppy} dict={dict} locale={locale} />
-    </div>
+    </>
   );
 }
 

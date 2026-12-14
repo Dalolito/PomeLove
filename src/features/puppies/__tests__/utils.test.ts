@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import es from '@/shared/i18n/messages/es.json';
 
 import type { PuppySummary } from '@/features/puppies/types';
 import {
   buildCatalogHref,
+  buildPuppyWhatsAppUrl,
   filterPuppies,
   formatCategoryMinPrice,
 } from '@/features/puppies/utils';
@@ -94,5 +96,33 @@ describe('buildCatalogHref', () => {
         availability: 'adopted',
       })
     ).toBe('/en/catalog?category=4&gender=female&availability=adopted');
+  });
+});
+
+describe('buildPuppyWhatsAppUrl', () => {
+  function readMessage(url: string): string {
+    const parsed = new URL(url);
+    expect(parsed.origin + parsed.pathname).toBe('https://wa.me/573004439574');
+    return parsed.searchParams.get('text') ?? '';
+  }
+
+  it('asks about the puppy while it is available', () => {
+    const puppy = buildPuppy('7', { name: 'Luna', gender: 'female' });
+
+    expect(readMessage(buildPuppyWhatsAppUrl(puppy, es))).toBe(
+      '¡Hola! Estoy interesado en Luna (Mini - Hembra), ¿me podrías dar más información?'
+    );
+  });
+
+  it('asks about similar puppies when it has a family', () => {
+    const puppy = buildPuppy('7', {
+      name: 'Max',
+      gender: 'male',
+      available: false,
+    });
+
+    expect(readMessage(buildPuppyWhatsAppUrl(puppy, es))).toBe(
+      '¡Hola! Me gustaría preguntar por peludos similares a Max (Mini - Macho), ¿tienen otros disponibles?'
+    );
   });
 });

@@ -470,6 +470,13 @@
     }
   },
   "puppyDetail": {
+    "breadcrumbLabel": "Breadcrumb",
+    "description": "Description",
+    "father": "Father",
+    "mother": "Mother",
+    "fatherAlt": "{name}'s father",
+    "motherAlt": "{name}'s mother",
+    "contactDetails": "{location} · {phone}",
     "gallery": {
       "label": "Photos and videos of {name}",
       "viewPhoto": "View photo {n}",

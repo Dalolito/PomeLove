@@ -471,6 +471,13 @@
     }
   },
   "puppyDetail": {
+    "breadcrumbLabel": "Ruta de navegación",
+    "description": "Descripción",
+    "father": "Padre",
+    "mother": "Madre",
+    "fatherAlt": "Padre de {name}",
+    "motherAlt": "Madre de {name}",
+    "contactDetails": "{location} · {phone}",
     "gallery": {
       "label": "Fotos y videos de {name}",
       "viewPhoto": "Ver foto {n}",
