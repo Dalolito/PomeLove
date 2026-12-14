@@ -1,4 +1,5 @@
 import ContactBand from '@/shared/contact/components/contact-band';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 import PuppyBreadcrumb from '@/features/puppies/components/puppy-breadcrumb';
@@ -102,6 +103,12 @@ export default function PuppyDetail({ puppy, dict, locale }: PuppyDetailProps) {
           facebookLabel={dict.home.facebookText}
         />
       </div>
+
+      <WhatsAppStickyBar
+        href={whatsapp.href}
+        label={whatsapp.label}
+        leadLabel={puppy.name}
+      />
     </div>
   );
 }

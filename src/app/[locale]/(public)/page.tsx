@@ -4,6 +4,7 @@ import ButtonLink from '@/shared/components/ui/button-link';
 import StatsGrid from '@/shared/components/ui/stats-grid';
 import ContactBand from '@/shared/contact/components/contact-band';
 import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { toLocale } from '@/shared/i18n/locales';
 import HomeHero from '@/features/home/components/home-hero';
@@ -81,6 +82,10 @@ export default function HomePage({
           label: dict.home.whatsappText,
         }}
         facebookLabel={dict.home.facebookText}
+      />
+      <WhatsAppStickyBar
+        href={buildBasicWhatsAppUrl(dict)}
+        label={dict.home.whatsappText}
       />
     </div>
   );

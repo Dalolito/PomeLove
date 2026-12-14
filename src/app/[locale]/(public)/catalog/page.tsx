@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { toLocale } from '@/shared/i18n/locales';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
+import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
 import { listCachedCategories } from '@/features/categories/queries';
@@ -99,6 +101,10 @@ export default async function CatalogPage({
       <div className="mt-6">
         <PuppyGrid puppies={filteredPuppies} dict={dict} locale={locale} />
       </div>
+      <WhatsAppStickyBar
+        href={buildBasicWhatsAppUrl(dict)}
+        label={dict.home.whatsappText}
+      />
     </div>
   );
 }
