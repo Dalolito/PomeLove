@@ -75,7 +75,12 @@
     "contactTitle": "Did you find your perfect companion?",
     "contactDescription": "Contact us now and we'll help you learn more about our adorable puppies",
     "whatsappText": "WhatsApp: +57 300 443 9574",
-    "facebookText": "Follow us on Facebook"
+    "facebookText": "Follow us on Facebook",
+    "heroImageAlt": "White Pomeranian puppy",
+    "availableError": {
+      "title": "We couldn't load the puppies",
+      "description": "See them in the catalog or message us on WhatsApp."
+    }
   },
   "footer": {
     "copyright": "All rights reserved.",

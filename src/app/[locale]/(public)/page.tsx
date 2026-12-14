@@ -1,17 +1,17 @@
-import { Suspense } from 'react';
-import type { Metadata } from 'next';
-import AvailablePuppies from '@/features/puppies/components/available-puppies';
-import PuppyCardSkeleton from '@/features/puppies/components/puppy-card-skeleton';
-import PrimaryButton from '@/shared/components/ui/primary-button';
-import SecondaryButton from '@/shared/components/ui/secondary-button';
-import HomeWhatsAppButton from '@/shared/contact/components/home-whatsapp-button';
-import JsonLd from '@/features/seo/components/json-ld';
-import { buildWebSiteSchema } from '@/features/seo/structured-data';
-import { buildPageMetadata } from '@/features/seo/metadata';
-import { toLocale } from '@/shared/i18n/locales';
-
 import { use } from 'react';
+import type { Metadata } from 'next';
+import ButtonLink from '@/shared/components/ui/button-link';
+import StatsGrid from '@/shared/components/ui/stats-grid';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { toLocale } from '@/shared/i18n/locales';
+import HomeContactBand from '@/features/home/components/home-contact-band';
+import HomeHero from '@/features/home/components/home-hero';
+import AvailablePuppies from '@/features/puppies/components/available-puppies';
+import JsonLd from '@/features/seo/components/json-ld';
+import { buildPageMetadata } from '@/features/seo/metadata';
+import { buildWebSiteSchema } from '@/features/seo/structured-data';
+
+const HOME_PUPPIES_COUNT = 4;
 
 export async function generateMetadata({
   params,
@@ -39,124 +39,40 @@ export default function HomePage({
   const { locale } = use(params);
   const dict = use(getDictionary(locale));
 
-  const LoadingSkeleton = () => (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {Array.from({ length: 8 }).map((_, index) => (
-        <PuppyCardSkeleton key={index} />
-      ))}
-    </div>
-  );
-
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-4 py-8 md:gap-20 md:px-8 md:py-16">
       <JsonLd data={buildWebSiteSchema()} />
 
-      <section className="relative border-b bg-white">
-        <div className="container mx-auto px-4 py-12 lg:py-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl lg:text-6xl">
-              {dict.header.subtitle}
-            </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg text-gray-600">
-              {dict.about.experience.subtitle}
-            </p>
+      <HomeHero locale={locale} dict={dict} />
 
-            <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
-              <div className="text-center">
-                <div className="mb-2 text-3xl font-bold text-red-500">100+</div>
-                <div className="text-sm text-gray-600">
-                  {dict.about.happyClients.stats.puppies}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="mb-2 text-3xl font-bold text-red-500">15+</div>
-                <div className="text-sm text-gray-600">
-                  {dict.about.happyClients.stats.countries}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="mb-2 text-3xl font-bold text-red-500">10+</div>
-                <div className="text-sm text-gray-600">
-                  {dict.about.happyClients.stats.years}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="mb-2 text-3xl font-bold text-red-500">5+</div>
-                <div className="text-sm text-gray-600">
-                  {dict.about.happyClients.stats.korean}
-                </div>
-              </div>
-            </div>
+      <StatsGrid labels={dict.about.happyClients.stats} />
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-6">
-              <PrimaryButton
-                size="xl"
-                href={`/${locale}/catalog`}
-                className="transform bg-gradient-to-r from-blue-600 to-blue-700 shadow-lg transition-all duration-200 hover:scale-105 hover:from-blue-700 hover:to-blue-800"
-              >
-                🐕 {dict.buttons.search_puppy}
-              </PrimaryButton>
-
-              <SecondaryButton
-                size="xl"
-                href={`/${locale}/about`}
-                className="transform border-2 border-gray-300 bg-white shadow-lg transition-all duration-200 hover:scale-105 hover:border-gray-400 hover:bg-gray-50"
-              >
-                ℹ️ {dict.buttons.about_us}
-              </SecondaryButton>
-            </div>
-          </div>
+      <section aria-labelledby="available-now-title">
+        <div className="mx-auto mb-8 max-w-2xl text-center md:mb-12">
+          <h2
+            id="available-now-title"
+            className="font-display text-balance text-[26px] font-bold leading-[1.1] md:text-5xl md:leading-[1.05]"
+          >
+            {dict.home.available_now}
+          </h2>
+          <p className="text-muted mt-3 md:mt-4 md:text-[19px]">
+            {dict.home.availableDescription}
+          </p>
+        </div>
+        <AvailablePuppies
+          dict={dict}
+          locale={locale}
+          maxPuppies={HOME_PUPPIES_COUNT}
+          isBelowTheFold
+        />
+        <div className="mt-8 flex justify-center md:mt-12">
+          <ButtonLink href={`/${locale}/catalog`} variant="outline">
+            {dict.home.viewAllPuppies}
+          </ButtonLink>
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="mb-12 text-center">
-            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              {dict.home.available_now}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
-              {dict.home.availableDescription}
-            </p>
-          </div>
-
-          <Suspense fallback={<LoadingSkeleton />}>
-            <AvailablePuppies
-              dict={dict}
-              locale={locale}
-              maxPuppies={8}
-              className="mb-12"
-            />
-          </Suspense>
-
-          <div className="text-center">
-            <PrimaryButton
-              size="lg"
-              href={`/${locale}/catalog`}
-              className="transform bg-gradient-to-r from-emerald-600 to-emerald-700 shadow-lg transition-all duration-200 hover:scale-105 hover:from-emerald-700 hover:to-emerald-800"
-            >
-              {dict.home.viewAllPuppies}
-            </PrimaryButton>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-gradient-to-r from-orange-500 to-red-500 py-16 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="mb-6 text-3xl font-bold sm:text-4xl">
-              {dict.home.contactTitle}
-            </h2>
-            <p className="mb-8 text-xl text-orange-100">
-              {dict.home.contactDescription}
-            </p>
-
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-6">
-              <HomeWhatsAppButton dict={dict} />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeContactBand dict={dict} />
     </div>
   );
 }
