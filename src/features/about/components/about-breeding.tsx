@@ -12,26 +12,29 @@ export default function AboutBreeding({ dict }: AboutBreedingProps) {
   const features = [
     {
       icon: '🏠',
-      title: dict.about?.breeding?.features?.[0] || 'Espacio amplio y seguro',
+      title:
+        dict.about?.breeding?.features?.[0]?.title || 'Espacio amplio y seguro',
       description:
         'Nuestro criadero está ubicado en un espacio amplio y seguro, diseñado para el bienestar de nuestros cachorros.',
     },
     {
       icon: '👥',
-      title: dict.about?.breeding?.features?.[1] || 'Entorno familiar',
+      title: dict.about?.breeding?.features?.[1]?.title || 'Entorno familiar',
       description:
         'Nuestros cachorros son criados en un entorno familiar, lleno de juguetes, estructuras y actividades.',
     },
     {
       icon: '🎾',
       title:
-        dict.about?.breeding?.features?.[2] || 'Desarrollo físico y emocional',
+        dict.about?.breeding?.features?.[2]?.title ||
+        'Desarrollo físico y emocional',
       description:
         'Cada cachorro tiene la oportunidad de interactuar sin jaulas, tanto con otras personas como con otros cachorros.',
     },
     {
       icon: '💝',
-      title: dict.about?.breeding?.features?.[3] || 'Socialización temprana',
+      title:
+        dict.about?.breeding?.features?.[3]?.title || 'Socialización temprana',
       description:
         'Fomentamos una socialización temprana que asegura que cada Pomerania sea el compañero ideal para su nueva familia.',
     },

@@ -13,7 +13,7 @@ export default function AboutExperience({ dict }: AboutExperienceProps) {
     {
       year: '2014',
       title:
-        dict.about?.experience?.timeline?.['2014'] ||
+        dict.about?.experience?.timeline?.[0]?.title ||
         'Inicio como criadores especializados',
       description:
         'Comenzamos nuestra pasión por los Pomeranias con dedicación y amor.',
@@ -22,7 +22,7 @@ export default function AboutExperience({ dict }: AboutExperienceProps) {
     {
       year: '2019',
       title:
-        dict.about?.experience?.timeline?.['2019'] ||
+        dict.about?.experience?.timeline?.[1]?.title ||
         'Primera importación de líneas coreanas',
       description:
         'Nos enfocamos en la importación de líneas exclusivas de calidad, especialmente Pomeranias Coreanos.',
@@ -31,7 +31,8 @@ export default function AboutExperience({ dict }: AboutExperienceProps) {
     {
       year: '2021',
       title:
-        dict.about?.experience?.timeline?.['2021'] || 'Certificación FCI y AKC',
+        dict.about?.experience?.timeline?.[2]?.title ||
+        'Certificación FCI y AKC',
       description:
         'Nos registramos ante el FCI y AKC como criadores responsables.',
       icon: (
@@ -47,7 +48,7 @@ export default function AboutExperience({ dict }: AboutExperienceProps) {
     {
       year: '2024',
       title:
-        dict.about?.experience?.timeline?.['2024'] ||
+        dict.about?.experience?.timeline?.[3]?.title ||
         'Más de 15 países de exportación',
       description:
         'Hemos exportado a EE. UU., Ecuador, México, Portugal, Chile, Panamá, República Dominicana, España, Rusia, entre otros.',

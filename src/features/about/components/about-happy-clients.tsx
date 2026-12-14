@@ -83,7 +83,7 @@ export default function AboutHappyClients({ dict }: AboutHappyClientsProps) {
         <div className="mx-auto mb-12 max-w-4xl">
           <div className="mb-8 text-center">
             <h3 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
-              {dict.about?.happyClients?.carouselTitle ||
+              {dict.about?.happyClients?.photosTitle ||
                 'Clientes felices con sus cachorros'}
             </h3>
           </div>
@@ -97,7 +97,7 @@ export default function AboutHappyClients({ dict }: AboutHappyClientsProps) {
 
         <div className="mt-12 text-center">
           <h3 className="mb-8 text-3xl font-bold text-gray-900">
-            {dict.about?.happyClients?.countriesTitle ||
+            {dict.about?.exports?.countriesTitle ||
               'Algunos países de exportación'}{' '}
             🌎
           </h3>

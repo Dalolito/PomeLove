@@ -40,11 +40,11 @@ export default function AboutHero({ dict, locale }: AboutHeroProps) {
       <div className="container relative z-10 mx-auto px-4 text-center text-white">
         <div className="mx-auto max-w-4xl">
           <h1 className="mb-6 text-5xl font-bold leading-tight md:text-7xl">
-            {dict.about?.hero?.title || 'Más de 10 Años de Experiencia'}
+            {dict.about?.experience?.title || 'Más de 10 Años de Experiencia'}
           </h1>
 
           <p className="mb-8 text-xl leading-relaxed opacity-90 md:text-2xl">
-            {dict.about?.hero?.subtitle ||
+            {dict.about?.experience?.subtitle ||
               'Con más de 10 años de experiencia en la crianza de Pomeranias, nos hemos consolidado como criadores especializados, y desde hace 5 años, nos hemos enfocado en la importación de líneas exclusivas de calidad, especialmente Pomeranias Coreanos.'}
           </p>
 

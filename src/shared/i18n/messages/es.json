@@ -326,41 +326,78 @@
   },
   "about": {
     "hero": {
-      "title": "Más de 10 Años de Experiencia",
-      "subtitle": "Con más de 10 años de experiencia en la crianza de Pomeranias, nos hemos consolidado como criadores especializados, y desde hace 5 años, nos hemos enfocado en la importación de líneas exclusivas de calidad, especialmente Pomeranias Coreanos.",
-      "cta": "Conoce nuestros cachorros"
+      "cta": "Conoce nuestros cachorros",
+      "imageAlt": "Mujer sonriente cargando un cachorro Pomerania crema"
     },
     "happyClients": {
       "title": "Más de 100 Cachorros Vendidos",
       "subtitle": "Hemos tenido el privilegio de exportar nuestros cachorros a más de 15 países alrededor del mundo",
-      "carouselTitle": "Clientes felices con sus cachorros",
-      "countriesTitle": "Algunos países de exportación",
       "stats": {
         "puppies": "Cachorros vendidos",
         "countries": "Países de exportación",
         "years": "Años de experiencia",
         "korean": "Años importando líneas coreanas"
+      },
+      "photosTitle": "Clientes felices con sus cachorros",
+      "photos": {
+        "puppyAtHome": "Cachorro Pomerania crema sentado en un piso de baldosas",
+        "girlOnBicycle": "Niña en bicicleta con un Pomerania naranja en la canasta",
+        "manAtPark": "Hombre recostado en una manta en un parque junto a un Pomerania naranja",
+        "womanAtAirport": "Mujer en un aeropuerto cargando un Pomerania café",
+        "manWithWhitePuppy": "Hombre sentado con un cachorro Pomerania blanco en las piernas"
       }
     },
     "experience": {
       "title": "Más de 10 Años de Experiencia",
       "subtitle": "Con más de 10 años de experiencia en la crianza de Pomeranias, nos hemos consolidado como criadores especializados, y desde hace 5 años, nos hemos enfocado en la importación de líneas exclusivas de calidad, especialmente Pomeranias Coreanos.",
-      "timeline": {
-        "2014": "Inicio como criadores especializados",
-        "2019": "Primera importación de líneas coreanas",
-        "2021": "Certificación FCI y AKC",
-        "2024": "Más de 15 países de exportación"
-      }
+      "timeline": [
+        {
+          "year": "2014",
+          "title": "Inicio como criadores especializados",
+          "description": "Comenzamos nuestra pasión por los Pomeranias con dedicación y amor."
+        },
+        {
+          "year": "2019",
+          "title": "Primera importación de líneas coreanas",
+          "description": "Nos enfocamos en la importación de líneas exclusivas de calidad, especialmente Pomeranias Coreanos."
+        },
+        {
+          "year": "2021",
+          "title": "Certificación FCI y AKC",
+          "description": "Nos registramos ante el FCI y AKC como criadores responsables."
+        },
+        {
+          "year": "2024",
+          "title": "Más de 15 países de exportación",
+          "description": "Hemos exportado a EE. UU., Ecuador, México, Portugal, Chile, Panamá, República Dominicana, España, Rusia, entre otros."
+        }
+      ]
     },
     "breeding": {
       "title": "Crianza en Entorno Familiar",
       "subtitle": "En nuestro criadero, ubicado en un espacio amplio y seguro, nuestros cachorros son criados en un entorno familiar, lleno de juguetes, estructuras y actividades que favorecen su desarrollo físico y emocional.",
       "features": [
-        "Espacio amplio y seguro",
-        "Entorno familiar",
-        "Desarrollo físico y emocional",
-        "Socialización temprana"
-      ]
+        {
+          "title": "Espacio amplio y seguro",
+          "description": "Nuestro criadero está ubicado en un espacio amplio y seguro, diseñado para el bienestar de nuestros cachorros."
+        },
+        {
+          "title": "Entorno familiar",
+          "description": "Nuestros cachorros son criados en un entorno familiar, lleno de juguetes, estructuras y actividades."
+        },
+        {
+          "title": "Desarrollo físico y emocional",
+          "description": "Cada cachorro tiene la oportunidad de interactuar sin jaulas, tanto con otras personas como con otros cachorros."
+        },
+        {
+          "title": "Socialización temprana",
+          "description": "Fomentamos una socialización temprana que asegura que cada Pomerania sea el compañero ideal para su nueva familia."
+        }
+      ],
+      "photos": {
+        "puppyOnLawn": "Pomerania café con ropa roja sobre el césped del criadero",
+        "twoPuppies": "Dos cachorros Pomerania, uno negro y uno crema"
+      }
     },
     "certifications": {
       "title": "Certificaciones Internacionales",
@@ -380,17 +417,40 @@
       "title": "Exportadores de Pomeranias",
       "subtitle": "Además de ser criadores, somos también exportadores de Pomeranias. Hemos tenido el privilegio de exportar nuestros cachorros a más de 15 países alrededor del mundo.",
       "process": [
-        "Selección personalizada",
-        "Protocolos de bienestar",
-        "Viaje en cabina",
-        "Llegada sana y feliz"
+        {
+          "title": "Selección personalizada",
+          "description": "Ayudamos a elegir el cachorro perfecto según tus preferencias y estilo de vida."
+        },
+        {
+          "title": "Protocolos de bienestar",
+          "description": "Cada exportación se realiza con el mayor cuidado y bajo estrictos protocolos de bienestar animal."
+        },
+        {
+          "title": "Viaje en cabina",
+          "description": "Nuestros cachorros viajan cómodamente por cabina de avión, nunca en bodega."
+        },
+        {
+          "title": "Llegada sana y feliz",
+          "description": "Aseguramos que nuestros cachorros lleguen sanos y felices a su nuevo hogar."
+        }
       ],
       "processTitle": "Nuestro Proceso de Exportación",
       "countriesTitle": "Algunos países de exportación",
       "cta": {
-        "title": "En nuestro criadero, no solo te ofrecemos un cachorro, sino un compañero de vida 🐕",
+        "title": "En nuestro criadero, no solo te ofrecemos un cachorro, sino un compañero de vida",
         "description": "Nuestra pasión por esta raza nos ha llevado a ofrecer solo lo mejor para nuestros cachorros, siempre garantizando estándares elevados en todos nuestros procesos."
-      }
+      },
+      "countries": [
+        "EE. UU.",
+        "Ecuador",
+        "México",
+        "Portugal",
+        "Chile",
+        "Panamá",
+        "República Dominicana",
+        "España",
+        "Rusia"
+      ]
     }
   },
   "errors": {

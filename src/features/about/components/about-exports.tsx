@@ -10,7 +10,7 @@ export default function AboutExports({ dict }: AboutExportsProps) {
   const exportProcess = [
     {
       step: '01',
-      title: dict.about?.exports?.process?.[0],
+      title: dict.about?.exports?.process?.[0]?.title,
       description:
         'Ayudamos a elegir el cachorro perfecto según tus preferencias y estilo de vida.',
       icon: (
@@ -25,21 +25,21 @@ export default function AboutExports({ dict }: AboutExportsProps) {
     },
     {
       step: '02',
-      title: dict.about?.exports?.process?.[1],
+      title: dict.about?.exports?.process?.[1]?.title,
       description:
         'Cada exportación se realiza con el mayor cuidado y bajo estrictos protocolos de bienestar animal.',
       icon: '🏥',
     },
     {
       step: '03',
-      title: dict.about?.exports?.process?.[2],
+      title: dict.about?.exports?.process?.[2]?.title,
       description:
         'Nuestros cachorros viajan cómodamente por cabina de avión, nunca en bodega.',
       icon: '✈️',
     },
     {
       step: '04',
-      title: dict.about?.exports?.process?.[3],
+      title: dict.about?.exports?.process?.[3]?.title,
       description:
         'Aseguramos que nuestros cachorros lleguen sanos y felices a su nuevo hogar.',
       icon: '🏠',

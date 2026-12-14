@@ -326,41 +326,78 @@
   },
   "about": {
     "hero": {
-      "title": "Over 10 Years of Experience",
-      "subtitle": "With over 10 years of experience in Pomeranian breeding, we have established ourselves as specialized breeders, and for the past 5 years, we have focused on importing exclusive quality lines, especially Korean Pomeranians.",
-      "cta": "Meet our puppies"
+      "cta": "Meet our puppies",
+      "imageAlt": "Smiling woman holding a cream Pomeranian puppy"
     },
     "happyClients": {
       "title": "Over 100 Puppies Sold",
       "subtitle": "We have had the privilege of exporting our puppies to over 15 countries around the world",
-      "carouselTitle": "Happy clients with their puppies",
-      "countriesTitle": "Some export countries",
       "stats": {
         "puppies": "Puppies sold",
         "countries": "Export countries",
         "years": "Years of experience",
         "korean": "Years importing Korean lines"
+      },
+      "photosTitle": "Happy clients with their puppies",
+      "photos": {
+        "puppyAtHome": "Cream Pomeranian puppy sitting on a tiled floor",
+        "girlOnBicycle": "Girl on a bicycle with an orange Pomeranian in the basket",
+        "manAtPark": "Man lying on a blanket in a park next to an orange Pomeranian",
+        "womanAtAirport": "Woman at an airport holding a brown Pomeranian",
+        "manWithWhitePuppy": "Man sitting with a white Pomeranian puppy on his lap"
       }
     },
     "experience": {
       "title": "Over 10 Years of Experience",
       "subtitle": "With over 10 years of experience in Pomeranian breeding, we have established ourselves as specialized breeders, and for the past 5 years, we have focused on importing exclusive quality lines, especially Korean Pomeranians.",
-      "timeline": {
-        "2014": "Started as specialized breeders",
-        "2019": "First Korean line importation",
-        "2021": "FCI and AKC certification",
-        "2024": "Over 15 export countries"
-      }
+      "timeline": [
+        {
+          "year": "2014",
+          "title": "Started as specialized breeders",
+          "description": "We began our passion for Pomeranians with dedication and love."
+        },
+        {
+          "year": "2019",
+          "title": "First Korean line importation",
+          "description": "We focused on importing exclusive quality lines, especially Korean Pomeranians."
+        },
+        {
+          "year": "2021",
+          "title": "FCI and AKC certification",
+          "description": "We registered with the FCI and AKC as responsible breeders."
+        },
+        {
+          "year": "2024",
+          "title": "Over 15 export countries",
+          "description": "We have exported to the United States, Ecuador, Mexico, Portugal, Chile, Panama, the Dominican Republic, Spain, Russia, among others."
+        }
+      ]
     },
     "breeding": {
       "title": "Family Environment Breeding",
       "subtitle": "In our kennel, located in a spacious and safe environment, our puppies are raised in a family environment, full of toys, structures and activities that favor their physical and emotional development.",
       "features": [
-        "Spacious and safe space",
-        "Family environment",
-        "Physical and emotional development",
-        "Early socialization"
-      ]
+        {
+          "title": "Spacious and safe space",
+          "description": "Our kennel is located in a spacious and safe space, designed for the well-being of our puppies."
+        },
+        {
+          "title": "Family environment",
+          "description": "Our puppies are raised in a family environment, full of toys, structures and activities."
+        },
+        {
+          "title": "Physical and emotional development",
+          "description": "Every puppy has the chance to interact without cages, both with other people and with other puppies."
+        },
+        {
+          "title": "Early socialization",
+          "description": "We encourage early socialization that ensures every Pomeranian is the ideal companion for its new family."
+        }
+      ],
+      "photos": {
+        "puppyOnLawn": "Brown Pomeranian in red clothes on the kennel lawn",
+        "twoPuppies": "Two Pomeranian puppies, one black and one cream"
+      }
     },
     "certifications": {
       "title": "International Certifications",
@@ -380,17 +417,40 @@
       "title": "Pomeranian Exporters",
       "subtitle": "In addition to being breeders, we are also Pomeranian exporters. We have had the privilege of exporting our puppies to over 15 countries around the world.",
       "process": [
-        "Personalized selection",
-        "Welfare protocols",
-        "Cabin travel",
-        "Healthy and happy arrival"
+        {
+          "title": "Personalized selection",
+          "description": "We help you choose the perfect puppy according to your preferences and lifestyle."
+        },
+        {
+          "title": "Welfare protocols",
+          "description": "Every export is carried out with the greatest care and under strict animal welfare protocols."
+        },
+        {
+          "title": "Cabin travel",
+          "description": "Our puppies travel comfortably in the airplane cabin, never in the hold."
+        },
+        {
+          "title": "Healthy and happy arrival",
+          "description": "We make sure our puppies arrive healthy and happy at their new home."
+        }
       ],
       "processTitle": "Our Export Process",
-      "countriesTitle": "Export Countries",
+      "countriesTitle": "Some export countries",
       "cta": {
-        "title": "In our kennel, we not only offer you a puppy, but a life companion 🐕",
+        "title": "In our kennel, we not only offer you a puppy, but a life companion",
         "description": "Our passion for this breed has led us to offer only the best for our puppies, always guaranteeing high standards in all our processes."
-      }
+      },
+      "countries": [
+        "United States",
+        "Ecuador",
+        "Mexico",
+        "Portugal",
+        "Chile",
+        "Panama",
+        "Dominican Republic",
+        "Spain",
+        "Russia"
+      ]
     }
   },
   "errors": {
