@@ -2,6 +2,7 @@ import Image from 'next/image';
 import StatsGrid from '@/shared/components/ui/stats-grid';
 import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
+import PhotoViewerTrigger from '@/shared/media/components/photo-viewer-trigger';
 import {
   ABOUT_CLIENT_PHOTOS,
   MOSAIC_SHAPE_CLASS,
@@ -38,13 +39,15 @@ export default function AboutHappyClients({
             key={photo}
             className={`bg-surface relative overflow-hidden rounded-2xl ${MOSAIC_SHAPE_CLASS[shape]}`}
           >
-            <Image
-              src={CLIENT_PHOTO_SOURCES[photo]}
-              alt={photoAlts[photo]}
-              fill
-              sizes={MOSAIC_SHAPE_SIZES[shape]}
-              className="object-cover"
-            />
+            <PhotoViewerTrigger src={CLIENT_PHOTO_SOURCES[photo]}>
+              <Image
+                src={CLIENT_PHOTO_SOURCES[photo]}
+                alt={photoAlts[photo]}
+                fill
+                sizes={MOSAIC_SHAPE_SIZES[shape]}
+                className="object-cover"
+              />
+            </PhotoViewerTrigger>
           </li>
         ))}
       </ul>

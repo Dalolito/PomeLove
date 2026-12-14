@@ -10,6 +10,7 @@ import {
   buildCloudinaryVideoUrl,
 } from '@/shared/media/cloudinary-url';
 import CloudinaryVideo from '@/shared/media/components/cloudinary-video';
+import PhotoViewerTrigger from '@/shared/media/components/photo-viewer-trigger';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import {
   ABOUT_HERO_PHOTO,
@@ -24,6 +25,7 @@ type AboutHeroProps = {
   experience: Dictionary['about']['experience'];
   photoAlts: Dictionary['clientPhotos'];
   videos: Dictionary['about']['videos'];
+  videoLabels: Dictionary['media']['video'];
 };
 
 export default function AboutHero({
@@ -32,6 +34,7 @@ export default function AboutHero({
   experience,
   photoAlts,
   videos,
+  videoLabels,
 }: AboutHeroProps) {
   return (
     <section className="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
@@ -65,23 +68,29 @@ export default function AboutHero({
 
       <HeroMosaic
         main={
-          <Image
-            src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_PHOTO]}
-            alt={photoAlts[ABOUT_HERO_PHOTO]}
-            fill
-            priority
-            sizes={HERO_MOSAIC_MAIN_SIZES}
-            className="object-cover"
-          />
+          <PhotoViewerTrigger src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_PHOTO]}>
+            <Image
+              src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_PHOTO]}
+              alt={photoAlts[ABOUT_HERO_PHOTO]}
+              fill
+              priority
+              sizes={HERO_MOSAIC_MAIN_SIZES}
+              className="object-cover"
+            />
+          </PhotoViewerTrigger>
         }
         top={
-          <Image
+          <PhotoViewerTrigger
             src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_SMALL_PHOTO]}
-            alt={photoAlts[ABOUT_HERO_SMALL_PHOTO]}
-            fill
-            sizes={HERO_MOSAIC_SMALL_SIZES}
-            className="object-cover"
-          />
+          >
+            <Image
+              src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_SMALL_PHOTO]}
+              alt={photoAlts[ABOUT_HERO_SMALL_PHOTO]}
+              fill
+              sizes={HERO_MOSAIC_SMALL_SIZES}
+              className="object-cover"
+            />
+          </PhotoViewerTrigger>
         }
         bottom={
           <CloudinaryVideo
@@ -95,7 +104,8 @@ export default function AboutHero({
             )}
             posterSizes={HERO_MOSAIC_SMALL_SIZES}
             label={videos.playHero}
-            unsupportedText={videos.unsupported}
+            labels={videoLabels}
+            fit="cover"
           />
         }
       />

@@ -6,6 +6,7 @@ import {
   buildCloudinaryVideoUrl,
 } from '@/shared/media/cloudinary-url';
 import CloudinaryVideo from '@/shared/media/components/cloudinary-video';
+import PhotoViewerTrigger from '@/shared/media/components/photo-viewer-trigger';
 import AboutCheckList from '@/features/about/components/about-check-list';
 import {
   BREEDING_LARGE_SIZES,
@@ -21,11 +22,13 @@ import {
 type AboutBreedingProps = {
   breeding: Dictionary['about']['breeding'];
   videos: Dictionary['about']['videos'];
+  videoLabels: Dictionary['media']['video'];
 };
 
 export default function AboutBreeding({
   breeding,
   videos,
+  videoLabels,
 }: AboutBreedingProps) {
   // render
   const renderMedia = (item: BreedingMediaItem) => {
@@ -33,13 +36,15 @@ export default function AboutBreeding({
       item.shape === 'large' ? BREEDING_LARGE_SIZES : BREEDING_SMALL_SIZES;
     if (item.kind === 'photo') {
       return (
-        <Image
-          src={item.src}
-          alt={breeding.photos[item.altKey]}
-          fill
-          sizes={sizes}
-          className="object-cover"
-        />
+        <PhotoViewerTrigger src={item.src}>
+          <Image
+            src={item.src}
+            alt={breeding.photos[item.altKey]}
+            fill
+            sizes={sizes}
+            className="object-cover"
+          />
+        </PhotoViewerTrigger>
       );
     }
     return (
@@ -48,7 +53,8 @@ export default function AboutBreeding({
         posterSrc={buildCloudinaryVideoPosterUrl(item.url, SMALL_VIDEO_WIDTH)}
         posterSizes={sizes}
         label={replaceText(videos.playBreeding, { n: item.number })}
-        unsupportedText={videos.unsupported}
+        labels={videoLabels}
+        fit="cover"
       />
     );
   };

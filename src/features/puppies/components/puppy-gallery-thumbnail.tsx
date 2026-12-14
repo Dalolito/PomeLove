@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { PlayIcon } from '@heroicons/react/24/solid';
 import { buildCloudinaryVideoPosterUrl } from '@/shared/media/cloudinary-url';
+import { UPLOADED_VIDEO_THUMBNAIL_POSTER_WIDTH } from '@/shared/media/constants';
 import type { GalleryItem } from '@/features/puppies/components/puppy-gallery';
 import PuppyImage from '@/features/puppies/components/puppy-image';
 import { GALLERY_THUMBNAIL_SIZES } from '@/features/puppies/constants';
@@ -8,9 +9,6 @@ import { GALLERY_THUMBNAIL_SIZES } from '@/features/puppies/constants';
 type PuppyGalleryThumbnailProps = {
   item: GalleryItem;
 };
-
-// thumbnails are 80 px at most: 160 covers a 2x screen
-const THUMBNAIL_POSTER_WIDTH = 160;
 
 // the picture inside a thumbnail button; the button carries the label
 export default function PuppyGalleryThumbnail({
@@ -29,7 +27,7 @@ export default function PuppyGalleryThumbnail({
 
   const posterUrl = buildCloudinaryVideoPosterUrl(
     item.url,
-    THUMBNAIL_POSTER_WIDTH
+    UPLOADED_VIDEO_THUMBNAIL_POSTER_WIDTH
   );
   return (
     <>

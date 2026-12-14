@@ -76,7 +76,19 @@ export function isCloudinaryImageUrl(url: string): boolean {
   return buildCloudinaryImageUrl(url, CLOUDINARY_IMAGE_WIDTHS[0]) !== url;
 }
 
-// the first frame of a Cloudinary video as a sized image, for thumbnails and the
+// one fixed format for every browser, so each video is generated once and can be
+// pre-generated (eager) with exactly these strings: the site urls and the uploads share them
+export function buildCloudinaryVideoTransformation(width: number): string {
+  return `ac_none,vc_h264,f_mp4,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
+}
+
+export function buildCloudinaryVideoPosterTransformation(
+  width: number
+): string {
+  return `so_0,f_jpg,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
+}
+
+// the first frame of a Cloudinary video as a sized jpg, for thumbnails and the
 // poster; null for any other url. Widths round up like the photos (at most 4 per video)
 export function buildCloudinaryVideoPosterUrl(
   url: string,
@@ -92,7 +104,7 @@ export function buildCloudinaryVideoPosterUrl(
   const fileName = FILE_NAME.exec(rest[rest.length - 1]);
   if (!fileName) return null;
 
-  const transformation = `so_0,f_auto,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
+  const transformation = buildCloudinaryVideoPosterTransformation(width);
   return [
     `https://${CLOUDINARY_HOST}`,
     cloud,
@@ -104,10 +116,11 @@ export function buildCloudinaryVideoPosterUrl(
   ].join('/');
 }
 
-// a Cloudinary video at a rounded width (at most 960, the largest image width),
-// without its audio track so it cannot be unmuted; any other url comes back as it is
+// a Cloudinary video as an H.264 mp4 at a rounded width (at most 960, the largest
+// image width), without its audio track so it cannot be unmuted; any other url
+// comes back as it is
 export function buildCloudinaryVideoUrl(url: string, width: number): string {
-  const transformation = `ac_none,f_auto,q_auto,c_limit,w_${roundUpToImageWidth(width)}`;
+  const transformation = buildCloudinaryVideoTransformation(width);
   return insertTransformation(url, 'video', transformation) ?? url;
 }
 
