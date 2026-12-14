@@ -1,4 +1,5 @@
 import ContactBand from '@/shared/contact/components/contact-band';
+import WhatsAppContactActions from '@/shared/contact/components/whatsapp-contact-actions';
 import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import { replaceText } from '@/shared/i18n/replace-text';
@@ -99,9 +100,12 @@ export default function PuppyDetail({ puppy, dict, locale }: PuppyDetailProps) {
             location: dict.footer.location,
             phone: dict.footer.phone.replaceAll(' ', NON_BREAKING_SPACE),
           })}
-          whatsapp={{ ...whatsapp, leadLabel: puppy.name }}
-          facebookLabel={dict.home.facebookText}
-        />
+        >
+          <WhatsAppContactActions
+            whatsapp={{ ...whatsapp, leadLabel: puppy.name }}
+            facebookLabel={dict.home.facebookText}
+          />
+        </ContactBand>
       </div>
 
       <WhatsAppStickyBar

@@ -1,15 +1,20 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import AboutContent from '@/features/about/components/about-content';
-import { buildPageMetadata } from '@/features/seo/metadata';
-import { toLocale } from '@/shared/i18n/locales';
+import ButtonLink from '@/shared/components/ui/button-link';
+import ContactBand from '@/shared/contact/components/contact-band';
 import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { toLocale } from '@/shared/i18n/locales';
+import AboutBreeding from '@/features/about/components/about-breeding';
+import AboutCertifications from '@/features/about/components/about-certifications';
+import AboutExports from '@/features/about/components/about-exports';
+import AboutHappyClients from '@/features/about/components/about-happy-clients';
+import AboutHero from '@/features/about/components/about-hero';
+import { buildPageMetadata } from '@/features/seo/metadata';
 
-interface AboutPageProps {
+type AboutPageProps = {
   params: Promise<{ locale: string }>;
-}
+};
 
 export async function generateMetadata({
   params,
@@ -30,21 +35,29 @@ export async function generateMetadata({
 export default async function AboutPage({ params }: AboutPageProps) {
   const { locale } = await params;
   const dict = await getDictionary(locale);
+  const about = dict.about;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Suspense
-        fallback={
-          <div className="flex min-h-screen items-center justify-center">
-            <div className="flex items-center gap-3">
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-red-500 border-t-transparent"></div>
-              <span className="text-gray-600">Cargando...</span>
-            </div>
-          </div>
-        }
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-4 py-8 md:gap-20 md:px-8 md:py-16">
+      <AboutHero
+        locale={locale}
+        hero={about.hero}
+        experience={about.experience}
+      />
+      <AboutHappyClients happyClients={about.happyClients} />
+      <AboutBreeding breeding={about.breeding} />
+      <AboutCertifications certifications={about.certifications} />
+      <AboutExports exports={about.exports} />
+
+      <ContactBand
+        title={about.exports.cta.title}
+        description={about.exports.cta.description}
       >
-        <AboutContent dict={dict} locale={locale} />
-      </Suspense>
+        <ButtonLink href={`/${locale}/catalog`} variant="on-dark">
+          {about.hero.cta}
+        </ButtonLink>
+      </ContactBand>
+
       <WhatsAppStickyBar
         href={buildBasicWhatsAppUrl(dict)}
         label={dict.home.whatsappText}
