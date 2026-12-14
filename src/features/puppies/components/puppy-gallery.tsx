@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { buildCloudinaryVideoPosterUrl } from '@/shared/media/cloudinary-url';
+import {
+  buildCloudinaryVideoPosterUrl,
+  buildCloudinaryVideoUrl,
+} from '@/shared/media/cloudinary-url';
+import {
+  UPLOADED_VIDEO_MAIN_POSTER_WIDTH,
+  UPLOADED_VIDEO_WIDTH,
+} from '@/shared/media/constants';
 import PuppyGalleryThumbnail from '@/features/puppies/components/puppy-gallery-thumbnail';
 import PuppyImage from '@/features/puppies/components/puppy-image';
 import { GALLERY_IMAGE_SIZES } from '@/features/puppies/constants';
@@ -19,8 +26,6 @@ type PuppyGalleryProps = {
   videoUnsupported: string;
 };
 
-// the main video shows its first frame at the largest width
-const MAIN_POSTER_WIDTH = 960;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 const SQUARE_FRAME_CLASS =
@@ -135,11 +140,13 @@ export default function PuppyGallery({
           >
             {item.type === 'video' ? (
               <video
-                src={item.url}
+                src={buildCloudinaryVideoUrl(item.url, UPLOADED_VIDEO_WIDTH)}
                 data-index={index}
                 poster={
-                  buildCloudinaryVideoPosterUrl(item.url, MAIN_POSTER_WIDTH) ??
-                  undefined
+                  buildCloudinaryVideoPosterUrl(
+                    item.url,
+                    UPLOADED_VIDEO_MAIN_POSTER_WIDTH
+                  ) ?? undefined
                 }
                 controls
                 playsInline

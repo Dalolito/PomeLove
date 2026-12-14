@@ -22,4 +22,11 @@ export function getMaxUploadSizeMb(mimeType: string): number {
   return mimeType.startsWith('image/') ? MAX_IMAGE_SIZE_MB : MAX_VIDEO_SIZE_MB;
 }
 
+// the puppy gallery plays uploaded videos at one width (a <video> has no srcset) and
+// shows their first frame as the main poster and as the thumbnail; uploads
+// pre-generate exactly these
+export const UPLOADED_VIDEO_WIDTH = 640;
+export const UPLOADED_VIDEO_MAIN_POSTER_WIDTH = 960;
+export const UPLOADED_VIDEO_THUMBNAIL_POSTER_WIDTH = 320;
+
 export const PLACEHOLDER_IMAGE_SRC = '/placeholder-puppy.svg';
