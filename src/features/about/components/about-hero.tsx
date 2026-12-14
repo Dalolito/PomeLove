@@ -1,64 +1,104 @@
-'use client';
+import Image from 'next/image';
+import ButtonLink from '@/shared/components/ui/button-link';
+import HeroMosaic, {
+  HERO_MOSAIC_MAIN_SIZES,
+  HERO_MOSAIC_SMALL_SIZES,
+} from '@/shared/components/ui/hero-mosaic';
+import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
+import {
+  buildCloudinaryVideoPosterUrl,
+  buildCloudinaryVideoUrl,
+} from '@/shared/media/cloudinary-url';
+import CloudinaryVideo from '@/shared/media/components/cloudinary-video';
+import type { Dictionary } from '@/shared/i18n/dictionary';
+import {
+  ABOUT_HERO_PHOTO,
+  ABOUT_HERO_SMALL_PHOTO,
+  ABOUT_HERO_VIDEO_URL,
+  SMALL_VIDEO_WIDTH,
+} from '@/features/about/constants';
 
-import { useState } from 'react';
-import { Dictionary } from '@/shared/i18n/dictionary';
-import PrimaryButton from '@/shared/components/ui/primary-button';
-import MediaImage from '@/shared/media/components/media-image';
-
-interface AboutHeroProps {
-  dict: Dictionary;
+type AboutHeroProps = {
   locale: string;
-}
+  hero: Dictionary['about']['hero'];
+  experience: Dictionary['about']['experience'];
+  photoAlts: Dictionary['clientPhotos'];
+  videos: Dictionary['about']['videos'];
+};
 
-export default function AboutHero({ dict, locale }: AboutHeroProps) {
-  const [videoLoaded, setVideoLoaded] = useState(false);
-
+export default function AboutHero({
+  locale,
+  hero,
+  experience,
+  photoAlts,
+  videos,
+}: AboutHeroProps) {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-blue-900 via-purple-900 to-red-900">
-      <div className="absolute inset-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="h-full w-full object-cover opacity-40"
-          onLoadedData={() => setVideoLoaded(true)}
-        >
-          <source src="/media/sended-dog-8.mp4" type="video/mp4" />
-        </video>
-        {!videoLoaded && (
-          <MediaImage
-            src="/media/sended-dog-1.jpeg"
-            alt="Hero background"
-            className="h-full w-full object-cover opacity-40"
-            priority={true}
-          />
-        )}
-        <div className="absolute inset-0 bg-black bg-opacity-50" />
-      </div>
-
-      <div className="container relative z-10 mx-auto px-4 text-center text-white">
-        <div className="mx-auto max-w-4xl">
-          <h1 className="mb-6 text-5xl font-bold leading-tight md:text-7xl">
-            {dict.about?.hero?.title || 'Más de 10 Años de Experiencia'}
-          </h1>
-
-          <p className="mb-8 text-xl leading-relaxed opacity-90 md:text-2xl">
-            {dict.about?.hero?.subtitle ||
-              'Con más de 10 años de experiencia en la crianza de Pomeranias, nos hemos consolidado como criadores especializados, y desde hace 5 años, nos hemos enfocado en la importación de líneas exclusivas de calidad, especialmente Pomeranias Coreanos.'}
-          </p>
-
-          <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <PrimaryButton
-              href={`/${locale}/catalog`}
-              size="xl"
-              className="transform bg-gradient-to-r from-red-500 to-orange-500 shadow-lg transition-all duration-300 hover:scale-105 hover:from-red-600 hover:to-orange-600"
-            >
-              🐕 {dict.about?.hero?.cta || 'Conoce nuestros cachorros'}
-            </PrimaryButton>
-          </div>
+    <section className="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
+      <div>
+        <h1 className="font-display text-balance text-[34px] font-bold leading-[1.02] tracking-[-0.02em] sm:text-[40px] md:text-[56px] md:leading-none md:tracking-[-0.03em] lg:text-[64px]">
+          {experience.title}
+        </h1>
+        <p className="text-muted mt-4 text-pretty md:mt-6 md:text-[19px]">
+          {experience.subtitle}
+        </p>
+        <div className="mt-6 md:mt-8">
+          <ButtonLink href={`/${locale}/catalog`} variant="primary">
+            {hero.cta}
+          </ButtonLink>
         </div>
+
+        <ol className="mt-8 grid gap-6 sm:grid-cols-2 md:mt-10">
+          {experience.timeline.map(milestone => (
+            <li key={milestone.year} className="border-line border-t pt-4">
+              <p className="font-display text-2xl font-bold tabular-nums">
+                {milestone.year}
+              </p>
+              <p className="mt-1 font-bold">{milestone.title}</p>
+              <p className="text-muted mt-1 text-pretty text-[15px]">
+                {milestone.description}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
+
+      <HeroMosaic
+        main={
+          <Image
+            src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_PHOTO]}
+            alt={photoAlts[ABOUT_HERO_PHOTO]}
+            fill
+            priority
+            sizes={HERO_MOSAIC_MAIN_SIZES}
+            className="object-cover"
+          />
+        }
+        top={
+          <Image
+            src={CLIENT_PHOTO_SOURCES[ABOUT_HERO_SMALL_PHOTO]}
+            alt={photoAlts[ABOUT_HERO_SMALL_PHOTO]}
+            fill
+            sizes={HERO_MOSAIC_SMALL_SIZES}
+            className="object-cover"
+          />
+        }
+        bottom={
+          <CloudinaryVideo
+            src={buildCloudinaryVideoUrl(
+              ABOUT_HERO_VIDEO_URL,
+              SMALL_VIDEO_WIDTH
+            )}
+            posterSrc={buildCloudinaryVideoPosterUrl(
+              ABOUT_HERO_VIDEO_URL,
+              SMALL_VIDEO_WIDTH
+            )}
+            posterSizes={HERO_MOSAIC_SMALL_SIZES}
+            label={videos.playHero}
+            unsupportedText={videos.unsupported}
+          />
+        }
+      />
     </section>
   );
 }

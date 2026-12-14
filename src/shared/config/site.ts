@@ -14,7 +14,7 @@ export const SITE_URL = `https://${CANONICAL_HOST}`;
 export const SITE_NAME = 'POMELOVE KOREA';
 export const SITE_ALTERNATE_NAME = 'PomeLove';
 // keep in sync with theme_color in public/manifest.json
-export const THEME_COLOR = '#ffffff';
+export const THEME_COLOR = '#FFF7F0';
 
 export const SOCIAL_FACEBOOK_URL =
   'https://www.facebook.com/catalina.londonoagudelo';

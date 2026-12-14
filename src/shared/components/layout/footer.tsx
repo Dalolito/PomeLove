@@ -1,159 +1,96 @@
-import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Dictionary } from '@/shared/i18n/dictionary';
-import WhatsAppContactButton from '@/shared/contact/components/whatsapp-contact-button';
-import PhoneButton from '@/shared/contact/components/phone-button';
-import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
+import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
+import { getButtonClassName } from '@/shared/components/ui/button-styles';
+import LanguageButton from '@/shared/components/layout/language-button';
+import {
+  buildLocaleNames,
+  buildNavItems,
+} from '@/shared/components/layout/navigation';
+import SiteLogo from '@/shared/components/layout/site-logo';
+import FacebookLink from '@/shared/contact/components/facebook-link';
+import WhatsAppLink from '@/shared/contact/components/whatsapp-link';
+import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 
-interface FooterProps {
-  title: string;
-  currentLocale: string;
+type FooterProps = {
+  locale: string;
   dict: Dictionary;
-}
+};
 
-export default function Footer({ title, currentLocale, dict }: FooterProps) {
+const NAV_LINK_CLASS =
+  'inline-flex min-h-11 items-center font-medium text-ink underline-offset-4 hover:underline';
+
+export default function Footer({ locale, dict }: FooterProps) {
+  // derived
+  const { navigation } = dict;
   const currentYear = new Date().getFullYear();
+  const navItems = buildNavItems(locale, navigation);
 
-  const staticContactLinks = [
-    {
-      name: 'Facebook',
-      url: SOCIAL_FACEBOOK_URL,
-      icon: (
-        <div className="flex h-5 w-5 items-center justify-center rounded bg-blue-600 text-xs font-bold text-white">
-          f
-        </div>
-      ),
-    },
-  ];
-
-  const footerLinks = [
-    {
-      title: dict.footer.sections.company,
-      links: [
-        {
-          name: dict.navigation.about,
-          href: `/${currentLocale}/about`,
-        },
-        {
-          name: dict.navigation.faq,
-          href: `/${currentLocale}/faq`,
-        },
-      ],
-    },
-    {
-      title: dict.footer.sections.services,
-      links: [
-        {
-          name: dict.navigation.catalog,
-          href: `/${currentLocale}/catalog`,
-        },
-      ],
-    },
-  ];
-
+  // render
   return (
-    <footer className="bg-slate-800 text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {/* Company info */}
-          <div className="lg:col-span-2">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-500">
-                <span className="text-lg font-bold text-white">P</span>
-              </div>
-              <h3 className="text-xl font-bold">{title}</h3>
-            </div>
-
-            <p className="mb-6 max-w-md text-slate-300">
-              {dict.header.experience}
+    <footer className="bg-surface">
+      <div className="mx-auto max-w-[1240px] px-4 md:px-8">
+        {/* the logo column takes the spare room; links and buttons keep their width */}
+        <div className="grid justify-items-center gap-8 pt-10 text-center md:grid-cols-[1fr_auto_auto] md:items-start md:justify-items-start md:gap-12 md:pt-14 md:text-left">
+          <div className="flex flex-col items-center gap-3 md:items-start">
+            <SiteLogo
+              href={`/${locale}`}
+              name={dict.header.logoName}
+              tagline={dict.header.logoTagline}
+            />
+            {/* one line on the phone, two lines from md */}
+            <p className="text-muted">
+              <span className="md:block">{dict.header.subtitle}</span>
+              <span aria-hidden="true" className="md:hidden">
+                {' · '}
+              </span>
+              <span className="md:block">{dict.footer.location}</span>
             </p>
-
-            {/* Social links */}
-            <div className="mb-6 flex gap-4">
-              {staticContactLinks.map(contact => (
-                <a
-                  key={contact.name}
-                  href={contact.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-10 w-10 items-center justify-center rounded-lg bg-slate-700 transition-colors hover:bg-red-500"
-                  title={contact.name}
-                >
-                  {contact.name === 'Facebook' ? (
-                    <Image
-                      src="/icons/icon-facebook.png"
-                      alt="Facebook"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5"
-                    />
-                  ) : (
-                    <span className="text-slate-300 transition-colors group-hover:text-white">
-                      {contact.icon}
-                    </span>
-                  )}
-                </a>
-              ))}
-
-              {/* WhatsApp button - client component */}
-              <WhatsAppContactButton dict={dict} />
-            </div>
-
-            {/* Contact info */}
-            <div className="space-y-2 text-sm text-slate-300">
-              <p className="flex items-center gap-2">
-                <Image
-                  src="/icons/icon-whatsapp.png"
-                  alt="WhatsApp"
-                  width={16}
-                  height={16}
-                  className="h-4 w-4"
-                />
-                <PhoneButton phoneLabel={dict.footer.phone} />
-              </p>
-              <p className="flex items-center gap-2">
-                <svg
-                  className="h-4 w-4"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>{dict.footer.location}</span>
-              </p>
-            </div>
           </div>
 
-          {/* Footer links */}
-          {footerLinks.map(section => (
-            <div key={section.title}>
-              <h4 className="mb-4 font-semibold text-white">{section.title}</h4>
-              <ul className="space-y-2">
-                {section.links.map(link => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-slate-300 transition-colors hover:text-white"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <nav aria-label={dict.footer.navigationLabel}>
+            <ul className="grid grid-cols-2 gap-x-8 md:grid-cols-1">
+              {navItems.map(item => (
+                <li key={item.href}>
+                  <Link href={item.href} className={NAV_LINK_CLASS}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* the column stretches both buttons to the width of the widest */}
+          <div className="flex w-full max-w-xs flex-col gap-3 md:w-auto md:max-w-none">
+            {/* the phone already has the sticky WhatsApp bar */}
+            <div className="hidden flex-col md:flex">
+              <WhatsAppLink
+                href={buildBasicWhatsAppUrl(dict)}
+                className={getButtonClassName('primary')}
+              >
+                <ChatBubbleOvalLeftEllipsisIcon
+                  className="h-6 w-6"
+                  aria-hidden="true"
+                />
+                {dict.home.whatsappText}
+              </WhatsAppLink>
             </div>
-          ))}
+            <FacebookLink label={dict.home.facebookText} />
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-700 pt-8 md:flex-row">
-          <p className="text-sm text-slate-400">
-            © {currentYear} {title}. {dict.footer.copyright}
+        <div className="border-line text-muted mt-10 flex flex-col items-center gap-3 border-t py-5 text-center text-sm md:flex-row md:justify-between md:text-left">
+          <p>
+            © {currentYear} <span translate="no">{dict.header.title}</span>.{' '}
+            {dict.footer.copyright}
           </p>
+          <div className="hidden md:block">
+            <LanguageButton
+              currentLocale={locale}
+              label={navigation.languageLabel}
+              localeNames={buildLocaleNames(navigation)}
+            />
+          </div>
         </div>
       </div>
     </footer>

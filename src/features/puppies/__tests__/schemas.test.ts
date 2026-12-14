@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildPuppySchemas,
+  catalogSearchParamsSchema,
   MAX_PUPPY_MEDIA,
   puppyIdSchema,
+  puppyRouteIdSchema,
 } from '@/features/puppies/schemas';
 
 const CLOUD_NAME = 'test-cloud';
@@ -123,5 +125,75 @@ describe('puppyIdSchema', () => {
     expect(puppyIdSchema.safeParse('abc').success).toBe(false);
     expect(puppyIdSchema.safeParse('0').success).toBe(false);
     expect(puppyIdSchema.safeParse('1.5').success).toBe(false);
+  });
+});
+
+describe('puppyRouteIdSchema', () => {
+  it.each(['1', '12', '2147483647'])('accepts %s', id => {
+    expect(puppyRouteIdSchema.safeParse(id).data).toBe(Number(id));
+  });
+
+  it.each([
+    '12abc',
+    '0',
+    '-1',
+    '012',
+    '1e2',
+    ' 12',
+    '12 ',
+    '1.5',
+    '',
+    '2147483648',
+    '99999999999',
+  ])('rejects %j', id => {
+    expect(puppyRouteIdSchema.safeParse(id).success).toBe(false);
+  });
+});
+
+describe('catalogSearchParamsSchema', () => {
+  it('reads valid filters from the url', () => {
+    expect(
+      catalogSearchParamsSchema.parse({
+        category: '12',
+        gender: 'male',
+        availability: 'adopted',
+      })
+    ).toEqual({ categoryId: 12, gender: 'male', availability: 'adopted' });
+  });
+
+  it('returns no filters for an empty url', () => {
+    expect(catalogSearchParamsSchema.parse({})).toEqual({
+      categoryId: undefined,
+      gender: undefined,
+      availability: undefined,
+    });
+  });
+
+  it('drops invalid, empty and repeated values and keeps the valid ones', () => {
+    expect(
+      catalogSearchParamsSchema.parse({
+        category: 'abc',
+        gender: ['male', 'female'],
+        availability: 'available',
+        page: '2',
+      })
+    ).toEqual({
+      categoryId: undefined,
+      gender: undefined,
+      availability: 'available',
+    });
+    expect(
+      catalogSearchParamsSchema.parse({ category: '', gender: 'x' })
+    ).toEqual({
+      categoryId: undefined,
+      gender: undefined,
+      availability: undefined,
+    });
+  });
+
+  it('drops a category id that does not fit the database column', () => {
+    expect(
+      catalogSearchParamsSchema.parse({ category: '2147483648' }).categoryId
+    ).toBeUndefined();
   });
 });

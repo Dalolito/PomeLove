@@ -1,42 +1,69 @@
-import Link from 'next/link';
 import HamburgerMenu from '@/shared/components/layout/hamburger-menu';
 import LanguageButton from '@/shared/components/layout/language-button';
+import NavLink from '@/shared/components/layout/nav-link';
+import {
+  buildLocaleNames,
+  buildNavItems,
+} from '@/shared/components/layout/navigation';
+import SiteLogo from '@/shared/components/layout/site-logo';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 
-import { Dictionary } from '@/shared/i18n/dictionary';
-
-interface HeaderProps {
-  title: string;
-  currentLocale: string;
+type HeaderProps = {
+  locale: string;
   dict: Dictionary;
-}
+};
 
-export default function Header({ title, currentLocale, dict }: HeaderProps) {
+export default function Header({ locale, dict }: HeaderProps) {
+  const { navigation } = dict;
+  const navItems = buildNavItems(locale, navigation);
+
+  const logo = (
+    <SiteLogo
+      href={`/${locale}`}
+      name={dict.header.logoName}
+      tagline={dict.header.logoTagline}
+    />
+  );
+  const languageButton = (
+    <LanguageButton
+      currentLocale={locale}
+      label={navigation.languageLabel}
+      localeNames={buildLocaleNames(navigation)}
+    />
+  );
+
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo and title */}
-          <Link
-            href={`/${currentLocale}`}
-            className="flex items-center gap-2 transition-opacity hover:opacity-80"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-500">
-              <span className="text-sm font-bold text-white">P</span>
-            </div>
-            <span className="text-lg font-bold tracking-tight text-slate-800">
-              {title}
-            </span>
-          </Link>
+    <header className="border-line border-b">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3 md:px-8 md:py-4">
+        {logo}
 
-          {/* Navigation */}
-          <div className="relative flex items-center gap-3">
-            {/* Language switcher */}
-            <LanguageButton currentLocale={currentLocale} dict={dict} />
-
-            {/* Hamburger menu */}
-            <HamburgerMenu currentLocale={currentLocale} dict={dict} />
-          </div>
+        <div className="hidden items-center gap-4 md:flex">
+          <nav aria-label={navigation.mainLabel}>
+            <ul className="flex items-center gap-1">
+              {navItems.map(item => (
+                <li key={item.href}>
+                  <NavLink
+                    item={item}
+                    className="inline-flex min-h-11 items-center rounded-full px-4 font-medium"
+                  />
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {languageButton}
         </div>
+
+        <HamburgerMenu
+          items={navItems}
+          labels={{
+            title: navigation.menu,
+            open: navigation.openMenu,
+            close: navigation.closeMenu,
+            navigation: navigation.mainLabel,
+          }}
+          logo={logo}
+          languageButton={languageButton}
+        />
       </div>
     </header>
   );

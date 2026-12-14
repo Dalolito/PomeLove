@@ -1,5 +1,68 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-ground: #fff7f0;
+  --color-surface: #f6e6d8;
+  --color-card: #ffffff;
+  --color-line: #eadacb;
+  --color-line-strong: #d4b79f;
+  --color-control: #9c8a7e;
+  --color-ink: #3a2a22;
+  --color-muted: #6b574b;
+  --color-accent: #a84a22;
+  --color-accent-hover: #8e3c1a;
+  --color-link: #9a4220;
+  --color-link-hover: #7c3418;
+  --color-available: #1f6b42;
+  --color-available-dot: #2e8b57;
+  --color-adopted-dot: #9c8a7e;
+  --color-on-dark: #fff7f0;
+  --color-on-dark-muted: #e6d6c8;
+  /* the only colour outside the palette: the Facebook button (white on it 6.8:1) */
+  --color-facebook: #3b5998;
+  --color-facebook-hover: #2d4373;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --radius-image: 1.75rem;
+
+  --shadow-card:
+    0 1px 2px rgb(58 42 34 / 0.06), 0 6px 18px rgb(58 42 34 / 0.05);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* keeps the focused element above the phone WhatsApp bar */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
 @layer components {
   .container {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
@@ -14,50 +77,6 @@
     overflow: hidden;
   }
 
-  .fade-in-up {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-
-  .fade-in-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .hover-scale {
-    transition: transform 0.3s ease;
-  }
-
-  .hover-scale:hover {
-    transform: scale(1.05);
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-
   .bg-clip-text {
     background-clip: text;
     -webkit-background-clip: text;
@@ -70,77 +89,4 @@
   .backdrop-blur-sm {
     backdrop-filter: blur(4px);
   }
-}
-
-/* Test para verificar que Tailwind funciona */
-.test-tailwind {
-  @apply rounded-lg bg-red-500 p-4 text-white;
-}
-
-/* Hide video controls globally */
-video::-webkit-media-controls {
-  display: none !important;
-}
-
-video::-webkit-media-controls-panel {
-  display: none !important;
-}
-
-video::-webkit-media-controls-play-button {
-  display: none !important;
-}
-
-video::-webkit-media-controls-start-playback-button {
-  display: none !important;
-}
-
-video::-webkit-media-controls-overlay-play-button {
-  display: none !important;
-}
-
-video::-webkit-media-controls-overlay-enclosure {
-  display: none !important;
-}
-
-video::-webkit-media-controls-timeline {
-  display: none !important;
-}
-
-video::-webkit-media-controls-current-time-display {
-  display: none !important;
-}
-
-video::-webkit-media-controls-time-remaining-display {
-  display: none !important;
-}
-
-video::-webkit-media-controls-mute-button {
-  display: none !important;
-}
-
-video::-webkit-media-controls-volume-slider {
-  display: none !important;
-}
-
-video::-webkit-media-controls-fullscreen-button {
-  display: none !important;
-}
-
-/* Firefox */
-video::-moz-media-controls {
-  display: none !important;
-}
-
-/* Standard */
-video::-ms-media-controls {
-  display: none !important;
-}
-
-/* Ensure videos autoplay properly */
-video[autoplay] {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  pointer-events: none;
 }

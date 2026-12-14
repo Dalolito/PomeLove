@@ -1,5 +1,6 @@
 import AdminHamburgerMenu from '@/shared/components/admin/admin-hamburger-menu';
 import LanguageButton from '@/shared/components/layout/language-button';
+import { buildLocaleNames } from '@/shared/components/layout/navigation';
 import { Dictionary } from '@/shared/i18n/dictionary';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -38,7 +39,11 @@ export default function AdminHeader({
           <div className="relative flex items-center gap-3">
             {actions}
 
-            <LanguageButton currentLocale={currentLocale} dict={dict} />
+            <LanguageButton
+              currentLocale={currentLocale}
+              label={dict.navigation.languageLabel}
+              localeNames={buildLocaleNames(dict.navigation)}
+            />
 
             {showMenu && (
               <AdminHamburgerMenu currentLocale={currentLocale} dict={dict} />

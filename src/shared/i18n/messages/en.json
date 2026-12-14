@@ -2,7 +2,9 @@
   "header": {
     "title": "POMELOVE KOREA",
     "subtitle": "High Quality Pomeranian",
-    "experience": "Specialized breeders with 15+ years of experience"
+    "experience": "Specialized breeders with 15+ years of experience",
+    "logoName": "PomeLove",
+    "logoTagline": "KOREA"
   },
   "metadata": {
     "home": {
@@ -40,7 +42,12 @@
     "menu": "Menu",
     "spanish": "Spanish",
     "english": "English",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainLabel": "Main navigation",
+    "languageLabel": "Language",
+    "skipToContent": "Skip to content"
   },
   "buttons": {
     "search_puppy": "Find a puppy",
@@ -54,8 +61,7 @@
     "fallbacks": {
       "noName": "No name",
       "noCategory": "No category",
-      "noDescription": "No description available",
-      "pet": "Pet"
+      "noDescription": "No description available"
     },
     "errors": {
       "unexpected": "Unexpected error"
@@ -68,24 +74,22 @@
     "contactTitle": "Did you find your perfect companion?",
     "contactDescription": "Contact us now and we'll help you learn more about our adorable puppies",
     "whatsappText": "WhatsApp: +57 300 443 9574",
-    "facebookText": "Follow us on Facebook"
+    "facebookText": "Follow us on Facebook",
+    "heroImageAlt": "White Pomeranian puppy",
+    "availableError": {
+      "title": "We couldn't load the puppies",
+      "description": "See them in the catalog or message us on WhatsApp."
+    }
   },
   "footer": {
-    "sections": {
-      "company": "Company",
-      "services": "Services"
-    },
-    "links": {
-      "contact": "Contact"
-    },
     "copyright": "All rights reserved.",
     "location": "Medellín, Colombia",
-    "phone": "+57 300 443 9574"
+    "phone": "+57 300 443 9574",
+    "navigationLabel": "Site links"
   },
   "admin": {
     "menu": "Admin Menu",
     "puppys": "Pets",
-    "categories": "Categories",
     "subtitle": "Administration panel",
     "auth": {
       "login": {
@@ -237,7 +241,6 @@
         "gender": "Gender",
         "description": "Description",
         "available": "Available",
-        "categoryPrice": "category",
         "actions": "Actions"
       },
       "actions": {
@@ -295,12 +298,9 @@
   "catalog": {
     "title": "Find Your Perfect Companion",
     "subtitle": "Explore our selection of adorable pets",
-    "loading": "Loading catalog...",
     "fromPrice": "from",
     "resultsCount": "only {count} pets available",
     "resultsCountZero": "no pets available",
-    "filtered": "found",
-    "total": "available",
     "empty": {
       "title": "No pets available",
       "description": "We don't have any pets available at the moment. Please check back soon!"
@@ -315,7 +315,8 @@
       "allGenders": "Both genders",
       "allAvailability": "All",
       "available": "Available",
-      "unavailable": "With a family"
+      "unavailable": "With a family",
+      "apply": "Apply"
     }
   },
   "whatsapp": {
@@ -325,41 +326,73 @@
   },
   "about": {
     "hero": {
-      "title": "Over 10 Years of Experience",
-      "subtitle": "With over 10 years of experience in Pomeranian breeding, we have established ourselves as specialized breeders, and for the past 5 years, we have focused on importing exclusive quality lines, especially Korean Pomeranians.",
       "cta": "Meet our puppies"
     },
     "happyClients": {
       "title": "Over 100 Puppies Sold",
       "subtitle": "We have had the privilege of exporting our puppies to over 15 countries around the world",
-      "carouselTitle": "Happy clients with their puppies",
-      "countriesTitle": "Some export countries",
       "stats": {
         "puppies": "Puppies sold",
         "countries": "Export countries",
         "years": "Years of experience",
         "korean": "Years importing Korean lines"
-      }
+      },
+      "photosTitle": "Happy clients with their puppies"
     },
     "experience": {
       "title": "Over 10 Years of Experience",
       "subtitle": "With over 10 years of experience in Pomeranian breeding, we have established ourselves as specialized breeders, and for the past 5 years, we have focused on importing exclusive quality lines, especially Korean Pomeranians.",
-      "timeline": {
-        "2014": "Started as specialized breeders",
-        "2019": "First Korean line importation",
-        "2021": "FCI and AKC certification",
-        "2024": "Over 15 export countries"
-      }
+      "timeline": [
+        {
+          "year": "2014",
+          "title": "Started as specialized breeders",
+          "description": "We began our passion for Pomeranians with dedication and love."
+        },
+        {
+          "year": "2019",
+          "title": "First Korean line importation",
+          "description": "We focused on importing exclusive quality lines, especially Korean Pomeranians."
+        },
+        {
+          "year": "2021",
+          "title": "FCI and AKC certification",
+          "description": "We registered with the FCI and AKC as responsible breeders."
+        },
+        {
+          "year": "2024",
+          "title": "Over 15 export countries",
+          "description": "We have exported to the United States, Ecuador, Mexico, Portugal, Chile, Panama, the Dominican Republic, Spain, Russia, among others."
+        }
+      ]
     },
     "breeding": {
       "title": "Family Environment Breeding",
       "subtitle": "In our kennel, located in a spacious and safe environment, our puppies are raised in a family environment, full of toys, structures and activities that favor their physical and emotional development.",
       "features": [
-        "Spacious and safe space",
-        "Family environment",
-        "Physical and emotional development",
-        "Early socialization"
-      ]
+        {
+          "title": "Spacious and safe space",
+          "description": "Our kennel is located in a spacious and safe space, designed for the well-being of our puppies."
+        },
+        {
+          "title": "Family environment",
+          "description": "Our puppies are raised in a family environment, full of toys, structures and activities."
+        },
+        {
+          "title": "Physical and emotional development",
+          "description": "Every puppy has the chance to interact without cages, both with other people and with other puppies."
+        },
+        {
+          "title": "Early socialization",
+          "description": "We encourage early socialization that ensures every Pomeranian is the ideal companion for its new family."
+        }
+      ],
+      "photos": {
+        "puppyOnLawn": "Brown Pomeranian in red clothes on the kennel lawn",
+        "twoPuppies": "Two Pomeranian puppies, one black and one cream",
+        "puppyOnFrogStool": "White and grey Pomeranian puppy on a green frog-shaped stool",
+        "puppyWithPinkBow": "Cream Pomeranian with a pink bow in front of a neon sign that reads Pet House",
+        "whitePuppy": "White Pomeranian puppy"
+      }
     },
     "certifications": {
       "title": "International Certifications",
@@ -379,17 +412,45 @@
       "title": "Pomeranian Exporters",
       "subtitle": "In addition to being breeders, we are also Pomeranian exporters. We have had the privilege of exporting our puppies to over 15 countries around the world.",
       "process": [
-        "Personalized selection",
-        "Welfare protocols",
-        "Cabin travel",
-        "Healthy and happy arrival"
+        {
+          "title": "Personalized selection",
+          "description": "We help you choose the perfect puppy according to your preferences and lifestyle."
+        },
+        {
+          "title": "Welfare protocols",
+          "description": "Every export is carried out with the greatest care and under strict animal welfare protocols."
+        },
+        {
+          "title": "Cabin travel",
+          "description": "Our puppies travel comfortably in the airplane cabin, never in the hold."
+        },
+        {
+          "title": "Healthy and happy arrival",
+          "description": "We make sure our puppies arrive healthy and happy at their new home."
+        }
       ],
       "processTitle": "Our Export Process",
-      "countriesTitle": "Export Countries",
+      "countriesTitle": "Some export countries",
       "cta": {
-        "title": "In our kennel, we not only offer you a puppy, but a life companion 🐕",
+        "title": "In our kennel, we not only offer you a puppy, but a life companion",
         "description": "Our passion for this breed has led us to offer only the best for our puppies, always guaranteeing high standards in all our processes."
-      }
+      },
+      "countries": [
+        "United States",
+        "Ecuador",
+        "Mexico",
+        "Portugal",
+        "Chile",
+        "Panama",
+        "Dominican Republic",
+        "Spain",
+        "Russia"
+      ]
+    },
+    "videos": {
+      "playHero": "Play POMELOVE KOREA video",
+      "playBreeding": "Play kennel video {n} of 3",
+      "unsupported": "Your browser can't play this video."
     }
   },
   "errors": {
@@ -464,5 +525,36 @@
       "faqTitle": "Frequently asked questions",
       "locationLabel": "Location"
     }
+  },
+  "puppyDetail": {
+    "breadcrumbLabel": "Breadcrumb",
+    "description": "Description",
+    "readMore": "Read more",
+    "readLess": "Read less",
+    "father": "Father",
+    "mother": "Mother",
+    "fatherAlt": "{name}'s father",
+    "motherAlt": "{name}'s mother",
+    "contactDetails": "{location} · {phone}",
+    "gallery": {
+      "label": "Photos and videos of {name}",
+      "viewPhoto": "View photo {n}",
+      "viewVideo": "View video {n}",
+      "videoUnsupported": "Your browser can't play this video."
+    }
+  },
+  "clientPhotos": {
+    "womanWithCreamPuppy": "Smiling woman holding a cream Pomeranian puppy",
+    "manAtPark": "Man lying on a blanket in a park next to an orange Pomeranian",
+    "twoPuppiesInArms": "Person holding two Pomeranian puppies, one cream and one white",
+    "manWithWhitePuppy": "Man sitting with a white Pomeranian puppy on his lap",
+    "puppyAtHome": "Cream Pomeranian puppy sitting on a tiled floor",
+    "girlOnBicycle": "Girl on a bicycle with an orange Pomeranian in the basket",
+    "womanInCar": "Woman in a car holding a dark brown Pomeranian puppy",
+    "womanAtAirport": "Woman at an airport holding a brown Pomeranian",
+    "puppiesInJacketArms": "Person in a blue jacket holding several Pomeranian puppies",
+    "puppyInPinkOnLawn": "White and grey Pomeranian puppy in pink clothes on the lawn",
+    "twoPuppiesInCart": "Two Pomeranians, one white and one brown, in a shopping cart",
+    "puppyInStroller": "Brown and white Pomeranian sitting in a pet stroller"
   }
 }

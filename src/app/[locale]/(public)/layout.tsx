@@ -18,17 +18,20 @@ export default function LocaleLayout({
   const dict = use(getDictionary(locale));
 
   return (
-    <div className="flex min-h-screen flex-col">
+    // every page renders its own WhatsApp sticky bar; the bottom padding keeps it off the footer
+    <div className="flex min-h-screen flex-col pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
       <JsonLd data={buildOrganizationSchema()} />
-
-      {/* Header with navigation and hamburger menu */}
-      <Header title={dict.header.title} currentLocale={locale} dict={dict} />
-
-      {/* Main content for each page */}
-      <main className="flex-1">{children}</main>
-
-      {/* Footer with contact info and social media */}
-      <Footer title={dict.header.title} currentLocale={locale} dict={dict} />
+      <a
+        href="#main-content"
+        className="focus:bg-ink focus:text-on-dark sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:px-5 focus:py-3 focus:font-bold"
+      >
+        {dict.navigation.skipToContent}
+      </a>
+      <Header locale={locale} dict={dict} />
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+      <Footer locale={locale} dict={dict} />
 
       <AnalyticsScripts />
       <PageViewTracker />

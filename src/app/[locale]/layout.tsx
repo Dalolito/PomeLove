@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import '@/app/globals.css';
+import { FONT_VARIABLES_CLASS } from '@/app/fonts';
 import { getGoogleVerificationCode } from '@/shared/config/env';
 import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/shared/config/site';
 import { isLocale } from '@/shared/i18n/locales';
@@ -23,17 +24,19 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/logo.png', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
-    apple: [{ url: '/logo.png', sizes: '180x180', type: 'image/png' }],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
   manifest: '/manifest.json',
   verification: {
     google: getGoogleVerificationCode(),
   },
   other: {
-    'msapplication-TileImage': '/logo.png',
+    'msapplication-TileImage': '/icon-192.png',
     'msapplication-TileColor': THEME_COLOR,
   },
 };
@@ -55,7 +58,11 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={FONT_VARIABLES_CLASS}
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
       </body>

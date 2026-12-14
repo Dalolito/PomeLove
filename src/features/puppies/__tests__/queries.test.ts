@@ -22,7 +22,12 @@ const findMany = vi.mocked(prisma.puppy.findMany);
 const findUnique = vi.mocked(prisma.puppy.findUnique);
 const requireAdminMock = vi.mocked(requireAdmin);
 
-const CATEGORY = { name: 'Pomerania', minPriceCOP: 5000000, minPriceUSD: 1200 };
+const CATEGORY = {
+  id: 3,
+  name: 'Pomerania',
+  minPriceCOP: 5000000,
+  minPriceUSD: 1200,
+};
 
 function buildRow(overrides: Record<string, unknown> = {}) {
   return {
@@ -157,15 +162,10 @@ describe('getPuppyDetail', () => {
     vi.clearAllMocks();
   });
 
-  it('returns null for a non numeric id without querying', async () => {
-    expect(await getPuppyDetail('abc')).toBeNull();
-    expect(findUnique).not.toHaveBeenCalled();
-  });
-
   it('returns null when the puppy does not exist', async () => {
     findUnique.mockResolvedValue(null);
 
-    expect(await getPuppyDetail('99999')).toBeNull();
+    expect(await getPuppyDetail(99999)).toBeNull();
     expect(findUnique).toHaveBeenCalledWith(
       expect.objectContaining({ where: { id: 99999 } })
     );
@@ -183,7 +183,7 @@ describe('getPuppyDetail', () => {
       }) as never
     );
 
-    const puppy = await getPuppyDetail('7');
+    const puppy = await getPuppyDetail(7);
 
     expect(puppy).toEqual({
       id: '7',
@@ -215,7 +215,7 @@ describe('public queries', () => {
     findUnique.mockResolvedValue(null);
 
     await listPuppies();
-    await getPuppyDetail('7');
+    await getPuppyDetail(7);
 
     expect(requireAdminMock).not.toHaveBeenCalled();
   });

@@ -50,20 +50,45 @@ export function buildPuppySchemas(cloudName: string) {
 
 export const puppyIdSchema = z.coerce.number().int().positive();
 
-// category ids must fit the MySQL INT column
-const MAX_CATEGORY_ID_DIGITS = 10;
+// ids must fit the MySQL INT column
+const MAX_ID_DIGITS = 10;
 const MAX_MYSQL_INT = 2147483647;
 
+// the [id] of a puppy url: only the canonical form, so /puppy/12abc or /puppy/012
+// never open puppy 12 under a second url
+export const puppyRouteIdSchema = z
+  .string()
+  .regex(/^[1-9]\d*$/)
+  .max(MAX_ID_DIGITS)
+  .refine(id => Number(id) <= MAX_MYSQL_INT)
+  .transform(Number);
+
+const categoryIdSchema = z
+  .string()
+  .regex(/^\d+$/)
+  .max(MAX_ID_DIGITS)
+  .refine(id => Number(id) <= MAX_MYSQL_INT);
+
+const genderSchema = z.enum(['male', 'female']);
+
 export const catalogFiltersSchema = z.object({
-  categoryId: z
-    .string()
-    .regex(/^\d+$/)
-    .max(MAX_CATEGORY_ID_DIGITS)
-    .refine(id => Number(id) <= MAX_MYSQL_INT)
-    .optional(),
-  gender: z.enum(['male', 'female']).optional(),
+  categoryId: categoryIdSchema.optional(),
+  gender: genderSchema.optional(),
   available: z.boolean().optional(),
 });
+
+// anyone can edit the url: an invalid or repeated value is dropped, never an error
+export const catalogSearchParamsSchema = z
+  .object({
+    category: categoryIdSchema.transform(Number).optional().catch(undefined),
+    gender: genderSchema.optional().catch(undefined),
+    availability: z.enum(['available', 'adopted']).optional().catch(undefined),
+  })
+  .transform(({ category, gender, availability }) => ({
+    categoryId: category,
+    gender,
+    availability,
+  }));
 
 export const adminPuppyFiltersSchema = catalogFiltersSchema.extend({
   search: z.string().max(MAX_NAME_LENGTH).optional(),

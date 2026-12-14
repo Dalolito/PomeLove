@@ -1,20 +1,20 @@
-import { Dictionary } from '@/shared/i18n/dictionary';
+import type { Dictionary } from '@/shared/i18n/dictionary';
 import { listCachedPuppies } from '@/features/puppies/queries';
-import { PuppyCardData } from '@/features/puppies/types';
+import type { PuppyCardData } from '@/features/puppies/types';
 import PuppyGrid from '@/features/puppies/components/puppy-grid';
 
-interface AvailablePuppiesProps {
+type AvailablePuppiesProps = {
   dict: Dictionary;
   locale: string;
-  maxPuppies?: number;
-  className?: string;
-}
+  maxPuppies: number;
+  isBelowTheFold?: boolean;
+};
 
 export default async function AvailablePuppies({
   dict,
   locale,
-  maxPuppies = 8,
-  className = '',
+  maxPuppies,
+  isBelowTheFold = false,
 }: AvailablePuppiesProps) {
   // data
   const availablePuppies = await listAvailablePuppies();
@@ -22,14 +22,13 @@ export default async function AvailablePuppies({
   // render
   if (!availablePuppies) {
     return (
-      <div className={`py-12 text-center ${className}`}>
-        <div className="mx-auto max-w-sm">
-          <div className="mb-4 text-6xl">⚠️</div>
-          <h3 className="mb-2 text-lg font-semibold text-gray-900">
-            {dict.admin.table.empty.title}
-          </h3>
-          <p className="text-gray-600">{dict.utils.errors.unexpected}</p>
-        </div>
+      <div className="mx-auto max-w-sm py-12 text-center">
+        <h3 className="font-display text-xl font-bold">
+          {dict.home.availableError.title}
+        </h3>
+        <p className="text-muted mt-2">
+          {dict.home.availableError.description}
+        </p>
       </div>
     );
   }
@@ -39,7 +38,7 @@ export default async function AvailablePuppies({
       puppies={availablePuppies.slice(0, maxPuppies)}
       dict={dict}
       locale={locale}
-      className={className}
+      isBelowTheFold={isBelowTheFold}
     />
   );
 }

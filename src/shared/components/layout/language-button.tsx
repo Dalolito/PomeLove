@@ -2,49 +2,50 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { LocaleNames } from '@/shared/components/layout/navigation';
+import { SUPPORTED_LOCALES } from '@/shared/i18n/locales';
 
-interface LanguageButtonComponentProps {
+type LanguageButtonProps = {
   currentLocale: string;
-  dict: any;
-}
+  label: string;
+  localeNames: LocaleNames;
+};
 
 const LOCALE_PREFIX = /^\/(es|en)(?=\/|$)/;
 
 export default function LanguageButton({
   currentLocale,
-  dict,
-}: LanguageButtonComponentProps) {
+  label,
+  localeNames,
+}: LanguageButtonProps) {
   const pathname = usePathname();
 
   const buildLocalePath = (locale: string): string =>
     `/${locale}${pathname.replace(LOCALE_PREFIX, '')}`;
 
   return (
-    <div className="flex items-center rounded-lg bg-gray-100 p-1">
-      <Link
-        href={buildLocalePath('es')}
-        hrefLang="es"
-        className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
-          currentLocale === 'es'
-            ? 'bg-white text-slate-700 shadow-sm'
-            : 'text-slate-500 hover:text-slate-700'
-        }`}
-        title={dict.navigation?.spanish || 'Español'}
-      >
-        ES
-      </Link>
-      <Link
-        href={buildLocalePath('en')}
-        hrefLang="en"
-        className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
-          currentLocale === 'en'
-            ? 'bg-white text-slate-700 shadow-sm'
-            : 'text-slate-500 hover:text-slate-700'
-        }`}
-        title={dict.navigation?.english || 'English'}
-      >
-        EN
-      </Link>
+    <div role="group" aria-label={label} className="flex items-center gap-1">
+      {SUPPORTED_LOCALES.map(locale => {
+        const isCurrent = locale === currentLocale;
+
+        return (
+          <Link
+            key={locale}
+            href={buildLocalePath(locale)}
+            hrefLang={locale}
+            lang={locale}
+            title={localeNames[locale]}
+            aria-current={isCurrent ? 'true' : undefined}
+            className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-bold transition-colors ${
+              isCurrent
+                ? 'bg-ink text-on-dark'
+                : 'text-muted hover:bg-surface hover:text-ink'
+            }`}
+          >
+            {locale.toUpperCase()}
+          </Link>
+        );
+      })}
     </div>
   );
 }

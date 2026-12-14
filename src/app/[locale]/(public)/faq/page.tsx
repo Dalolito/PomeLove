@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
+import ContactBand from '@/shared/contact/components/contact-band';
+import WhatsAppContactActions from '@/shared/contact/components/whatsapp-contact-actions';
+import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
+import { getDictionary } from '@/shared/i18n/get-dictionary';
+import { toLocale } from '@/shared/i18n/locales';
 import FaqList from '@/features/faq/components/faq-list';
 import { listFaqItems } from '@/features/faq/faq-items';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildPageMetadata } from '@/features/seo/metadata';
 import { buildFaqPageSchema } from '@/features/seo/structured-data';
-import HomeWhatsAppButton from '@/shared/contact/components/home-whatsapp-button';
-import { getDictionary } from '@/shared/i18n/get-dictionary';
-import { toLocale } from '@/shared/i18n/locales';
 
 type FaqPageProps = {
   params: Promise<{ locale: string }>;
@@ -34,27 +37,36 @@ export default async function FaqPage({ params }: FaqPageProps) {
   const items = listFaqItems(dict);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-4 py-8 md:gap-20 md:px-8 md:py-16">
       <JsonLd data={buildFaqPageSchema(items)} />
-      <section className="container mx-auto max-w-3xl px-4 py-12">
-        <h1 className="mb-4 text-3xl font-bold text-gray-900 sm:text-4xl">
+      <section className="mx-auto w-full max-w-3xl">
+        <h1 className="font-display text-balance text-[34px] font-bold leading-[1.02] tracking-[-0.02em] md:text-[56px] md:leading-none md:tracking-[-0.03em]">
           {dict.faq.title}
         </h1>
-        <p className="mb-8 text-lg text-gray-600">{dict.faq.description}</p>
-        <FaqList items={items} />
-      </section>
-
-      <section className="bg-gradient-to-r from-orange-500 to-red-500 py-16 text-white">
-        <div className="container mx-auto max-w-3xl px-4 text-center">
-          <h2 className="mb-6 text-3xl font-bold sm:text-4xl">
-            {dict.faq.contactTitle}
-          </h2>
-          <p className="mb-8 text-xl text-orange-100">
-            {dict.faq.contactDescription}
-          </p>
-          <HomeWhatsAppButton dict={dict} />
+        <p className="text-muted mt-4 text-pretty md:mt-6 md:text-[19px]">
+          {dict.faq.description}
+        </p>
+        <div className="mt-8 md:mt-10">
+          <FaqList items={items} />
         </div>
       </section>
+
+      <ContactBand
+        title={dict.faq.contactTitle}
+        description={dict.faq.contactDescription}
+      >
+        <WhatsAppContactActions
+          whatsapp={{
+            href: buildBasicWhatsAppUrl(dict),
+            label: dict.home.whatsappText,
+          }}
+          facebookLabel={dict.home.facebookText}
+        />
+      </ContactBand>
+      <WhatsAppStickyBar
+        href={buildBasicWhatsAppUrl(dict)}
+        label={dict.home.whatsappText}
+      />
     </div>
   );
 }
