@@ -4,9 +4,13 @@ import type { Dictionary } from '@/shared/i18n/dictionary';
 type AboutPhoto<AltKey> = { src: string; altKey: AltKey };
 
 export const ABOUT_HERO_PHOTO: ClientPhotoKey = 'womanWithCreamPuppy';
-// half the 1240px container on desktop, the full width on the phone
-export const ABOUT_HERO_IMAGE_SIZES =
-  '(min-width: 1240px) 600px, (min-width: 768px) 50vw, 100vw';
+// the one client photo that is not in the about mosaic below
+export const ABOUT_HERO_SMALL_PHOTO: ClientPhotoKey = 'twoPuppiesInArms';
+export const ABOUT_HERO_VIDEO_URL =
+  'https://res.cloudinary.com/dz0bhhsbc/video/upload/v1797215340/pomelove/about/about-hero.mp4';
+// the videos are 480 px wide: small cells ask for that, large ones for 960 (never upscaled)
+export const SMALL_VIDEO_WIDTH = 480;
+export const LARGE_VIDEO_WIDTH = 960;
 
 // large 2x2, tall 1x2, wide 2x1; tallOnPhone is 1x2 on the phone only, so the
 // mosaic fills 3 rows of 5 on desktop and 8 rows of 2 on the phone without holes

@@ -44,6 +44,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         hero={about.hero}
         experience={about.experience}
         photoAlts={dict.clientPhotos}
+        videos={about.videos}
       />
       <AboutHappyClients
         happyClients={about.happyClients}
