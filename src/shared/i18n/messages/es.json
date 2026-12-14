@@ -443,6 +443,11 @@
         "España",
         "Rusia"
       ]
+    },
+    "videos": {
+      "playHero": "Reproducir video de POMELOVE KOREA",
+      "playBreeding": "Reproducir video del criadero {n} de 3",
+      "unsupported": "Tu navegador no puede reproducir este video."
     }
   },
   "errors": {

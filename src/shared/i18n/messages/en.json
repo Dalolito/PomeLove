@@ -443,6 +443,11 @@
         "Spain",
         "Russia"
       ]
+    },
+    "videos": {
+      "playHero": "Play POMELOVE KOREA video",
+      "playBreeding": "Play kennel video {n} of 3",
+      "unsupported": "Your browser can't play this video."
     }
   },
   "errors": {
