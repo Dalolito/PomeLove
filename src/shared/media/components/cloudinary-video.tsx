@@ -37,6 +37,7 @@ export default function CloudinaryVideo({
   }, [isStarted]);
 
   // render
+  // the cell clips overflow, so the focus outline is drawn inside
   if (isStarted) {
     return (
       <video
@@ -47,7 +48,7 @@ export default function CloudinaryVideo({
         playsInline
         muted
         preload="none"
-        className="bg-ink absolute inset-0 h-full w-full object-cover"
+        className="bg-ink absolute inset-0 h-full w-full object-cover focus-visible:-outline-offset-4"
       >
         {unsupportedText}
       </video>
@@ -59,7 +60,7 @@ export default function CloudinaryVideo({
       type="button"
       aria-label={label}
       onClick={() => setIsStarted(true)}
-      className="bg-ink group absolute inset-0 h-full w-full cursor-pointer"
+      className="bg-ink group absolute inset-0 h-full w-full cursor-pointer focus-visible:-outline-offset-4"
     >
       {posterSrc && (
         <Image
