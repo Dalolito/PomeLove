@@ -4,7 +4,8 @@ import { CLIENT_PHOTO_SOURCES } from '@/shared/config/client-photos';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import {
   ABOUT_CLIENT_PHOTOS,
-  CLIENT_PHOTO_SIZES,
+  MOSAIC_SHAPE_CLASS,
+  MOSAIC_SHAPE_SIZES,
   SECTION_LEAD_CLASS,
   SECTION_TITLE_CLASS,
   SUBSECTION_TITLE_CLASS,
@@ -31,17 +32,17 @@ export default function AboutHappyClients({
       <h3 className={`${SUBSECTION_TITLE_CLASS} mt-10 md:mt-16`}>
         {happyClients.photosTitle}
       </h3>
-      <ul className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:grid-cols-5 md:gap-4">
-        {ABOUT_CLIENT_PHOTOS.map(photo => (
+      <ul className="mt-4 grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 md:mt-6 md:auto-rows-[200px] md:grid-cols-5">
+        {ABOUT_CLIENT_PHOTOS.map(({ photo, shape }) => (
           <li
             key={photo}
-            className="bg-surface relative aspect-[3/4] overflow-hidden rounded-2xl md:rounded-[20px]"
+            className={`bg-surface relative overflow-hidden rounded-2xl ${MOSAIC_SHAPE_CLASS[shape]}`}
           >
             <Image
               src={CLIENT_PHOTO_SOURCES[photo]}
               alt={photoAlts[photo]}
               fill
-              sizes={CLIENT_PHOTO_SIZES}
+              sizes={MOSAIC_SHAPE_SIZES[shape]}
               className="object-cover"
             />
           </li>

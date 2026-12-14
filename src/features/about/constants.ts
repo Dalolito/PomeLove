@@ -8,16 +8,47 @@ export const ABOUT_HERO_PHOTO: ClientPhotoKey = 'womanWithCreamPuppy';
 export const ABOUT_HERO_IMAGE_SIZES =
   '(min-width: 1240px) 600px, (min-width: 768px) 50vw, 100vw';
 
-export const ABOUT_CLIENT_PHOTOS: ClientPhotoKey[] = [
-  'puppyAtHome',
-  'girlOnBicycle',
-  'manAtPark',
-  'womanAtAirport',
-  'manWithWhitePuppy',
+// large 2x2, tall 1x2, wide 2x1; tallOnPhone is 1x2 on the phone only, so the
+// mosaic fills 3 rows of 5 on desktop and 8 rows of 2 on the phone without holes
+export type MosaicShape = 'large' | 'tall' | 'wide' | 'square' | 'tallOnPhone';
+
+export const MOSAIC_SHAPE_CLASS: Record<MosaicShape, string> = {
+  large: 'col-span-2 row-span-2',
+  tall: 'row-span-2',
+  wide: 'col-span-2',
+  square: '',
+  tallOnPhone: 'row-span-2 md:row-span-1',
+};
+
+const WIDE_PHOTO_SIZES =
+  '(min-width: 1240px) 470px, (min-width: 768px) 40vw, 100vw';
+const NARROW_PHOTO_SIZES =
+  '(min-width: 1240px) 235px, (min-width: 768px) 20vw, 50vw';
+
+export const MOSAIC_SHAPE_SIZES: Record<MosaicShape, string> = {
+  large: WIDE_PHOTO_SIZES,
+  tall: NARROW_PHOTO_SIZES,
+  wide: WIDE_PHOTO_SIZES,
+  square: NARROW_PHOTO_SIZES,
+  tallOnPhone: NARROW_PHOTO_SIZES,
+};
+
+// every client photo but the hero one (and one more, to keep ten)
+export const ABOUT_CLIENT_PHOTOS: {
+  photo: ClientPhotoKey;
+  shape: MosaicShape;
+}[] = [
+  { photo: 'puppyAtHome', shape: 'large' },
+  { photo: 'puppyInStroller', shape: 'tall' },
+  { photo: 'puppiesInJacketArms', shape: 'wide' },
+  { photo: 'girlOnBicycle', shape: 'square' },
+  { photo: 'manAtPark', shape: 'square' },
+  { photo: 'womanAtAirport', shape: 'square' },
+  { photo: 'twoPuppiesInCart', shape: 'square' },
+  { photo: 'manWithWhitePuppy', shape: 'tallOnPhone' },
+  { photo: 'womanInCar', shape: 'square' },
+  { photo: 'puppyInPinkOnLawn', shape: 'square' },
 ];
-// five columns on desktop, two on the phone
-export const CLIENT_PHOTO_SIZES =
-  '(min-width: 1240px) 224px, (min-width: 768px) 20vw, 50vw';
 
 export const BREEDING_PHOTOS: AboutPhoto<
   keyof Dictionary['about']['breeding']['photos']
