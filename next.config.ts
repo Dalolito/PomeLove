@@ -4,7 +4,6 @@ import type { NextConfig } from 'next';
 const PUBLIC_FILE_CACHE_CONTROL =
   'public, max-age=604800, stale-while-revalidate=86400';
 const PUBLIC_FILE_PATHS = [
-  '/icons/:path*',
   '/media/:path*',
   '/favicon.ico',
   '/apple-touch-icon.png',
