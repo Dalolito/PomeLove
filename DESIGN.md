@@ -19,28 +19,30 @@ The approved mockups live in the claude.ai canvas "PomeLove — direcciones de r
 
 Every text pair passes WCAG AA (4.5:1); every control border passes 3:1. Measured ratios are in brackets.
 
-| Token (`@theme`)        | Value                                                             | Use                                                                        |
-| ----------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `--color-ground`        | `#FFF7F0`                                                         | page background                                                            |
-| `--color-surface`       | `#F6E6D8`                                                         | gender/age band, highlighted sections, menu button                         |
-| `--color-card`          | `#FFFFFF`                                                         | cards and form fields                                                      |
-| `--color-line`          | `#EADACB`                                                         | card borders and dividers (decorative only)                                |
-| `--color-line-strong`   | `#D4B79F`                                                         | divider inside the gender/age band                                         |
-| `--color-control`       | `#9C8A7E`                                                         | borders of inputs, selects and unselected filter chips (3.3:1 on white)    |
-| `--color-ink`           | `#3A2A22`                                                         | main text (12.9:1 on ground); dark contact band background                 |
-| `--color-muted`         | `#6B574B`                                                         | secondary text: descriptions, category (6.4:1 on ground, 5.6:1 on surface) |
-| `--color-accent`        | `#A84A22`                                                         | primary buttons, WhatsApp bar, "KOREA" in the logo (white on it 5.7:1)     |
-| `--color-accent-hover`  | `#8E3C1A`                                                         | primary button hover                                                       |
-| `--color-link`          | `#9A4220`                                                         | text links (6.2:1 on ground)                                               |
-| `--color-link-hover`    | `#7C3418`                                                         | text link hover                                                            |
-| `--color-available`     | `#1F6B42`                                                         | "Disponible" status text (6.5:1 on white)                                  |
-| `--color-available-dot` | `#2E8B57`                                                         | "Disponible" dot                                                           |
-| `--color-adopted-dot`   | `#9C8A7E`                                                         | "Con una familia" dot (text uses `muted`)                                  |
-| `--color-on-dark`       | `#FFF7F0`                                                         | text and buttons on the dark band                                          |
-| `--color-on-dark-muted` | `#E6D6C8`                                                         | secondary text on the dark band (9.7:1)                                    |
-| `--shadow-card`         | `0 1px 2px rgb(58 42 34 / 0.06), 0 6px 18px rgb(58 42 34 / 0.05)` | card shadow, always with a `1px` `line` border                             |
+| Token (`@theme`)         | Value                                                             | Use                                                                                        |
+| ------------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `--color-ground`         | `#FFF7F0`                                                         | page background                                                                            |
+| `--color-surface`        | `#F6E6D8`                                                         | gender/age band, highlighted sections, menu button                                         |
+| `--color-card`           | `#FFFFFF`                                                         | cards and form fields                                                                      |
+| `--color-line`           | `#EADACB`                                                         | card borders and dividers (decorative only)                                                |
+| `--color-line-strong`    | `#D4B79F`                                                         | divider inside the gender/age band                                                         |
+| `--color-control`        | `#9C8A7E`                                                         | borders of inputs, selects and unselected filter chips (3.3:1 on white)                    |
+| `--color-ink`            | `#3A2A22`                                                         | main text (12.9:1 on ground); dark contact band background                                 |
+| `--color-muted`          | `#6B574B`                                                         | secondary text: descriptions, category (6.4:1 on ground, 5.6:1 on surface)                 |
+| `--color-accent`         | `#A84A22`                                                         | primary buttons, WhatsApp bar, "KOREA" in the logo (white on it 5.7:1)                     |
+| `--color-accent-hover`   | `#8E3C1A`                                                         | primary button hover                                                                       |
+| `--color-link`           | `#9A4220`                                                         | text links (6.2:1 on ground)                                                               |
+| `--color-link-hover`     | `#7C3418`                                                         | text link hover                                                                            |
+| `--color-available`      | `#1F6B42`                                                         | "Disponible" status text (6.5:1 on white)                                                  |
+| `--color-available-dot`  | `#2E8B57`                                                         | "Disponible" dot                                                                           |
+| `--color-adopted-dot`    | `#9C8A7E`                                                         | "Con una familia" dot (text uses `muted`)                                                  |
+| `--color-on-dark`        | `#FFF7F0`                                                         | text and buttons on the dark band                                                          |
+| `--color-on-dark-muted`  | `#E6D6C8`                                                         | secondary text on the dark band (9.7:1)                                                    |
+| `--color-facebook`       | `#3B5998`                                                         | Facebook button only (white on it 6.8:1; the official `#1877F2` gives 4.23:1 and fails AA) |
+| `--color-facebook-hover` | `#2D4373`                                                         | Facebook button hover                                                                      |
+| `--shadow-card`          | `0 1px 2px rgb(58 42 34 / 0.06), 0 6px 18px rgb(58 42 34 / 0.05)` | card shadow, always with a `1px` `line` border                                             |
 
-No other colours. Never violet, never pink/blue coding for gender.
+No other colours. The Facebook pair is the only exception to the palette and is used only on the Facebook button. Never violet, never pink/blue coding for gender.
 
 ### Typography
 
@@ -104,6 +106,8 @@ Goes in `src/app/globals.css`. Delete the old utilities there (`fade-in-up`, `ho
   --color-adopted-dot: #9c8a7e;
   --color-on-dark: #fff7f0;
   --color-on-dark-muted: #e6d6c8;
+  --color-facebook: #3b5998;
+  --color-facebook-hover: #2d4373;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;

@@ -1,6 +1,6 @@
 import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import { getButtonClassName } from '@/shared/components/ui/button-styles';
-import { SOCIAL_FACEBOOK_URL } from '@/shared/config/site';
+import FacebookLink from '@/shared/contact/components/facebook-link';
 import WhatsAppLink from '@/shared/contact/components/whatsapp-link';
 import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
 import type { Dictionary } from '@/shared/i18n/dictionary';
@@ -18,7 +18,8 @@ export default function HomeContactBand({ dict }: HomeContactBandProps) {
       <p className="text-on-dark-muted mx-auto mt-3 max-w-2xl md:mt-4 md:text-[19px]">
         {dict.home.contactDescription}
       </p>
-      <div className="mt-6 flex flex-col items-center gap-3 md:mt-8">
+      {/* stacked with the same width: the column stretches both buttons */}
+      <div className="mx-auto mt-6 flex w-full max-w-sm flex-col gap-3 md:mt-8">
         <WhatsAppLink
           href={buildBasicWhatsAppUrl(dict)}
           className={getButtonClassName('on-dark')}
@@ -29,14 +30,7 @@ export default function HomeContactBand({ dict }: HomeContactBandProps) {
           />
           {dict.home.whatsappText}
         </WhatsAppLink>
-        <a
-          href={SOCIAL_FACEBOOK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-on-dark hover:text-on-dark-muted inline-flex min-h-11 items-center font-bold underline underline-offset-4 transition-colors"
-        >
-          {dict.home.facebookText}
-        </a>
+        <FacebookLink label={dict.home.facebookText} />
       </div>
     </section>
   );

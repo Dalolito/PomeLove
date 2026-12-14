@@ -18,6 +18,9 @@
   --color-adopted-dot: #9c8a7e;
   --color-on-dark: #fff7f0;
   --color-on-dark-muted: #e6d6c8;
+  /* the only colour outside the palette: the Facebook button (white on it 6.8:1) */
+  --color-facebook: #3b5998;
+  --color-facebook-hover: #2d4373;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
