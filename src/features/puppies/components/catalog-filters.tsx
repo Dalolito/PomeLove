@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronDownIcon, FunnelIcon } from '@heroicons/react/24/outline';
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import CatalogFilterFields from '@/features/puppies/components/catalog-filter-fields';
+import CatalogFilterPanel from '@/features/puppies/components/catalog-filter-panel';
 import type {
   CatalogAvailability,
   CatalogCategory,
@@ -82,25 +83,26 @@ export default function CatalogFilters({
     <>
       <div className="flex flex-col gap-3 md:hidden">
         {availabilityChips}
-        <details
-          open={hasSelectFilters}
-          className="border-line bg-card group rounded-[18px] border"
+        <CatalogFilterPanel
+          defaultOpen={hasSelectFilters}
+          summary={
+            <>
+              <FunnelIcon className="h-5 w-5" aria-hidden="true" />
+              {labels.title}
+              <ChevronDownIcon
+                className="h-4 w-4 transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </>
+          }
         >
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 px-4 font-bold [&::-webkit-details-marker]:hidden">
-            <FunnelIcon className="h-5 w-5" aria-hidden="true" />
-            {labels.title}
-            <ChevronDownIcon
-              className="h-4 w-4 transition-transform group-open:rotate-180"
-              aria-hidden="true"
-            />
-          </summary>
           <div className="border-line flex flex-col items-center gap-2 border-t p-4">
             <div className="w-full">
               <CatalogFilterFields idPrefix="phone-filters" {...fieldsProps} />
             </div>
             {clearLink}
           </div>
-        </details>
+        </CatalogFilterPanel>
       </div>
 
       <div className="rounded-card border-line bg-card hidden flex-wrap items-end justify-center gap-x-6 gap-y-4 border px-6 py-5 md:flex">
