@@ -1,18 +1,58 @@
 import Image from 'next/image';
 import type { Dictionary } from '@/shared/i18n/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
+import {
+  buildCloudinaryVideoPosterUrl,
+  buildCloudinaryVideoUrl,
+} from '@/shared/media/cloudinary-url';
+import CloudinaryVideo from '@/shared/media/components/cloudinary-video';
 import AboutCheckList from '@/features/about/components/about-check-list';
 import {
-  BREEDING_PHOTO_SIZES,
-  BREEDING_PHOTOS,
+  BREEDING_LARGE_SIZES,
+  BREEDING_MEDIA,
+  BREEDING_SMALL_SIZES,
+  type BreedingMediaItem,
+  MOSAIC_SHAPE_CLASS,
   SECTION_LEAD_CLASS,
   SECTION_TITLE_CLASS,
+  SMALL_VIDEO_WIDTH,
 } from '@/features/about/constants';
 
 type AboutBreedingProps = {
   breeding: Dictionary['about']['breeding'];
+  videos: Dictionary['about']['videos'];
 };
 
-export default function AboutBreeding({ breeding }: AboutBreedingProps) {
+export default function AboutBreeding({
+  breeding,
+  videos,
+}: AboutBreedingProps) {
+  // render
+  const renderMedia = (item: BreedingMediaItem) => {
+    const sizes =
+      item.shape === 'large' ? BREEDING_LARGE_SIZES : BREEDING_SMALL_SIZES;
+    if (item.kind === 'photo') {
+      return (
+        <Image
+          src={item.src}
+          alt={breeding.photos[item.altKey]}
+          fill
+          sizes={sizes}
+          className="object-cover"
+        />
+      );
+    }
+    return (
+      <CloudinaryVideo
+        src={buildCloudinaryVideoUrl(item.url, SMALL_VIDEO_WIDTH)}
+        posterSrc={buildCloudinaryVideoPosterUrl(item.url, SMALL_VIDEO_WIDTH)}
+        posterSizes={sizes}
+        label={replaceText(videos.playBreeding, { n: item.number })}
+        unsupportedText={videos.unsupported}
+      />
+    );
+  };
+
   return (
     <section className="bg-surface grid gap-8 rounded-[20px] p-5 md:grid-cols-2 md:items-center md:gap-12 md:rounded-[28px] md:p-12">
       <div>
@@ -23,22 +63,16 @@ export default function AboutBreeding({ breeding }: AboutBreedingProps) {
         <AboutCheckList items={breeding.features} />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:gap-4">
-        {BREEDING_PHOTOS.map(photo => (
-          <div
-            key={photo.src}
-            className="bg-card relative aspect-[3/4] overflow-hidden rounded-2xl md:rounded-[20px]"
+      <ul className="grid grid-flow-dense auto-rows-[140px] grid-cols-2 gap-3 md:auto-rows-[150px] md:grid-cols-3">
+        {BREEDING_MEDIA.map(item => (
+          <li
+            key={item.kind === 'photo' ? item.src : item.url}
+            className={`bg-card relative overflow-hidden rounded-2xl ${MOSAIC_SHAPE_CLASS[item.shape]}`}
           >
-            <Image
-              src={photo.src}
-              alt={breeding.photos[photo.altKey]}
-              fill
-              sizes={BREEDING_PHOTO_SIZES}
-              className="object-cover"
-            />
-          </div>
+            {renderMedia(item)}
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

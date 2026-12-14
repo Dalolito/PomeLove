@@ -388,7 +388,10 @@
       ],
       "photos": {
         "puppyOnLawn": "Pomerania café con ropa roja sobre el césped del criadero",
-        "twoPuppies": "Dos cachorros Pomerania, uno negro y uno crema"
+        "twoPuppies": "Dos cachorros Pomerania, uno negro y uno crema",
+        "puppyOnFrogStool": "Cachorro Pomerania blanco y gris sobre una silla verde con forma de rana",
+        "puppyWithPinkBow": "Pomerania crema con moño rosado frente a un letrero de luz que dice Pet House",
+        "whitePuppy": "Cachorro Pomerania blanco"
       }
     },
     "certifications": {
