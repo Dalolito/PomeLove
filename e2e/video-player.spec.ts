@@ -32,7 +32,11 @@ async function startHeroVideo(page: Page, width: number): Promise<void> {
   await page.addInitScript(simulatePlayback);
   await page.route('**/*.mp4', route => route.abort());
   await page.goto(ABOUT);
-  await page.getByRole('button', { name: HERO_VIDEO }).click();
+  // a tap before hydration does nothing, so tap again until the player is there
+  await expect(async () => {
+    await page.getByRole('button', { name: HERO_VIDEO }).click();
+    await expect(page.locator('video')).toBeAttached({ timeout: 1000 });
+  }).toPass();
 }
 
 // a tap on the picture, away from the big button in the middle
