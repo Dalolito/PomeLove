@@ -1,6 +1,7 @@
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import PuppyCard from '@/features/puppies/components/puppy-card';
 import type { ImageLoadPriority } from '@/features/puppies/components/puppy-image';
+import { CARD_SUBGRID_CLASS } from '@/features/puppies/constants';
 import type { PuppyCardData } from '@/features/puppies/types';
 
 // cards in the first row on the widest grid (4 columns)
@@ -42,9 +43,14 @@ export default function PuppyGrid({
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-[10px] sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-6">
+    // no row gap: it would fall between the five rows inside each card.
+    // the bottom padding of each item separates the card rows instead
+    <ul className="-mb-[10px] grid grid-cols-2 gap-x-[10px] sm:-mb-6 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-x-6">
       {puppies.map((puppy, index) => (
-        <li key={puppy.id}>
+        <li
+          key={puppy.id}
+          className={`pb-[10px] sm:pb-6 ${CARD_SUBGRID_CLASS}`}
+        >
           <PuppyCard
             puppy={puppy}
             dict={dict}

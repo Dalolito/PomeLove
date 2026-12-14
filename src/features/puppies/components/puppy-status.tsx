@@ -21,7 +21,7 @@ export default function PuppyStatus({ available, dict }: PuppyStatusProps) {
 
   return (
     <p
-      className={`flex items-center gap-1.5 text-[13px] font-bold ${status.textClass}`}
+      className={`flex items-center gap-1.5 text-xs font-bold ${status.textClass}`}
     >
       <span
         aria-hidden="true"
