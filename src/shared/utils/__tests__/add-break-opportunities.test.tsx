@@ -24,6 +24,19 @@ describe('addBreakOpportunities', () => {
     expect(render('a//b(')).toBe('<p>a/<wbr/>/<wbr/>b(</p>');
   });
 
+  it('starts with the separator when the text begins with one', () => {
+    expect(render('/a(')).toBe('<p>/<wbr/>a(</p>');
+  });
+
+  it('does not use a regex lookbehind, which older Safari cannot parse', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const source = await readFile(
+      'src/shared/utils/add-break-opportunities.tsx',
+      'utf8'
+    );
+    expect(source).not.toMatch(/\(\?<[=!]/);
+  });
+
   it('escapes the text instead of reading it as html', () => {
     expect(render('<b>x</b>')).toBe('<p>&lt;b&gt;x&lt;/<wbr/>b&gt;</p>');
   });
