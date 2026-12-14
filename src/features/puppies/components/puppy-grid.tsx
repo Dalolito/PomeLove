@@ -43,7 +43,7 @@ export default function PuppyGrid({
   }
 
   return (
-    // no row gap: it would fall between the five rows inside each card.
+    // no row gap: it would fall between the six rows inside each card.
     // the bottom padding of each item separates the card rows instead
     <ul className="-mb-[10px] grid grid-cols-2 gap-x-[10px] sm:-mb-6 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-x-6">
       {puppies.map((puppy, index) => (
