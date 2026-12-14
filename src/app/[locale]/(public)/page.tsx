@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import ButtonLink from '@/shared/components/ui/button-link';
 import StatsGrid from '@/shared/components/ui/stats-grid';
 import ContactBand from '@/shared/contact/components/contact-band';
+import WhatsAppContactActions from '@/shared/contact/components/whatsapp-contact-actions';
 import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
 import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
@@ -77,12 +78,15 @@ export default function HomePage({
       <ContactBand
         title={dict.home.contactTitle}
         description={dict.home.contactDescription}
-        whatsapp={{
-          href: buildBasicWhatsAppUrl(dict),
-          label: dict.home.whatsappText,
-        }}
-        facebookLabel={dict.home.facebookText}
-      />
+      >
+        <WhatsAppContactActions
+          whatsapp={{
+            href: buildBasicWhatsAppUrl(dict),
+            label: dict.home.whatsappText,
+          }}
+          facebookLabel={dict.home.facebookText}
+        />
+      </ContactBand>
       <WhatsAppStickyBar
         href={buildBasicWhatsAppUrl(dict)}
         label={dict.home.whatsappText}
