@@ -4,8 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 const CATALOG = '/es/catalog';
 const WIDTHS = [390, 1024, 1440];
 // children of the card, in subgrid row order
+const HEADER = ':scope > :nth-child(2)';
 const BAND = ':scope > :nth-child(3)';
 const PRICE = ':scope > :nth-child(5)';
+const WHATSAPP = ':scope > :nth-child(6)';
 
 const readCardRows = (page: Page) =>
   page.locator('article').evaluateAll(
@@ -16,10 +18,21 @@ const readCardRows = (page: Page) =>
         cardTop: Math.round(card.getBoundingClientRect().top),
         bandTop: top(card, selectors.band),
         priceTop: top(card, selectors.price),
-        isAvailable: card.querySelector('a[href*="wa.me"]') !== null,
+        whatsAppTop: top(card, selectors.whatsApp),
+        // every card has the WhatsApp button since #51: the status tells them apart
+        isAvailable:
+          card
+            .querySelector(selectors.header)
+            ?.textContent?.includes(selectors.availableLabel) ?? false,
       }));
     },
-    { band: BAND, price: PRICE }
+    {
+      header: HEADER,
+      band: BAND,
+      price: PRICE,
+      whatsApp: WHATSAPP,
+      availableLabel: 'Disponible',
+    }
   );
 
 for (const width of WIDTHS) {
@@ -34,6 +47,7 @@ for (const width of WIDTHS) {
     for (const row of rows.values()) {
       expect(new Set(row.map(card => card.bandTop)).size).toBe(1);
       expect(new Set(row.map(card => card.priceTop)).size).toBe(1);
+      expect(new Set(row.map(card => card.whatsAppTop)).size).toBe(1);
     }
   });
 }
