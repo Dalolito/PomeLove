@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
+import WhatsAppLink from '@/shared/contact/components/whatsapp-link';
 import type { Dictionary } from '@/shared/i18n/dictionary';
+import { replaceText } from '@/shared/i18n/replace-text';
 import { addBreakOpportunities } from '@/shared/utils/add-break-opportunities';
 import PuppyGenderAgeBand from '@/features/puppies/components/puppy-gender-age-band';
 import PuppyImage, {
@@ -11,7 +14,10 @@ import {
   CARD_SUBGRID_CLASS,
 } from '@/features/puppies/constants';
 import type { PuppyCardData } from '@/features/puppies/types';
-import { formatCategoryMinPrice } from '@/features/puppies/utils';
+import {
+  buildPuppyWhatsAppUrl,
+  formatCategoryMinPrice,
+} from '@/features/puppies/utils';
 
 type PuppyCardProps = {
   puppy: PuppyCardData;
@@ -20,18 +26,23 @@ type PuppyCardProps = {
   imageLoadPriority?: ImageLoadPriority;
 };
 
-// five direct children: photo, header, band, category and price.
-// with subgrid each one takes the height of the tallest in its grid row
+// six rows: photo, header, band, category, price and the WhatsApp button,
+// which asks about similar puppies when this one already has a family.
+// with subgrid each one takes the height of the tallest in its grid row.
+// the name links to the detail page and its ::after covers the whole card;
+// the WhatsApp button sits above it
 export default function PuppyCard({
   puppy,
   dict,
   locale,
   imageLoadPriority = 'lazy',
 }: PuppyCardProps) {
+  // derived
+  const whatsappLabels = dict.catalog.card;
+
   return (
-    <Link
-      href={`/${locale}/puppy/${puppy.id}`}
-      className={`border-line bg-card shadow-card md:rounded-card group h-full overflow-hidden rounded-[18px] border text-center transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 ${CARD_SUBGRID_CLASS}`}
+    <article
+      className={`border-line bg-card shadow-card md:rounded-card has-[h3_a:focus-visible]:outline-accent group relative h-full overflow-hidden rounded-[18px] border text-center transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 ${CARD_SUBGRID_CLASS}`}
     >
       <div className="bg-surface relative aspect-square overflow-hidden">
         <PuppyImage
@@ -46,7 +57,13 @@ export default function PuppyCard({
       <div className="flex min-w-0 flex-col items-center px-3 pb-3 pt-3 md:px-5 md:pt-4">
         <PuppyStatus available={puppy.available} dict={dict} />
         <h3 className="font-display mt-1 w-full text-balance text-[17px] font-bold leading-[1.15] [overflow-wrap:anywhere] md:text-[21px]">
-          {puppy.name}
+          {/* with :has() the card draws the focus ring; without it the link keeps its own */}
+          <Link
+            href={`/${locale}/puppy/${puppy.id}`}
+            className="after:absolute after:inset-0 after:content-[''] supports-[selector(:has(*))]:focus-visible:outline-none"
+          >
+            {puppy.name}
+          </Link>
         </h3>
       </div>
 
@@ -68,6 +85,26 @@ export default function PuppyCard({
           {formatCategoryMinPrice(puppy.category, locale)}
         </span>
       </p>
-    </Link>
+
+      <div className="relative z-10 px-3 pb-3 md:px-5 md:pb-4">
+        <WhatsAppLink
+          href={buildPuppyWhatsAppUrl(puppy, dict)}
+          leadLabel={puppy.name}
+          ariaLabel={replaceText(whatsappLabels.whatsappAriaLabel, {
+            name: puppy.name,
+          })}
+          className="border-accent text-accent hover:bg-surface flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 px-3 text-sm font-bold transition-colors md:text-[15px]"
+        >
+          <ChatBubbleOvalLeftEllipsisIcon
+            className="h-5 w-5 shrink-0"
+            aria-hidden="true"
+          />
+          <span className="md:hidden">{whatsappLabels.whatsappShort}</span>
+          <span className="hidden md:inline">
+            {whatsappLabels.whatsappLong}
+          </span>
+        </WhatsAppLink>
+      </div>
+    </article>
   );
 }
