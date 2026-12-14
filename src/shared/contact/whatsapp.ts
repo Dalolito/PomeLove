@@ -10,11 +10,3 @@ export function buildWhatsAppUrl(message: string): string {
 export function buildBasicWhatsAppUrl(dict: Dictionary): string {
   return buildWhatsAppUrl(dict.whatsapp.basicMessage);
 }
-
-export function openBasicWhatsAppContact(dict: Dictionary): void {
-  openInNewTab(buildBasicWhatsAppUrl(dict));
-}
-
-function openInNewTab(url: string): void {
-  window.open(url, '_blank', 'noopener,noreferrer');
-}
