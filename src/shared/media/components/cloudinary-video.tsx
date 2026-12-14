@@ -1,15 +1,19 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { PlayIcon } from '@heroicons/react/24/solid';
+import VideoPlayer from '@/shared/media/components/video-player';
+import { VIDEO_FIT_CLASS } from '@/shared/media/constants';
+import type { VideoFit, VideoPlayerLabels } from '@/shared/media/types';
 
 type CloudinaryVideoProps = {
   src: string;
   posterSrc: string | null;
   label: string;
-  unsupportedText: string;
+  labels: VideoPlayerLabels;
   posterSizes: string;
+  fit: VideoFit;
 };
 
 // a poster with a play button until it is touched: no <video> is in the page
@@ -18,43 +22,21 @@ export default function CloudinaryVideo({
   src,
   posterSrc,
   label,
-  unsupportedText,
+  labels,
   posterSizes,
+  fit,
 }: CloudinaryVideoProps) {
   // state
   const [isStarted, setIsStarted] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // effects
-  // the button is gone after the click, so the focus moves to the player
-  useEffect(() => {
-    if (!isStarted) return;
-    const video = videoRef.current;
-    video?.focus();
-    video?.play().catch(() => {
-      // the controls stay on screen if the browser refuses to play
-    });
-  }, [isStarted]);
 
   // render
-  // the cell clips overflow, so the focus outline is drawn inside
   if (isStarted) {
     return (
-      <video
-        ref={videoRef}
-        src={src}
-        poster={posterSrc ?? undefined}
-        controls
-        playsInline
-        muted
-        preload="none"
-        className="bg-ink absolute inset-0 h-full w-full object-cover focus-visible:-outline-offset-4"
-      >
-        {unsupportedText}
-      </video>
+      <VideoPlayer src={src} posterSrc={posterSrc} labels={labels} fit={fit} />
     );
   }
 
+  // the cell clips overflow, so the focus outline is drawn inside
   return (
     <button
       type="button"
@@ -69,12 +51,12 @@ export default function CloudinaryVideo({
           fill
           unoptimized
           sizes={posterSizes}
-          className="object-cover"
+          className={VIDEO_FIT_CLASS[fit]}
         />
       )}
       <span className="bg-ink/40 absolute inset-0 flex items-center justify-center">
-        <span className="bg-on-dark text-ink flex size-12 items-center justify-center rounded-full transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">
-          <PlayIcon className="ml-0.5 h-6 w-6" aria-hidden="true" />
+        <span className="bg-on-dark text-ink flex size-14 items-center justify-center rounded-full transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">
+          <PlayIcon className="ml-0.5 h-7 w-7" aria-hidden="true" />
         </span>
       </span>
     </button>

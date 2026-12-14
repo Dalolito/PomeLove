@@ -82,3 +82,36 @@ describe.each([
     );
   });
 });
+
+describe('uploadMediaAction eager transformations', () => {
+  it('asks Cloudinary to pre-generate the gallery video and its posters', async () => {
+    const video = new File(['video'], 'puppy.mov', { type: 'video/quicktime' });
+
+    await uploadMediaAction(buildFormData(video));
+
+    expect(upload).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        eager_async: true,
+        eager: [
+          { raw_transformation: 'ac_none,vc_h264,f_mp4,q_auto,c_limit,w_640' },
+          {
+            raw_transformation: 'so_0,f_jpg,q_auto,c_limit,w_960',
+            format: 'jpg',
+          },
+          {
+            raw_transformation: 'so_0,f_jpg,q_auto,c_limit,w_320',
+            format: 'jpg',
+          },
+        ],
+      })
+    );
+  });
+
+  it('asks for nothing extra for a photo', async () => {
+    await uploadMediaAction(buildFormData(photo()));
+
+    expect(upload.mock.calls[0][1]).not.toHaveProperty('eager');
+    expect(upload.mock.calls[0][1]).not.toHaveProperty('eager_async');
+  });
+});

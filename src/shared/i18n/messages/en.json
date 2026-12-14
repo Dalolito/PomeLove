@@ -454,8 +454,7 @@
     },
     "videos": {
       "playHero": "Play POMELOVE KOREA video",
-      "playBreeding": "Play kennel video {n} of 3",
-      "unsupported": "Your browser can't play this video."
+      "playBreeding": "Play kennel video {n} of 3"
     }
   },
   "errors": {
@@ -544,8 +543,7 @@
     "gallery": {
       "label": "Photos and videos of {name}",
       "viewPhoto": "View photo {n}",
-      "viewVideo": "View video {n}",
-      "videoUnsupported": "Your browser can't play this video."
+      "viewVideo": "View video {n}"
     }
   },
   "clientPhotos": {
@@ -561,5 +559,22 @@
     "puppyInPinkOnLawn": "White and grey Pomeranian puppy in pink clothes on the lawn",
     "twoPuppiesInCart": "Two Pomeranians, one white and one brown, in a shopping cart",
     "puppyInStroller": "Brown and white Pomeranian sitting in a pet stroller"
+  },
+  "media": {
+    "video": {
+      "play": "Play video",
+      "pause": "Pause video",
+      "fullscreen": "Watch video full screen",
+      "loading": "Loading video…",
+      "unsupported": "Your browser can't play this video."
+    },
+    "photoViewer": {
+      "open": "View larger photo: {alt}",
+      "label": "Photo viewer",
+      "close": "Close viewer",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{current} / {total}"
+    }
   }
 }

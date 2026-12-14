@@ -8,8 +8,10 @@ import { buildBasicWhatsAppUrl } from '@/shared/contact/whatsapp';
 import WhatsAppStickyBar from '@/shared/contact/components/whatsapp-sticky-bar';
 import { getDictionary } from '@/shared/i18n/get-dictionary';
 import { toLocale } from '@/shared/i18n/locales';
+import PhotoViewerGroup from '@/shared/media/components/photo-viewer-group';
 import HomeClientPhotos from '@/features/home/components/home-client-photos';
 import HomeHero from '@/features/home/components/home-hero';
+import { buildHomeViewerPhotos } from '@/features/home/utils';
 import AvailablePuppies from '@/features/puppies/components/available-puppies';
 import JsonLd from '@/features/seo/components/json-ld';
 import { buildPageMetadata } from '@/features/seo/metadata';
@@ -47,17 +49,22 @@ export default function HomePage({
     <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-4 py-8 md:gap-20 md:px-8 md:py-16">
       <JsonLd data={buildWebSiteSchema()} />
 
-      <HomeHero locale={locale} dict={dict} />
+      <PhotoViewerGroup
+        photos={buildHomeViewerPhotos(dict)}
+        labels={dict.media.photoViewer}
+      >
+        <HomeHero locale={locale} dict={dict} />
 
-      <StatsGrid labels={dict.about.happyClients.stats} />
+        <StatsGrid labels={dict.about.happyClients.stats} />
 
-      <HomeClientPhotos
-        locale={locale}
-        title={dict.about.happyClients.photosTitle}
-        description={dict.about.happyClients.subtitle}
-        aboutLabel={dict.buttons.about_us}
-        photoAlts={dict.clientPhotos}
-      />
+        <HomeClientPhotos
+          locale={locale}
+          title={dict.about.happyClients.photosTitle}
+          description={dict.about.happyClients.subtitle}
+          aboutLabel={dict.buttons.about_us}
+          photoAlts={dict.clientPhotos}
+        />
+      </PhotoViewerGroup>
 
       <section aria-labelledby="available-now-title">
         <div className="mx-auto mb-8 max-w-2xl text-center md:mb-12">

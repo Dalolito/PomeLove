@@ -454,8 +454,7 @@
     },
     "videos": {
       "playHero": "Reproducir video de POMELOVE KOREA",
-      "playBreeding": "Reproducir video del criadero {n} de 3",
-      "unsupported": "Tu navegador no puede reproducir este video."
+      "playBreeding": "Reproducir video del criadero {n} de 3"
     }
   },
   "errors": {
@@ -544,8 +543,7 @@
     "gallery": {
       "label": "Fotos y videos de {name}",
       "viewPhoto": "Ver foto {n}",
-      "viewVideo": "Ver video {n}",
-      "videoUnsupported": "Tu navegador no puede reproducir este video."
+      "viewVideo": "Ver video {n}"
     }
   },
   "clientPhotos": {
@@ -561,5 +559,22 @@
     "puppyInPinkOnLawn": "Cachorro Pomerania blanco y gris con ropa rosada sobre el césped",
     "twoPuppiesInCart": "Dos Pomerania, uno blanco y uno café, dentro de un carrito de compras",
     "puppyInStroller": "Pomerania café y blanco sentado en un coche para mascotas"
+  },
+  "media": {
+    "video": {
+      "play": "Reproducir video",
+      "pause": "Pausar video",
+      "fullscreen": "Ver video en pantalla completa",
+      "loading": "Cargando video…",
+      "unsupported": "Tu navegador no puede reproducir este video."
+    },
+    "photoViewer": {
+      "open": "Ver foto en grande: {alt}",
+      "label": "Visor de fotos",
+      "close": "Cerrar visor",
+      "previous": "Foto anterior",
+      "next": "Foto siguiente",
+      "counter": "{current} / {total}"
+    }
   }
 }

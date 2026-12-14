@@ -238,7 +238,7 @@ describe('buildCloudinaryVideoPosterUrl', () => {
 
   it('asks for the first frame as a jpg at the rounded width', () => {
     expect(buildCloudinaryVideoPosterUrl(video, 750)).toBe(
-      `${BASE}/video/upload/so_0,f_auto,q_auto,c_limit,w_960/v1756313800/pomelove/puppies/1756313799951_bebvy05awao.jpg`
+      `${BASE}/video/upload/so_0,f_jpg,q_auto,c_limit,w_960/v1756313800/pomelove/puppies/1756313799951_bebvy05awao.jpg`
     );
   });
 
@@ -265,9 +265,9 @@ describe('buildCloudinaryVideoPosterUrl', () => {
 describe('buildCloudinaryVideoUrl', () => {
   const video = `${BASE}/video/upload/v1756313800/pomelove/about/kennel.mp4`;
 
-  it('asks for the video without audio, in the best format and quality at the rounded width', () => {
+  it('asks for the video without audio, as an H.264 mp4 at the rounded width', () => {
     expect(buildCloudinaryVideoUrl(video, 300)).toBe(
-      `${BASE}/video/upload/ac_none,f_auto,q_auto,c_limit,w_320/v1756313800/pomelove/about/kennel.mp4`
+      `${BASE}/video/upload/ac_none,vc_h264,f_mp4,q_auto,c_limit,w_320/v1756313800/pomelove/about/kennel.mp4`
     );
   });
 
@@ -282,7 +282,7 @@ describe('buildCloudinaryVideoUrl', () => {
         480
       )
     ).toBe(
-      `${BASE}/video/upload/ac_none,f_auto,q_auto,c_limit,w_480/pomelove/about/kennel.mp4`
+      `${BASE}/video/upload/ac_none,vc_h264,f_mp4,q_auto,c_limit,w_480/pomelove/about/kennel.mp4`
     );
   });
 

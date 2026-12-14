@@ -44,6 +44,11 @@
     outline-offset: 2px;
   }
 
+  /* the page behind a modal dialog (the photo viewer) does not scroll */
+  :root:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   /* keeps the focused element above the phone WhatsApp bar */
   @media (width < 48rem) {
     html {
