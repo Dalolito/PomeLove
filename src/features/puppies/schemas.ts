@@ -50,14 +50,23 @@ export function buildPuppySchemas(cloudName: string) {
 
 export const puppyIdSchema = z.coerce.number().int().positive();
 
-// category ids must fit the MySQL INT column
-const MAX_CATEGORY_ID_DIGITS = 10;
+// ids must fit the MySQL INT column
+const MAX_ID_DIGITS = 10;
 const MAX_MYSQL_INT = 2147483647;
+
+// the [id] of a puppy url: only the canonical form, so /puppy/12abc or /puppy/012
+// never open puppy 12 under a second url
+export const puppyRouteIdSchema = z
+  .string()
+  .regex(/^[1-9]\d*$/)
+  .max(MAX_ID_DIGITS)
+  .refine(id => Number(id) <= MAX_MYSQL_INT)
+  .transform(Number);
 
 const categoryIdSchema = z
   .string()
   .regex(/^\d+$/)
-  .max(MAX_CATEGORY_ID_DIGITS)
+  .max(MAX_ID_DIGITS)
   .refine(id => Number(id) <= MAX_MYSQL_INT);
 
 const genderSchema = z.enum(['male', 'female']);

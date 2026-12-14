@@ -81,14 +81,12 @@ export async function listPuppies(
   return puppies.map(toPuppyCardData);
 }
 
+// the id comes already validated by puppyRouteIdSchema
 export async function getPuppyDetail(
-  id: string
+  id: number
 ): Promise<PuppyDetailData | null> {
-  const puppyId = parseInt(id);
-  if (Number.isNaN(puppyId)) return null;
-
   const puppy = await prisma.puppy.findUnique({
-    where: { id: puppyId },
+    where: { id },
     select: detailSelect,
   });
   return puppy ? toPuppyDetailData(puppy) : null;

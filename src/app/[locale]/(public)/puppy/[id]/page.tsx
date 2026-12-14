@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PuppyDetail from '@/features/puppies/components/puppy-detail';
 import { getCachedPuppyDetail } from '@/features/puppies/queries';
+import { puppyRouteIdSchema } from '@/features/puppies/schemas';
 import type { PuppyDetailData } from '@/features/puppies/types';
 import { OG_IMAGE_WIDTH } from '@/features/puppies/constants';
 import { getLocalizedDescription } from '@/features/puppies/utils';
@@ -91,9 +92,13 @@ export default async function PuppyDetailPage({
   );
 }
 
-// a failed read renders the 404, as it did before
-function findPuppy(id: string): Promise<PuppyDetailData | null> {
-  return getCachedPuppyDetail(id).catch(error => {
+// an id that is not a plain positive integer is a 404 without reading the database;
+// a failed read renders the 404 too, as it did before
+async function findPuppy(id: string): Promise<PuppyDetailData | null> {
+  const parsedId = puppyRouteIdSchema.safeParse(id);
+  if (!parsedId.success) return null;
+
+  return getCachedPuppyDetail(parsedId.data).catch(error => {
     console.error('Error getting puppy detail:', error);
     return null;
   });
