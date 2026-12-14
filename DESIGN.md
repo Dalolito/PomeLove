@@ -151,7 +151,14 @@ Fixed to the bottom, `ground` background, `line` top border, padding `12px 16px`
 
 ### Footer
 
-Top `line` border. The name set large ("POMELOVE KOREA", display 700, 40/88 px), then one `muted` line "Pomerania de Alta Calidad · Medellín, Colombia · +57 300 443 9574", then "Todos los derechos reservados." at 14 px.
+A `surface` band from edge to edge; the content sits in the 1240 px container.
+
+- **Desktop (from md):** three columns aligned to the top (`pt-14`). The logo column takes the spare room; the other two keep their width.
+  1. The site logo (the same as the header), then `header.subtitle` and `footer.location` on two `muted` lines.
+  2. The four navigation links in a vertical list: `ink`, medium weight, 44 px tall, no accent colour (underline on hover).
+  3. The primary WhatsApp button and, below it, the Facebook button, both the same width.
+- **Bottom row:** `mt-10`, a `line` top border, `py-5`, 14 px `muted`. "© {year} POMELOVE KOREA. Todos los derechos reservados." on the left and the language switch (the header's) on the right.
+- **Phone:** everything centred and stacked: logo; one line "subtitle · location"; the links in two columns; the Facebook button; the ©. No WhatsApp button (the sticky bar is there) and no language switch (it is in the menu).
 
 ### Puppy card
 
