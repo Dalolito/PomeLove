@@ -9,9 +9,14 @@ test.use({
 const START_PAGES = ['/es', '/es/catalog', '/es/about'];
 
 const openMenu = async (page: Page) => {
-  await page.getByRole('button', { name: 'Abrir menú' }).tap();
+  // a tap before hydration does nothing, so tap again until the panel opens.
   // the dialog root is 0x0 (the panel is fixed), so check its close button
-  await expect(page.getByRole('button', { name: 'Cerrar menú' })).toBeVisible();
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Abrir menú' }).tap();
+    await expect(page.getByRole('button', { name: 'Cerrar menú' })).toBeVisible(
+      { timeout: 1000 }
+    );
+  }).toPass();
 };
 
 const getMenuLinks = (page: Page) => page.getByRole('dialog').getByRole('link');
@@ -37,15 +42,25 @@ for (const startPage of START_PAGES) {
       await expect
         .soft(page.getByRole('dialog'), `link ${href}`)
         .toHaveCount(0, { timeout: 2000 });
-      const overflow = await page.evaluate(() => [
-        getComputedStyle(document.documentElement).overflow,
-        getComputedStyle(document.body).overflow,
-      ]);
-      expect.soft(overflow, `scroll after ${href}`).not.toContain('hidden');
-      const isFocusConnected = await page.evaluate(
-        () => document.activeElement?.isConnected ?? false
-      );
-      expect.soft(isFocusConnected, `focus after ${href}`).toBe(true);
+      // polled: right after the navigation the document may still be swapping
+      await expect
+        .poll(
+          () =>
+            page.evaluate(() =>
+              [document.documentElement, document.body].map(element =>
+                element ? getComputedStyle(element).overflow : 'missing'
+              )
+            ),
+          { message: `scroll after ${href}` }
+        )
+        .toEqual(['visible', 'visible']);
+      await expect
+        .poll(
+          () =>
+            page.evaluate(() => document.activeElement?.isConnected ?? false),
+          { message: `focus after ${href}` }
+        )
+        .toBe(true);
     }
   });
 }
