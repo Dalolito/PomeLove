@@ -299,6 +299,11 @@
     "title": "Encuentra tu Compañero Perfecto",
     "subtitle": "Explora nuestra selección de adorables mascotas",
     "fromPrice": "desde",
+    "card": {
+      "whatsappShort": "Preguntar",
+      "whatsappLong": "Preguntar por WhatsApp",
+      "whatsappAriaLabel": "Preguntar por WhatsApp por {name}"
+    },
     "resultsCount": "solo quedan {count} peludos disponibles",
     "resultsCountZero": "no nos quedan peludos disponibles",
     "empty": {

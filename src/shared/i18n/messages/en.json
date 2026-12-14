@@ -299,6 +299,11 @@
     "title": "Find Your Perfect Companion",
     "subtitle": "Explore our selection of adorable pets",
     "fromPrice": "from",
+    "card": {
+      "whatsappShort": "Ask",
+      "whatsappLong": "Ask on WhatsApp",
+      "whatsappAriaLabel": "Ask on WhatsApp about {name}"
+    },
     "resultsCount": "only {count} pets available",
     "resultsCountZero": "no pets available",
     "empty": {

@@ -162,7 +162,7 @@ A `surface` band from edge to edge; the content sits in the 1240 px container.
 
 ### Puppy card
 
-The card is one `<Link>` to the detail page: no buttons inside it.
+The card is an `<article>` with a stretched link: the puppy name is the `<Link>` to the detail page, and its `::after` (`absolute inset-0`) covers the whole card, so a tap anywhere opens the detail. The only thing above it is the WhatsApp button (`relative z-10`). The card keeps its hover (lift and photo zoom). With `:has()` the card draws the focus ring of the name link around the whole card (`has-[h3_a:focus-visible]`), as when the card was one link; without `:has()` the link keeps its own ring.
 
 Structure, top to bottom, all centered:
 
@@ -175,8 +175,9 @@ Structure, top to bottom, all centered:
    - The icons are `accent`; gender uses the same colour for both, only the icon changes. The text label is always there. The detail page band takes the same weight and icon colour.
 5. Category: `muted`, 12.5 px phone / 14 px desktop, may wrap to several lines (see "Long category names").
 6. Price on one line, pinned to the bottom (`margin-top: auto`) above a `line` divider: "desde" (12 px, `muted`) and the formatted price (15 px phone / 18 px desktop, 700), in a wrapping flex aligned on the baseline.
+7. **WhatsApp button, available puppies only**, below the price and as wide as the content (the card padding on each side): pill (`rounded-full`), `border-2 border-accent`, `accent` text, bold, at least 44 px tall (`min-h-11`), the chat icon, `surface` background on hover. It reads "Preguntar" on the phone and "Preguntar por WhatsApp" from md, and its `aria-label` names the puppy ("Preguntar por WhatsApp por {name}"). It uses `WhatsAppLink` with the puppy name as the lead label and the same message as the detail page (`buildPuppyWhatsAppUrl`), so it counts as the same conversion. Adopted puppies have no button.
 
-**Rows aligned with subgrid.** The grid defines the rows: each card spans five (photo, header, band, category, price) with `grid-row: span 5` and `grid-template-rows: subgrid`, through the `<li>` and the `<Link>`, with no row gap inside the card. Each part takes the height of the tallest one in its row, so a two-line name or a long age never pushes the band, the category or the price out of line, and no text is cut. The grid has no row gap (it would fall between the five rows of each card): the bottom padding of each `<li>` separates the card rows. Without subgrid (`@supports`, Safari < 16) the card is a flex column as before. The current WhatsApp button on each card goes away: the contact happens on the detail page and in the sticky bar.
+**Rows aligned with subgrid.** The grid defines the rows: each card spans six (photo, header, band, category, price, WhatsApp button) with `grid-row: span 6` and `grid-template-rows: subgrid`, through the `<li>` and the `<article>`, with no row gap inside the card. Each part takes the height of the tallest one in its row, so a two-line name or a long age never pushes the band, the category or the price out of line, and no text is cut. The grid has no row gap (it would fall between the six rows of each card): the bottom padding of each `<li>` separates the card rows. Without subgrid (`@supports`, Safari < 16) the card is a flex column as before. The sixth row stays empty on adopted puppies, so their price lines up with the available ones in the same row.
 
 ### Long category names
 
