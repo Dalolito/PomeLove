@@ -4,9 +4,10 @@ import type { Dictionary } from '@/shared/i18n/dictionary';
 import { addBreakOpportunities } from '@/shared/utils/add-break-opportunities';
 import FemaleIcon from '@/features/puppies/components/female-icon';
 import MaleIcon from '@/features/puppies/components/male-icon';
-import PuppyCardImage, {
+import PuppyImage, {
   type ImageLoadPriority,
-} from '@/features/puppies/components/puppy-card-image';
+} from '@/features/puppies/components/puppy-image';
+import { CARD_IMAGE_SIZES } from '@/features/puppies/constants';
 import type { PuppyCardData } from '@/features/puppies/types';
 import { formatAge, formatCategoryMinPrice } from '@/features/puppies/utils';
 
@@ -48,10 +49,12 @@ export default function PuppyCard({
       className="border-line bg-card shadow-card md:rounded-card group flex h-full flex-col overflow-hidden rounded-[18px] border transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5"
     >
       <div className="bg-surface relative aspect-square overflow-hidden">
-        <PuppyCardImage
+        <PuppyImage
           src={puppy.mainImageUrl}
           alt={`${puppy.name} - ${puppy.category.name}`}
+          sizes={CARD_IMAGE_SIZES}
           loadPriority={imageLoadPriority}
+          className="transition-transform duration-200 ease-out group-hover:scale-[1.03]"
         />
       </div>
 

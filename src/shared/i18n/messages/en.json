@@ -468,5 +468,13 @@
       "faqTitle": "Frequently asked questions",
       "locationLabel": "Location"
     }
+  },
+  "puppyDetail": {
+    "gallery": {
+      "label": "Photos and videos of {name}",
+      "viewPhoto": "View photo {n}",
+      "viewVideo": "View video {n}",
+      "videoUnsupported": "Your browser can't play this video."
+    }
   }
 }

@@ -1,6 +1,6 @@
 import type { Dictionary } from '@/shared/i18n/dictionary';
 import PuppyCard from '@/features/puppies/components/puppy-card';
-import type { ImageLoadPriority } from '@/features/puppies/components/puppy-card-image';
+import type { ImageLoadPriority } from '@/features/puppies/components/puppy-image';
 import type { PuppyCardData } from '@/features/puppies/types';
 
 // cards in the first row on the widest grid (4 columns)

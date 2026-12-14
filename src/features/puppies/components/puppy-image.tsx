@@ -7,15 +7,16 @@ import {
 } from '@/shared/media/cloudinary-url';
 import { PLACEHOLDER_IMAGE_SRC } from '@/shared/media/constants';
 import { useImageFallback } from '@/shared/media/use-image-fallback';
-import { CARD_IMAGE_SIZES } from '@/features/puppies/constants';
 
 // high: the LCP image; auto: visible on load but not the LCP; lazy: below the fold
 export type ImageLoadPriority = 'high' | 'auto' | 'lazy';
 
-type PuppyCardImageProps = {
+type PuppyImageProps = {
   src: string | null;
   alt: string;
+  sizes: string;
   loadPriority: ImageLoadPriority;
+  className?: string;
 };
 
 const LOADING_BY_PRIORITY = {
@@ -24,16 +25,18 @@ const LOADING_BY_PRIORITY = {
   lazy: 'lazy',
 } as const satisfies Record<ImageLoadPriority, 'eager' | 'lazy' | undefined>;
 
-const IMAGE_CLASS =
-  'object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]';
-
-export default function PuppyCardImage({
+// a square-filling puppy photo: Cloudinary through its loader, anything else
+// (or a failed load) as the placeholder. A client leaf because the loader is a function
+export default function PuppyImage({
   src,
   alt,
+  sizes,
   loadPriority,
-}: PuppyCardImageProps) {
+  className = '',
+}: PuppyImageProps) {
   // a failed load switches imageSrc to the placeholder
   const { imageRef, imageSrc, handleError } = useImageFallback(src);
+  const imageClass = `object-cover ${className}`;
 
   if (!isCloudinaryImageUrl(imageSrc)) {
     return (
@@ -42,7 +45,7 @@ export default function PuppyCardImage({
         alt={alt}
         fill
         unoptimized
-        className={IMAGE_CLASS}
+        className={imageClass}
       />
     );
   }
@@ -53,12 +56,12 @@ export default function PuppyCardImage({
       src={imageSrc}
       alt={alt}
       fill
-      sizes={CARD_IMAGE_SIZES}
+      sizes={sizes}
       loader={cloudinaryImageLoader}
       priority={loadPriority === 'high'}
       loading={LOADING_BY_PRIORITY[loadPriority]}
       onError={handleError}
-      className={IMAGE_CLASS}
+      className={imageClass}
     />
   );
 }
